@@ -125,7 +125,9 @@ test('the seal read answers within its deadline when the RPC hangs', async () =>
 test('vercel.json sends API URLs with a trailing slash to the function and caches static files', () => {
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   const src = v.rewrites.map(r => r.source);
-  for (const s of ['/api/:route*/', '/healthz/', '/api/:route*', '/healthz']) assert.ok(src.includes(s), s);
+  for (const s of ['/api/:route*/', '/api/:route*', '/healthz']) assert.ok(src.includes(s), s);
+  // /healthz/ redirects to /healthz (a rewrite of that exact path did not match on Vercel)
+  assert.ok((v.redirects || []).some(r => r.source === '/healthz/' && r.destination === '/healthz' && r.permanent === false));
   // the slash form comes first, so it never falls through to the static 404
   assert.ok(src.indexOf('/api/:route*/') < src.indexOf('/api/:route*'));
   const cc = s => (v.headers.find(h => h.source === s) || { headers: [] }).headers.find(h => h.key === 'Cache-Control');

@@ -16,10 +16,6 @@
       "destination": "/api/index?health=1"
     },
     {
-      "source": "/healthz/",
-      "destination": "/api/index?health=1"
-    },
-    {
       "source": "/api",
       "destination": "/api/index?route="
     },
@@ -107,6 +103,13 @@
           "value": "public, max-age=3600, must-revalidate"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/healthz/",
+      "destination": "/healthz",
+      "permanent": false
     }
   ]
 }

@@ -25,5 +25,5 @@ Method: score = 100 x share of holders kept since the holder peak x share of pri
 
 6/6
 Full table: https://stickiest.vercel.app
-Not sealed yet.
+Sealed on Solana mainnet, tx 3ccKTWF7Q3wjHV98zaPRhxnQ4FcjbjKRG9YomvegEyZAoYDxA256ix76ycNcLACivWv88epCe9UYpZDMRzeim6RK
 Data from CoinGecko: https://www.coingecko.com

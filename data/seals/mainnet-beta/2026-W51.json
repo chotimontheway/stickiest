@@ -1,0 +1,18 @@
+{
+ "week": "2026-W51",
+ "cluster": "mainnet-beta",
+ "sha256": "b3a7d22197c964a1ab06a7667e41b2a2e3cab9fa6366faa390a7703051b091aa",
+ "prev": "CxpMTRnXpxyEaMkjsdpyQ5WoSRCWd6t2icXPPeR8Mbde3DDAJKiyPZnEgSJ4vEQxx5HquamNFdoN4wUGtjgCS4r",
+ "signature": "3ccKTWF7Q3wjHV98zaPRhxnQ4FcjbjKRG9YomvegEyZAoYDxA256ix76ycNcLACivWv88epCe9UYpZDMRzeim6RK",
+ "slot": 481364070,
+ "blockTime": 1797241538,
+ "signer": "2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco",
+ "memo": "stickiest/1 board 2026-W51 sha256:b3a7d22197c964a1ab06a7667e41b2a2e3cab9fa6366faa390a7703051b091aa prev:CxpMTRnXpxyEaMkjsdpyQ5WoSRCWd6t2icXPPeR8Mbde3DDAJKiyPZnEgSJ4vEQxx5HquamNFdoN4wUGtjgCS4r",
+ "status": "confirmed",
+ "attempts": 1,
+ "fee": 6918,
+ "createdAt": "2026-12-14T09:45:37.632Z",
+ "unitLimit": 95896,
+ "unitPrice": 20000,
+ "sealedAt": "2026-12-14T09:45:41.271Z"
+}

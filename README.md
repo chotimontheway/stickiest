@@ -107,7 +107,10 @@ The data is about Solana tokens (holder counts per Solana mint), and every weekl
   A memo signed by any other address does not count.
 - `SEAL_CLUSTER=devnet` by default, `mainnet-beta` when the wallet is funded (about 0.01 SOL covers more than 100 seals). A devnet seal is never shown as a mainnet seal.
 
-Status: **neither board (week 50, week 51) is sealed yet.** The signer address above holds 0 SOL on devnet and on mainnet (checked with getBalance on the public RPCs on 14 Dec 2026 at 09:22 UTC), and the public devnet faucet cannot be reached by RPC from a script. Every page says "Not sealed on Solana yet", and `node scripts/verify.mjs 2026-W51` prints FAIL "no confirmed seal" until a seal exists. To seal: send devnet SOL (for example from faucet.solana.com) or a little mainnet SOL to the signer, then run `npm run seal`; the site rebuilds itself with the seal.
+Status: **both boards are sealed on Solana mainnet as a chain** (14 Dec 2026), each one checked with `node scripts/verify.mjs` (Result: PASS):
+
+- Week 50, sha256 `7ec9d297d58ab582202ed774993a9f35e568d2fab5175a26f348bdb29c3bf09a`, prev genesis, slot 481363884, transaction [CxpMTRnXpxyEaMkjsdpyQ5WoSRCWd6t2icXPPeR8Mbde3DDAJKiyPZnEgSJ4vEQxx5HquamNFdoN4wUGtjgCS4r](https://explorer.solana.com/tx/CxpMTRnXpxyEaMkjsdpyQ5WoSRCWd6t2icXPPeR8Mbde3DDAJKiyPZnEgSJ4vEQxx5HquamNFdoN4wUGtjgCS4r), fee 6,274 lamports.
+- Week 51, sha256 `b3a7d22197c964a1ab06a7667e41b2a2e3cab9fa6366faa390a7703051b091aa`, prev the week 50 seal, slot 481364070, transaction [3ccKTWF7Q3wjHV98zaPRhxnQ4FcjbjKRG9YomvegEyZAoYDxA256ix76ycNcLACivWv88epCe9UYpZDMRzeim6RK](https://explorer.solana.com/tx/3ccKTWF7Q3wjHV98zaPRhxnQ4FcjbjKRG9YomvegEyZAoYDxA256ix76ycNcLACivWv88epCe9UYpZDMRzeim6RK), fee 6,918 lamports.
 
 ![The Verify page recomputes the board hash in the browser](docs/screenshots/verify.png)
 
@@ -116,7 +119,7 @@ Status: **neither board (week 50, week 51) is sealed yet.** The signer address a
 The live site runs on Vercel (project `stickiest`):
 
 - The pages, data files, cards, embeds and thread are the prebuilt `dist/` folder, served as static files by Vercel. Vercel runs no build and no install: `dist/` is built here with `npm run build` and `SITE_URL=https://stickiest.vercel.app`, so canonical links, share images and embeds use the production origin.
-- The read only JSON API (`/api/*` and `/healthz`) is one Vercel function, `api/index.js`, which runs the same `createApp` as `src/server.mjs` and reads only `data/boards` and `data/seals`. It needs no key, and no secret is set on Vercel.
+- The read only JSON API (`/api/*` and `/healthz`) is one Vercel function, `api/index.js`, which runs the same `createApp` as `src/server.mjs` and reads only `data/boards` and `data/seals`; `/api/seal/<week>` reads the seal transactions from the public Solana mainnet RPC (cached 10 minutes). It needs no key, and no secret is set on Vercel.
 - `.vercelignore` uploads only `api`, `src`, `public`, `dist`, `data/boards`, `data/seals`, `package.json` and `vercel.json`; `.env` and keypairs never leave this machine. The CoinGecko key is used only by `npm run report` on this machine.
 - `vercel.json` sets the same security headers as the local server (CSP, `frame-ancestors *` only for `/embed/`, CORS for `/data/` and `/embed/`).
 - A new week goes live by running `npm run report` here and deploying again (`npx vercel deploy --prod`).
@@ -165,7 +168,7 @@ The Method page of the site has every rule and threshold in full.
 - The universe and market caps are read when a week's board is first built, which can be some days after its Monday (the sample board was built on 14 Dec 2026 for the week of 7 Dec 2026).
 - The holder peak and the price high need not be in the same week; each token page says which came first.
 - Divisions and exclusions come from CoinGecko categories plus a short reviewed list, so a misfiled coin can still slip in or out. Every excluded coin is listed on the Method page with its reason.
-- The sample board is not sealed on Solana yet (see How Solana is used).
+- A seal proves a board was not edited after it was written to Solana. It does not make the data right.
 - Not financial advice.
 
 ## Tests

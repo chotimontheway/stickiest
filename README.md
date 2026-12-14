@@ -2,7 +2,7 @@
 
 **When the price crashed, who stayed?** A weekly league table of Solana tokens ranked by how much of their holder crowd is still there after the price fell, built from CoinGecko data and sealed on Solana.
 
-Live demo: [https://stickiest.vercel.app](https://stickiest.vercel.app) (the current board is week 51 of 2026, as of Monday 14 Dec 2026, 00:00 UTC; week 50 is in the archive). It also runs locally in two minutes (see Quick start).
+Live demo: [https://stickiest.vercel.app](https://stickiest.vercel.app), hosted on Vercel (static site plus one read only API function, see Hosting). The current board is week 51 of 2026, as of Monday 14 Dec 2026, 00:00 UTC; week 50 is in the archive. Both boards are sealed on Solana mainnet, and the Verify page checks them in your browser: [https://stickiest.vercel.app/verify/](https://stickiest.vercel.app/verify/). It also runs locally in two minutes (see Quick start).
 
 Data from CoinGecko: [https://www.coingecko.com](https://www.coingecko.com)
 
@@ -64,7 +64,7 @@ Put them in `.env`. If you also run Rug Detective next to this folder, `npm run 
 Other commands:
 
 ```
-npm test                       # 170 tests, no network
+npm test                       # 181 tests, no network
 npm run report                 # fetch from CoinGecko, build this week's board, export data and rebuild the site
 node src/report.mjs --dry-run  # prints an upper bound of the CoinGecko calls a run would make, writes nothing
 npm run build                  # rebuild dist/ from the board files only (no API calls)
@@ -112,11 +112,11 @@ Status: **both boards are sealed on Solana mainnet as a chain** (14 Dec 2026), e
 - Week 50, sha256 `7ec9d297d58ab582202ed774993a9f35e568d2fab5175a26f348bdb29c3bf09a`, prev genesis, slot 481363884, transaction [CxpMTRnXpxyEaMkjsdpyQ5WoSRCWd6t2icXPPeR8Mbde3DDAJKiyPZnEgSJ4vEQxx5HquamNFdoN4wUGtjgCS4r](https://explorer.solana.com/tx/CxpMTRnXpxyEaMkjsdpyQ5WoSRCWd6t2icXPPeR8Mbde3DDAJKiyPZnEgSJ4vEQxx5HquamNFdoN4wUGtjgCS4r), fee 6,274 lamports.
 - Week 51, sha256 `b3a7d22197c964a1ab06a7667e41b2a2e3cab9fa6366faa390a7703051b091aa`, prev the week 50 seal, slot 481364070, transaction [3ccKTWF7Q3wjHV98zaPRhxnQ4FcjbjKRG9YomvegEyZAoYDxA256ix76ycNcLACivWv88epCe9UYpZDMRzeim6RK](https://explorer.solana.com/tx/3ccKTWF7Q3wjHV98zaPRhxnQ4FcjbjKRG9YomvegEyZAoYDxA256ix76ycNcLACivWv88epCe9UYpZDMRzeim6RK), fee 6,918 lamports.
 
-![The Verify page recomputes the board hash in the browser](docs/screenshots/verify.png)
+![The Verify page reads the week 51 seal from Solana mainnet and matches it with the hash computed in the browser](docs/screenshots/verify.png)
 
 ## Hosting
 
-The live site runs on Vercel (project `stickiest`):
+The live site runs on Vercel (project `stickiest`, production URL [https://stickiest.vercel.app](https://stickiest.vercel.app)). The screenshots in `docs/screenshots/` were taken from that production site on 14 Dec 2026. How it is set up:
 
 - The pages, data files, cards, embeds and thread are the prebuilt `dist/` folder, served as static files by Vercel. Vercel runs no build and no install: `dist/` is built here with `npm run build` and `SITE_URL=https://stickiest.vercel.app`, so canonical links, share images and embeds use the production origin.
 - The read only JSON API (`/api/*` and `/healthz`) is one Vercel function, `api/index.js`, which runs the same `createApp` as `src/server.mjs` and reads only `data/boards` and `data/seals`; `/api/seal/<week>` reads the seal transactions from the public Solana mainnet RPC (cached 10 minutes). It needs no key, and no secret is set on Vercel.
@@ -174,7 +174,7 @@ The Method page of the site has every rule and threshold in full.
 
 ## Tests
 
-`npm test` runs 170 tests with `node:test` and no network: metrics and flags on real recorded CoinGecko answers (TRUMP, BONK, WIF, RAY and others in `test/fixtures/`), the universe rules, board ranking and ties, canonical JSON and hashing, the seal transaction bytes against a golden value, the verify script (PASS on a good chain, FAIL on a changed number, a wrong signer, a devnet seal shown as mainnet, a chain that runs backwards), the server routes and input validation, the Vercel function and its rewrites and upload list, and text rules over everything shipped (no em or en dashes, no shortened addresses, CoinGecko attribution on every page, no key value in any file).
+`npm test` runs 181 tests with `node:test` and no network: metrics and flags on real recorded CoinGecko answers (TRUMP, BONK, WIF, RAY and others in `test/fixtures/`), the universe rules, board ranking and ties, canonical JSON and hashing, the seal transaction bytes against a golden value, the verify script (PASS on a good chain, FAIL on a changed number, a wrong signer, a devnet seal shown as mainnet, a chain that runs backwards), the server routes and input validation, the Vercel function and its rewrites and upload list, and text rules over everything shipped (no em or en dashes, no shortened addresses, CoinGecko attribution on every page, no key value in any file).
 
 ## Text rules
 

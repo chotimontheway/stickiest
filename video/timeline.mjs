@@ -10,21 +10,21 @@ export const FRAMES_PER_BAR = Math.round(BAR * FPS); // 80
 // that the music hits too.
 export const SCENES = [
   { id: 'hook', bars: 3, cue: 1 },    // TRUMP: the price line falls, then the holder share
-  { id: 'title', bars: 2 },
+  { id: 'title', bars: 1 },
   { id: 'home', bars: 7 },            // the live home page: masthead, headline of the week, league map
   { id: 'table', bars: 8 },           // the league table, two tabs clicked
   { id: 'search', bars: 3 },          // TRUMP typed into the search box, its row clicked
   { id: 'token', bars: 9 },           // the TRUMP page; "Compare TRUMP head to head" clicked
   { id: 'vs', bars: 6 },              // head to head, the TRUMP v MELANIA matchup clicked
   { id: 'fade', bars: 4 },            // The fade, opened from the menu
-  { id: 'verify', bars: 10, cue: 4 },  // Verify, opened from the menu: the hash and the seal on Solana
-  { id: 'data', bars: 5 },            // the six CoinGecko endpoints
-  { id: 'outro', bars: 4 },
+  { id: 'verify', bars: 8, cue: 4 },   // Verify, opened from the menu: the hash and the seal on Solana
+  { id: 'data', bars: 4 },            // the six CoinGecko endpoints
+  { id: 'outro', bars: 2 },
 ];
 
 // moments inside scenes, in frames from the scene's start, that the picture and the sound share
 export const MOMENTS = {
-  tabGrowth: 300,     // "Growing while falling" is clicked
+  tabGrowth: 290,     // "Growing while falling" is clicked
   tabLosing: 460,     // "Losing holders fastest" is clicked
   tabStickiest: 22,   // back to "Stickiest"
   searchFocus: 70,    // the cursor clicks into the search box

@@ -31,15 +31,14 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
 .hook-lab { position: absolute; font: 600 18px/1.2 var(--sans); white-space: nowrap; }
 .hook-lab small { display: block; font-weight: 400; font-size: 14px; color: var(--ink2); }
 .hook-axis { position: absolute; font: 500 13px/1 var(--sans); color: var(--ink2); }
-.hook-foot { position: absolute; left: 110px; right: 110px; top: 610px; display: flex; justify-content: space-between; align-items: baseline; }
-.hook-q { font: 600 24px/1.3 var(--sans); color: var(--ink); }
+.hook-foot { position: absolute; left: 110px; right: 110px; top: 598px; display: flex; justify-content: space-between; align-items: baseline; }
+.hook-q { font: 700 34px/1.2 var(--serif); letter-spacing: -0.005em; color: var(--ink); }
 
 /* title and outro */
 .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .logo { width: 84px; height: 84px; }
 .name { font: 700 76px/1.05 var(--serif); letter-spacing: -0.015em; margin: 14px 0 0; }
 .rule2 { width: 760px; height: 5px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 18px 0 18px; }
-.tag { font: 400 24px/1.45 var(--sans); color: var(--ink2); max-width: 860px; }
 .links { margin-top: 26px; display: grid; grid-template-columns: auto auto; gap: 12px 22px; align-items: baseline; text-align: left; }
 .links .k { color: var(--ink2); font: 600 16px/1.3 var(--sans); text-align: right; text-transform: uppercase; letter-spacing: 0.08em; }
 .links .v { font: 600 26px/1.3 var(--mono); color: var(--ink); }

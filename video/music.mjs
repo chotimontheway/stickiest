@@ -220,11 +220,11 @@ export function renderMusic() {
     E: { bass: 40, pad: [52, 56, 59, 62], arp: [40, 47, 52, 56, 59, 62, 68, 71] },
   };
   const PROG = {
-    hook: ['Am', 'F', 'C'], title: ['F', 'G'],
+    hook: ['Am', 'F', 'C'], title: ['G'],
     home: ['Am', 'F', 'C', 'G', 'Am', 'F', 'G'], table: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G'],
     search: ['Dm', 'F', 'G'], token: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G', 'Am'], vs: ['F', 'C', 'Dm', 'G', 'Am', 'G'],
-    fade: ['F', 'C', 'Dm', 'G'], verify: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G', 'Dm', 'G'], data: ['F', 'G', 'Am', 'F', 'G'],
-    outro: ['Am', 'F', 'C', 'C'],
+    fade: ['F', 'C', 'Dm', 'G'], verify: ['Am', 'F', 'C', 'G', 'Am', 'F', 'Dm', 'G'], data: ['F', 'G', 'Am', 'G'],
+    outro: ['Am', 'C'],
   };
   const chordOf = [], partOf = [], barIn = [];
   for (const s of SCENES) {
@@ -265,8 +265,8 @@ export function renderMusic() {
         break;
       case 'title':
         bassNote(T, ch.bass, BAR * 0.9, 0.4);
-        plucks(T, ch, 0.3, 0.3, k === 1);
-        if (k === 1) for (let q = 0; q < 8; q++) hat(T + q * 2 * STEP, 0.05 + q * 0.02, 0.02);
+        plucks(T, ch, 0.3, 0.3, k % 2 === 1);
+        if (k === scene('title').bars - 1) for (let q = 0; q < 8; q++) hat(T + q * 2 * STEP, 0.05 + q * 0.02, 0.02);
         break;
       case 'home': case 'table': case 'token': case 'vs': case 'search': {
         const light = (p === 'home' && k === 0) || p === 'search';
@@ -298,8 +298,8 @@ export function renderMusic() {
         plucks(T, ch, 0.34, 0.36, k % 2 === 1);
         break;
       case 'outro':
-        if (k < 2) { halfTime(T, 1.05, 0.5); softBass(T, ch.bass, 0.62); plucks(T, ch, 0.34, 0.34, k === 1); }
-        else if (k === 2) { bassNote(T, ch.bass, BAR * 0.9, 0.45); plucks(T, ch, 0.26, 0.28); }
+        // the groove, then the last bar rings out
+        if (k < scene('outro').bars - 1) { halfTime(T, 1.05, 0.5); softBass(T, ch.bass, 0.62); plucks(T, ch, 0.34, 0.34, k % 2 === 1); }
         else { bassNote(T, ch.bass, BAR * 0.95, 0.5); [7, 4, 2, 0].forEach((n, q) => pluck(T + q * BEAT, ch.arp[n], 0.28 - q * 0.04, 0.3, 0.3)); bell(T, 76, 0.4, 1.3, 0.14); }
         break;
     }
@@ -336,7 +336,7 @@ export function renderMusic() {
     const b = Math.min(BARS - 1, Math.floor(s / BAR));
     const p = partOf[b];
     if (p === 'hook') return 700 + (s / t('title')) * 700;
-    if (p === 'outro' && barIn[b] >= 2) return 2600 * Math.pow(0.3, Math.max(0, s - (DURATION - 4)) / 4);
+    if (p === 'outro' && barIn[b] >= scene('outro').bars - 1) return 2600 * Math.pow(0.3, Math.max(0, s - (DURATION - 4)) / 4);
     return quiet.has(p) ? 1400 : 2200;
   };
   const padGain = s => { const p = partOf[Math.min(BARS - 1, Math.floor(s / BAR))]; return quiet.has(p) ? 1.45 : 1.1; };

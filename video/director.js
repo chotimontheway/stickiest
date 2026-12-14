@@ -124,7 +124,8 @@
     const cam = S.cam || { fx: 640, fy: 360, s: 1 };
     const s = cam.s;
     let tx = 640 - cam.fx * s, ty = 360 - cam.fy * s;
-    tx = Math.min(0, Math.max(1280 - 1280 * s, tx));
+    // below a scale of 1 the page is narrower than the frame: it may sit anywhere between the two edges
+    tx = Math.min(Math.max(0, 1280 - 1280 * s), Math.max(Math.min(0, 1280 - 1280 * s), tx));
     ty = Math.min(0, Math.max(Math.min(0, 720 - BAND - docH * s), ty));
     b.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${s.toFixed(4)})`;
     const V = (x, y) => [tx + x * s, ty + y * s];
@@ -169,12 +170,14 @@
     // is drawn first, so the caret test below reads the page, not the band
     O.scrim.style.display = 'none'; O.cap.style.display = 'none'; O.fade.style.display = 'none';
     const t0 = Math.min(720 - BAND, Number.isFinite(S.mask) ? ty + S.mask * s : Infinity);
-    O.scrim.style.top = `${bandTop(t0)}px`;
+    const top = bandTop(t0);
+    O.scrim.style.top = `${top}px`;
     O.scrim.style.display = ''; O.cap.style.display = ''; O.fade.style.display = '';
     const w = S.wash;
     if (w && w.o > 0) {
       const [x, y] = V(w.x - 10, w.y - 10);
-      Object.assign(O.wash.style, { left: `${x}px`, top: `${y}px`, width: `${(w.w + 20) * s}px`, height: `${(w.h + 20) * s}px`, opacity: 1, boxShadow: `0 0 0 4000px rgba(${PAPER},${(0.94 * w.o).toFixed(3)})` });
+      // w.a: how much of the page around the box is covered (1: none of it shows)
+      Object.assign(O.wash.style, { left: `${x}px`, top: `${y}px`, width: `${(w.w + 20) * s}px`, height: `${(w.h + 20) * s}px`, opacity: 1, boxShadow: `0 0 0 4000px rgba(${PAPER},${((w.a ?? 0.94) * w.o).toFixed(3)})` });
     } else O.wash.style.opacity = 0;
     O.tag.style.opacity = S.tag === false ? 0 : 1;
 
@@ -186,6 +189,36 @@
     } else O.hl.style.opacity = 0;
 
     O.fade.style.opacity = S.fade || 0;
-    return true;
+
+    // every dash mark or double hyphen of the page that shows in this frame: above the band, inside the
+    // box of a wash that hides the rest, and not under a full fade (video/render.mjs stops the film on one)
+    if ((S.fade || 0) >= 0.99) return { dashes: [] };
+    let box = { l: 0, t: 0, r: 1280, b: top };
+    if (w && w.o * (w.a ?? 0.94) >= 0.99) {
+      const [x, y] = V(w.x - 10, w.y - 10);
+      box = { l: Math.max(0, x), t: Math.max(0, y), r: Math.min(1280, x + (w.w + 20) * s), b: Math.min(top, y + (w.h + 20) * s) };
+    }
+    return { dashes: dashesIn(box) };
+  };
+
+  const DASH = /[‒-―]|--/g;
+  const dashesIn = box => {
+    const out = [];
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const t = n.nodeValue;
+      DASH.lastIndex = 0;
+      if (!t || !DASH.test(t)) continue;
+      const el = n.parentElement;
+      if (!el || getComputedStyle(el).visibility !== 'visible') continue;
+      DASH.lastIndex = 0;
+      for (let m = DASH.exec(t); m; m = DASH.exec(t)) {
+        const r = document.createRange();
+        r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        const seen = [...r.getClientRects()].some(g => g.width > 0 && g.right > box.l && g.left < box.r && g.bottom > box.t && g.top < box.b);
+        if (seen) out.push(t.replace(/\s+/g, ' ').trim().slice(0, 120));
+      }
+    }
+    return [...new Set(out)];
   };
 })();

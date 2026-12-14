@@ -59,8 +59,7 @@
       E.logo = logo(84); E.k = el('div', 'kick', D.kicker); E.k.style.marginTop = '22px';
       E.name = el('div', 'name', 'Stickiest Communities');
       E.rule = el('div', 'rule2');
-      E.tag = el('div', 'tag', D.tag);
-      c.append(E.logo, E.k, E.name, E.rule, E.tag);
+      c.append(E.logo, E.k, E.name, E.rule);
       E.curtain = el('div', 'curtain');
       S.append(c, E.curtain);
     },
@@ -128,11 +127,10 @@
       curtain(f, n, 1, 14);
     },
     title(f, n) {
-      show(E.logo, ramp(f, 0, 14), 14);
-      show(E.k, ramp(f, 4, 18), 10);
-      show(E.name, ramp(f, 6, 22), 16);
-      E.rule.style.opacity = ramp(f, 12, 26); E.rule.style.transform = `scaleX(${0.6 + 0.4 * ramp(f, 12, 30)})`;
-      show(E.tag, ramp(f, 16, 34), 10);
+      show(E.logo, ramp(f, 0, 10), 14);
+      show(E.k, ramp(f, 2, 12), 10);
+      show(E.name, ramp(f, 4, 16), 16);
+      E.rule.style.opacity = ramp(f, 8, 18); E.rule.style.transform = `scaleX(${0.6 + 0.4 * ramp(f, 8, 24)})`;
       S.style.transform = `scale(${1 + 0.015 * (f / n)})`;
       curtain(f, n, 12, 12);
     },
@@ -141,15 +139,15 @@
       show(E.t, ramp(f, 4, 20)); show(E.s, ramp(f, 10, 28), 10);
       E.list.style.opacity = ramp(f, 14, 26);
       E.rows.forEach((r, i) => show(r, ramp(f, 22 + i * 18, 38 + i * 18), 10));
-      show(E.foot, ramp(f, 140, 160), 8);
+      show(E.foot, ramp(f, 120, 140), 8);
       curtain(f, n, 12, 14);
     },
     outro(f, n) {
-      show(E.logo, ramp(f, 0, 14), 14); show(E.name, ramp(f, 3, 18), 14); show(E.k, ramp(f, 8, 22), 10);
-      E.linkEls.forEach(([a, b], i) => { const o = ramp(f, 12 + i * 5, 28 + i * 5); show(a, o, 10); show(b, o, 10); });
-      show(E.foot, ramp(f, 30, 48), 8);
+      show(E.logo, ramp(f, 0, 10), 14); show(E.name, ramp(f, 2, 14), 14); show(E.k, ramp(f, 6, 18), 10);
+      E.linkEls.forEach(([a, b], i) => { const o = ramp(f, 10 + i * 4, 24 + i * 4); show(a, o, 10); show(b, o, 10); });
+      show(E.foot, ramp(f, 24, 38), 8);
       S.style.transform = `scale(${1 + 0.012 * (f / n)})`;
-      curtain(f, n, 10, 26);
+      curtain(f, n, 8, 20);
     },
   };
 

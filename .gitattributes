@@ -1,0 +1,6 @@
+# Keep LF line endings in every checkout (Windows included): the thread, the data files and the test
+# fixtures are read byte for byte, and a board file must hash the same on every machine.
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+*.ico binary

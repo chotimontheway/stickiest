@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env*
+!.env.example
+*.log
+data/cache/
+data/usage.json
+data/usage.json.lock/
+data/runs/
+# Solana keypair files never belong in the repo
+*keypair*.json
+id.json
+*.key

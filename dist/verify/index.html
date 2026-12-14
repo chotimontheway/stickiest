@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify | Stickiest Communities</title>
+<meta name="description" content="Recompute the SHA-256 of a weekly board in your browser and compare it with the memo written on Solana.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161511" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stickiest Communities">
+<meta property="og:title" content="Verify">
+<meta property="og:description" content="Recompute the SHA-256 of a weekly board in your browser and compare it with the memo written on Solana.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/SourceSerif4-Semibold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/theme.js"></script>
+<script type="module" src="/js/verify.js"></script>
+<script type="application/json" id="page-data">{"weeks":[{"week":"2026-W50","asOf":"2026-12-07T00:00:00Z","sha256":"7ec9d297d58ab582202ed774993a9f35e568d2fab5175a26f348bdb29c3bf09a","bytes":1060840,"seal":null}],"address":"2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco"}</script>
+</head>
+<body class="page-verify" data-week="2026-W50">
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0"></svg>
+<a class="skip" href="#main">Skip to content</a><header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="/" aria-label="Stickiest Communities, home"><svg class="brand-mark" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1.5 L29.5 5.5 V17 C29.5 25.8 23.6 31.6 16 34.5 C8.4 31.6 2.5 25.8 2.5 17 V5.5 Z"/><path class="brand-line" d="M7 14 L12 19 L17 15 L25 22"/></svg><span>Stickiest</span></a>
+<nav class="nav" aria-label="Main"><a href="/"><span class="n-long">The table</span><span class="n-short" aria-hidden="true">Table</span></a><a href="/vs/"><span class="n-long">Head to head</span><span class="n-short" aria-hidden="true">Compare</span></a><a href="/fade/"><span class="n-long">The fade</span><span class="n-short" aria-hidden="true">Fade</span></a><a href="/method/">Method</a><a href="/verify/" aria-current="page">Verify</a><a href="/weeks/">Archive</a></nav>
+<button type="button" class="theme-btn" data-theme-toggle aria-label="Colour theme: automatic. Change theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3 A7 7 0 0 1 10 17 Z"/></svg><span class="theme-label">Auto</span></button>
+</div></header><main id="main"><div class="masthead masthead-small"><div class="wrap">
+
+<div class="mast-rule" aria-hidden="true"></div>
+<div class="mast-line"><span class="mast-week"><b>Week 50, 2026</b> <span class="mast-asof">(as of Mon 7 Dec 2026, 00:00 UTC)</span></span><span class="mast-right"><a class="badge badge-none" href="/verify/?week=2026-W50" title="The board's SHA-256 has not been written to Solana as a memo yet. Its hash is still checkable on the Verify page.">Not sealed on Solana yet</a><a class="cg mast-cg" href="https://www.coingecko.com" rel="noopener" target="_blank">Data from CoinGecko</a></span></div>
+</div></div><article class="wrap prose verify">
+<h1 class="page-h">Verify a board</h1>
+<p class="lead">Every weekly board is one JSON file. This page downloads it, computes its SHA-256 in your browser and compares the result with the memo written on Solana. You do not need to trust this server: the explorer link and the command line check read the chain directly.</p>
+<p class="notice" data-week-notice hidden></p>
+<div class="verify-pick"><label for="week-pick" class="label">Week</label><select id="week-pick"><option value="2026-W50">Week 50, 2026 (2026-W50)</option></select></div>
+
+<ol class="vsteps">
+<li class="vstep" data-step="file"><h2 class="vstep-h"><span class="vnum">1</span> The board file</h2>
+<p>Published file: <a data-raw href="/data/2026-W50/board.json">/data/2026-W50/board.json</a> (<span data-bytes>1,060,840</span> bytes), also served at <a data-api-raw href="/api/boards/2026-W50/raw">/api/boards/2026-W50/raw</a>.</p>
+<dl class="kv"><dt>SHA-256 at build time</dt><dd><code class="hash" data-built>7ec9d297d58ab582202ed774993a9f35e568d2fab5175a26f348bdb29c3bf09a</code></dd>
+<dt>SHA-256 computed in your browser</dt><dd><code class="hash" data-computed>Computing...</code></dd>
+<dt>Canonical form</dt><dd data-canonical>Checking...</dd></dl>
+<p class="result" data-file-result role="status" aria-live="polite"></p>
+<p class="muted vnote">This first check only shows that the file you downloaded is intact: it compares it with the hash this site published when it was built. The independent check is step 2, the memo on Solana.</p></li>
+
+<li class="vstep" data-step="seal"><h2 class="vstep-h"><span class="vnum">2</span> The seal on Solana</h2>
+<div data-seal-box><p class="muted">Reading the seal record...</p></div></li>
+
+<li class="vstep"><h2 class="vstep-h"><span class="vnum">3</span> The project signer</h2>
+<p>Every seal is signed by this address. A memo signed by anyone else does not count.</p><p><span class="addr"><code>2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco</code><button type="button" class="copy" data-copy="2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco" aria-label="Copy signer address">Copy</button></span></p><p class="links"><a href="https://explorer.solana.com/address/2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco?cluster=devnet" rel="noopener" target="_blank">Signer on Solana Explorer (devnet)</a><a href="https://explorer.solana.com/address/2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco" rel="noopener" target="_blank">Signer on Solana Explorer (mainnet)</a></p></li>
+
+<li class="vstep"><h2 class="vstep-h"><span class="vnum">4</span> Check it yourself</h2>
+<p>The command line check uses Node built ins only. It loads the board, recomputes the hash, reads the seal transaction from a public Solana RPC, checks the memo and the signer, and walks the chain of previous seals back to the first one.</p>
+<div class="cmd"><code data-cmd>node scripts/verify.mjs 2026-W50</code><button type="button" class="copy" data-copy="node scripts/verify.mjs 2026-W50" data-cmd-copy aria-label="Copy command">Copy</button></div>
+<div class="cmd"><code data-cmd-site>node scripts/verify.mjs 2026-W50 --site http://localhost:8822</code><button type="button" class="copy" data-copy="node scripts/verify.mjs 2026-W50 --site http://localhost:8822" data-cmd-site-copy aria-label="Copy command">Copy</button></div></li>
+
+<li class="vstep"><h2 class="vstep-h"><span class="vnum">5</span> The chain of seals</h2>
+<p class="muted">No board has been sealed yet on any cluster. The first seal will carry prev:genesis, and each later seal names the one before it.</p></li>
+</ol>
+<p>Memo format: <code class="mono-wrap">stickiest/1 board &lt;week&gt; sha256:&lt;64 hex&gt; prev:&lt;previous signature or genesis&gt;</code></p>
+<p><a class="cg" href="https://www.coingecko.com" rel="noopener" target="_blank">Data from CoinGecko</a>. The hash covers every number on the board.</p>
+</article></main><footer class="footer"><div class="wrap">
+<div class="footer-grid">
+<div><p class="footer-name">Stickiest Communities</p><p class="footer-tag">The price crashed. How much of the crowd is still here?</p><p>A weekly league table of Solana tokens ranked by how well they kept their holders after their price fell.</p></div>
+<div><h2 class="footer-h">Read</h2><ul><li><a href="/vs/">Head to head</a></li><li><a href="/fade/">The fade</a></li><li><a href="/method/">Method</a></li><li><a href="/verify/">Verify a board</a></li><li><a href="/embed/top10.html">Top 10 widget</a></li></ul></div>
+<div><h2 class="footer-h">Archive</h2><ul><li><a href="/">Week 50, 2026</a></li><li><a href="/weeks/">All weeks</a></li></ul></div>
+</div>
+<p class="footer-legal">Not financial advice. <a class="cg" href="https://www.coingecko.com" rel="noopener" target="_blank">Data from CoinGecko</a>. Holder counts are net counts from CoinGecko onchain data; prices are CoinGecko daily prices at 00:00 UTC.</p>
+</div></footer>
+</body>
+</html>

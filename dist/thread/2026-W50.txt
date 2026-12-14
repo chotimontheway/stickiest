@@ -1,0 +1,28 @@
+1/6
+Stickiest Communities, week 50 2026. The price crashed. How much of the crowd is still here?
+
+OOB keeps the top spot: its crowd peaked after the price high and 98.7% of that peak still holds, price 99.6% below its high since 12 Nov 2025.
+
+2/6
+Top 5 by score (holders kept x price fall):
+1. OOB 98.4: kept 98.7%, price -99.6%
+2. ELIZAOS 98.1: kept 100.0%, price -98.1%
+3. GST-SOL 98.0: kept 99.4%, price -98.7%
+4. OTK 97.8: kept 99.7%, price -98.0%
+5. HNT 97.6: kept 99.7%, price -97.9%
+
+3/6
+Same weekend, different fans: TRUMP kept 84.9% of its holders, MELANIA 73.0%. Prices are 98.3% and 99.5% below their highs.
+
+4/6
+Losing holders fastest, over 4 weeks:
+XFEE -44% (sudden drop 23 Nov 2026, often dust accounts closing)
+WET -29% (sudden drop 30 Nov 2026, often dust accounts closing)
+POLIS -22% (sudden drop 7 Dec 2026, often dust accounts closing)
+
+5/6
+Method: score = 100 x share of holders kept since the holder peak x share of price lost since the high. Net holder counts, weekly points, daily closes. Only tokens whose price at least halved are ranked.
+
+6/6
+Not sealed yet.
+Data from CoinGecko: https://www.coingecko.com

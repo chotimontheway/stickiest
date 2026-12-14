@@ -1,0 +1,24 @@
+{
+  "name": "stickiest-communities",
+  "version": "0.1.0",
+  "description": "A weekly league table of Solana tokens ranked by how well they kept their holders after their price fell. Data from CoinGecko; each board's SHA-256 can be sealed on Solana as a memo.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "keygen": "node scripts/keygen.mjs",
+    "report": "node src/report.mjs",
+    "build": "node src/build.mjs",
+    "seal": "node scripts/seal.mjs",
+    "verify": "node scripts/verify.mjs",
+    "start": "node src/server.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

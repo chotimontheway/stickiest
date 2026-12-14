@@ -1,0 +1,5394 @@
+{
+ "week": "2026-W50",
+ "takenAt": "2026-12-14T08:25:23Z",
+ "tokens": [
+  {
+   "id": "mansory-token",
+   "mint": "1xdtu7y3LkkrVCAbm5KGKfYzq1qgKhxxk5AaJBqpump",
+   "symbol": "MNSRY",
+   "name": "Mansory Token",
+   "image": "https://coin-images.coingecko.com/coins/images/54875/large/token.png?1742245333",
+   "marketCap": 5118045,
+   "division": "Other",
+   "categories": [
+    "Retail",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Real World Assets (RWA)",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "kled-ai",
+   "mint": "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm",
+   "symbol": "KLED",
+   "name": "Kled AI",
+   "image": "https://coin-images.coingecko.com/coins/images/56007/large/kled-logo.jpg?1748002176",
+   "marketCap": 11106861,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "AI Framework",
+    "Believe.app Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "maneki",
+   "mint": "25hAyBQfoDhfWx9ay6rarbgvWGwDdNqcHsXS3jQ3mTDJ",
+   "symbol": "MANEKI",
+   "name": "MANEKI",
+   "image": "https://coin-images.coingecko.com/coins/images/37292/large/image.png?1713947985",
+   "marketCap": 1342428,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "minimini",
+   "mint": "2JcXacFwt9mVAwBQ5nZkYwCyXQkRcdsYrDXn6hj22SbP",
+   "symbol": "MINI",
+   "name": "mini",
+   "image": "https://coin-images.coingecko.com/coins/images/37777/large/image_%284%29.png?1715581636",
+   "marketCap": 350077,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem",
+    "Murad Picks"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "gohome",
+   "mint": "2Wu1g2ft7qZHfTpfzP3wLdfPeV1is4EwQ3CXBfRYAciD",
+   "symbol": "GOHOME",
+   "name": "GOHOME",
+   "image": "https://coin-images.coingecko.com/coins/images/54909/large/20250314_132950.png?1742455637",
+   "marketCap": 29918591,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "riv-coin",
+   "mint": "2bpT3ksMdwdZ6DuHyq3FDUr7HDwvZ5DRZoT1fUPALJaH",
+   "symbol": "RIV",
+   "name": "RIV Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/102172629/large/2c4dh65jq5s4kascsjba3smvc3a5.?1774406074",
+   "marketCap": 4880870,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Governance"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "claudia-2",
+   "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "symbol": "CLAUDIA",
+   "name": "Claudia",
+   "image": "https://coin-images.coingecko.com/coins/images/102179377/large/claudia.png?1795766808",
+   "marketCap": 11438375,
+   "division": "Meme",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Entertainment",
+    "Solana Ecosystem",
+    "Meme",
+    "AI Agents",
+    "TikTok Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "psyopanime",
+   "mint": "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump",
+   "symbol": "PSYOPANIME",
+   "name": "PsyopAnime",
+   "image": "https://coin-images.coingecko.com/coins/images/102171857/large/2WnkMtpz_400x400.jpg?1770119888",
+   "marketCap": 434350,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Anime-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "peanut-the-squirrel",
+   "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+   "symbol": "PNUT",
+   "name": "Peanut the Squirrel",
+   "image": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png?1734941241",
+   "marketCap": 24120399,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Zoo-Themed",
+    "Memorial Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pudgy-penguins",
+   "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "image": "https://coin-images.coingecko.com/coins/images/52622/large/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+   "marketCap": 212400852,
+   "division": "Meme",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Meme",
+    "Ethereum Ecosystem",
+    "Solana Meme",
+    "Hyperliquid Ecosystem",
+    "Binance HODLer Airdrops",
+    "Airdropped Tokens by NFT Projects",
+    "Abstract Ecosystem",
+    "Made in USA",
+    "HyperEVM Ecosystem",
+    "IP Meme",
+    "Robinhood Ecosystem"
+   ],
+   "otherChains": [
+    "abstract",
+    "binance-smart-chain",
+    "ethereum",
+    "hyperevm",
+    "hyperliquid",
+    "robinhood"
+   ]
+  },
+  {
+   "id": "graphite-protocol",
+   "mint": "31k88G5Mq7ptbRDf3AM13HAq6wRQHXHikR8hik7wPygk",
+   "symbol": "GP",
+   "name": "Graphite Protocol",
+   "image": "https://coin-images.coingecko.com/coins/images/30359/large/tweet_to_image_pp_%284%29.jpeg?1696529258",
+   "marketCap": 7265452,
+   "division": "Infrastructure",
+   "categories": [
+    "Infrastructure",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "doge-pepe-4",
+   "mint": "33jENUQnjoitkMFpvNJcSHyLAHFWJuHwT6E3E8CNpump",
+   "symbol": "DOPE",
+   "name": "Doge Pepe",
+   "image": "https://coin-images.coingecko.com/coins/images/102179605/large/dope_logo.png?1792395332",
+   "marketCap": 479728,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "375ai",
+   "mint": "375aiUqZERLrB9sHtsArKr4nuWCgBrtqibUDBMGeLvZC",
+   "symbol": "EAT",
+   "name": "375ai",
+   "image": "https://coin-images.coingecko.com/coins/images/69869/large/375_Mark_1_-_Resized.png?1761789333",
+   "marketCap": 1069536,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Infrastructure",
+    "Solana Ecosystem",
+    "DePIN",
+    "CoinList Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "new-xai-gork",
+   "mint": "38PgzpJYu2HkiYvV8qePFakB8tuobPdGm2FFEn7Dpump",
+   "symbol": "GORK",
+   "name": "New XAI Gork",
+   "image": "https://coin-images.coingecko.com/coins/images/55463/large/gork-logo.jpg?1746178959",
+   "marketCap": 317075,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "barking-puppy",
+   "mint": "3B1ijcocM5EDga6XxQ7JLW7weocQPWWjuhBYG8Vepump",
+   "symbol": "BP",
+   "name": "Barking Puppy",
+   "image": "https://coin-images.coingecko.com/coins/images/102171885/large/barkingpuppyicon.png?1770351629",
+   "marketCap": 2557861,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "teh-epik-duck",
+   "mint": "3BgwJ8b7b9hHX4sgfZ2KJhv9496CoVfsMK2YePevsBRw",
+   "symbol": "EPIK",
+   "name": "TEH EPIK DUCK",
+   "image": "https://coin-images.coingecko.com/coins/images/36823/large/EpikDuck-PFP.JPG?1736975507",
+   "marketCap": 1109129,
+   "division": "Meme",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Arcade Games"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "solpump",
+   "mint": "3VW31dwix6k2EdzhDgZ2zB15J7FbHYQwAUqXgktRcJEX",
+   "symbol": "SOLPUMP",
+   "name": "SOLPUMP",
+   "image": "https://coin-images.coingecko.com/coins/images/69372/large/astronauttt.jpg?1758354030",
+   "marketCap": 1286010,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "tacz",
+   "mint": "3nqHijNUExsnjNBb15WJsJ2xisyMVGN6FK4aUgZk1Rwj",
+   "symbol": "TACZ",
+   "name": "TACZ",
+   "image": "https://coin-images.coingecko.com/coins/images/102178381/large/tacz_400x400.jpg?1789398547",
+   "marketCap": 256392,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "haroldonsol",
+   "mint": "3vgopg7xm3EWkXfxmWPUpcf7g939hecfqg18sLuXDzVt",
+   "symbol": "HAROLD",
+   "name": "Harold",
+   "image": "https://coin-images.coingecko.com/coins/images/51861/large/Harold.png?1732082036",
+   "marketCap": 10159882,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "alphablockai",
+   "mint": "3wtGGWZ8wLWW6BqtC5rxmkHdqvM62atUcGTH4cw3pump",
+   "symbol": "ALPHA",
+   "name": "AlphaBlockAI",
+   "image": "https://coin-images.coingecko.com/coins/images/70791/large/Untitled_design-33.png?1763798565",
+   "marketCap": 3212226,
+   "division": "Other",
+   "categories": [
+    "Analytics",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "8-bit-coin",
+   "mint": "3xvLSHrLcM7246X1vu34cM9gNX741kQrzqj6T2HhLvXp",
+   "symbol": "COIN",
+   "name": "8-Bit Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/39995/large/2024-08-29_20.42.45.jpg?1725066328",
+   "marketCap": 2473674,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "the-bitcoin-bull",
+   "mint": "42cXQvAAr7hcPBPWAS4ocVtDyeJ4Fa6gRR2uG4gppump",
+   "symbol": "TBB",
+   "name": "The Bitcoin Bull",
+   "image": "https://coin-images.coingecko.com/coins/images/102174811/large/IMG_7890.jpeg?1785002953",
+   "marketCap": 1374096,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "lc-shib",
+   "mint": "43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump",
+   "symbol": "LC",
+   "name": "LC SHIB",
+   "image": "https://coin-images.coingecko.com/coins/images/54024/large/LC_Token.png?1738024488",
+   "marketCap": 605391,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "tsuki",
+   "mint": "463SK47VkB7uE7XenTHKiVcMtxRsfNE2X4Q9wByaURVA",
+   "symbol": "TSUKI",
+   "name": "Tsuki",
+   "image": "https://coin-images.coingecko.com/coins/images/38556/large/IMG_6043.jpeg?1717999602",
+   "marketCap": 1988306,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "daddy-tate",
+   "mint": "4Cnk9EPnW5ixfLZatCPJjDB1PUtcRpVVgTQukm9epump",
+   "symbol": "DADDY",
+   "name": "Daddy Tate",
+   "image": "https://coin-images.coingecko.com/coins/images/38684/large/DADDY_TATE.png?1718336003",
+   "marketCap": 2567791,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ni-hao-cat-2",
+   "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+   "symbol": "MIHAO",
+   "name": "ni hao cat",
+   "image": "https://coin-images.coingecko.com/coins/images/102180225/large/g1i6vgqt2s0oe4tclnb3j8zbg8jz.?1794394690",
+   "marketCap": 3114345,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem",
+    "Chinese Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "salvor-2",
+   "mint": "4KxtNWc5XTL3cuyc8PJMchqB6RYggvEFeMub727GBAGS",
+   "symbol": "SALVOR",
+   "name": "Salvor",
+   "image": "https://coin-images.coingecko.com/coins/images/102179680/large/197A0EC1-F3A1-49AA-88AD-6DDB4C7FEE22.png?1792577194",
+   "marketCap": 530372,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "parcl",
+   "mint": "4LLbsb5ReP3yEtYzmXewyGjcir5uXtKFURtaEUVC2AHs",
+   "symbol": "PRCL",
+   "name": "Parcl",
+   "image": "https://coin-images.coingecko.com/coins/images/37078/large/ParclToken.png?1737478326",
+   "marketCap": 3759823,
+   "division": "DeFi",
+   "categories": [
+    "Tokenized Real Estate",
+    "Decentralized Finance (DeFi)",
+    "Tokenized Assets",
+    "Derivatives",
+    "Solana Ecosystem",
+    "Real World Assets (RWA)",
+    "Coinbase Ventures Portfolio",
+    "DragonFly Capital Portfolio",
+    "RWA Protocol",
+    "Made in USA",
+    "Governance"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "allinu",
+   "mint": "4MMQY9bwkxxTtsK3W227Q5ABT6yFY8Pmn9Ze7wmAXKY8",
+   "symbol": "ALLINU",
+   "name": "ALLINU",
+   "image": "https://coin-images.coingecko.com/coins/images/102178423/large/all_inu.png?1789535478",
+   "marketCap": 2235949,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "StonkFun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "soon-2",
+   "mint": "4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
+   "symbol": "SOON",
+   "name": "SOON",
+   "image": "https://coin-images.coingecko.com/coins/images/55124/large/red_2.PNG?1743843131",
+   "marketCap": 144071722,
+   "division": "Infrastructure",
+   "categories": [
+    "Infrastructure",
+    "Smart Contract Platform",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Layer 2 (L2)",
+    "Base Ecosystem",
+    "Cross-chain Communication",
+    "Hyperliquid Ecosystem",
+    "Binance Alpha Spotlight",
+    "HyperEVM Ecosystem",
+    "Base Native"
+   ],
+   "otherChains": [
+    "base",
+    "binance-smart-chain",
+    "hyperevm",
+    "hyperliquid"
+   ]
+  },
+  {
+   "id": "cryptocurrency-coin",
+   "mint": "4ikwYoNvoGEwtMbziUyYBTz1zRM6nmxspsfw9G7Bpump",
+   "symbol": "CRYPTO",
+   "name": "Cryptocurrency Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/55850/large/cc_200x200_bg.png?1747410965",
+   "marketCap": 2354186,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Ethereum Ecosystem",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": [
+    "ethereum"
+   ]
+  },
+  {
+   "id": "xmas-inu",
+   "mint": "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump",
+   "symbol": "XMAS",
+   "name": "xmas inu",
+   "image": "https://coin-images.coingecko.com/coins/images/102180528/large/1000102482.jpg?1796281387",
+   "marketCap": 1100974,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "raydium",
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "symbol": "RAY",
+   "name": "Raydium",
+   "image": "https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.jpg?1696513668",
+   "marketCap": 322673760,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Exchange (DEX)",
+    "Exchange-based Tokens",
+    "Decentralized Finance (DeFi)",
+    "Yield Farming",
+    "Automated Market Maker (AMM)",
+    "Perpetuals",
+    "Solana Ecosystem",
+    "Launchpad",
+    "GMCI DeFi Index",
+    "GMCI Index"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bobo-coin-2",
+   "mint": "4nV5gNwwP68zUDat26ySChREqVaQaLudfJBkSgEzpump",
+   "symbol": "BOBO",
+   "name": "Bobo",
+   "image": "https://coin-images.coingecko.com/coins/images/102173144/large/bobologo_testing123_123.png?1778035969",
+   "marketCap": 3232335,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "4chan-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "hivemapper",
+   "mint": "4vMsoUT2BWatFweudnQM1xedRLfJgJ7hswhcpz4xgBTy",
+   "symbol": "HONEY",
+   "name": "Hivemapper",
+   "image": "https://coin-images.coingecko.com/coins/images/28388/large/honey.png?1696527388",
+   "marketCap": 768229,
+   "division": "Infrastructure",
+   "categories": [
+    "Solana Ecosystem",
+    "DePIN",
+    "Multicoin Capital Portfolio",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "lunar-lad",
+   "mint": "5Kc2PwwPkyvRXC8wHgkVfKwxrMGktRuDpwTgAy1bpump",
+   "symbol": "LAD",
+   "name": "Lunar Lad",
+   "image": "https://coin-images.coingecko.com/coins/images/102172815/large/photo_2025-06-18_20-52-37.jpg?1775916996",
+   "marketCap": 294899,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "access-protocol",
+   "mint": "5MAYDfq5yxtudAhtfyuMBuHZjgAbaS9tbEyEQYAhDS5y",
+   "symbol": "ACS",
+   "name": "Access Protocol",
+   "image": "https://coin-images.coingecko.com/coins/images/28747/large/dR4FovX4_400x400.jpg?1696527727",
+   "marketCap": 6331879,
+   "division": "Other",
+   "categories": [
+    "SocialFi",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "troll-2",
+   "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+   "symbol": "TROLL",
+   "name": "TROLL",
+   "image": "https://coin-images.coingecko.com/coins/images/55282/large/Untitled_design.png?1777015928",
+   "marketCap": 19671213,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Parody Meme",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight",
+    "4chan-Themed",
+    "IP Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "embercurve",
+   "mint": "5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6",
+   "symbol": "EMBER",
+   "name": "embercurve",
+   "image": "https://coin-images.coingecko.com/coins/images/102176976/large/giinqrdkzvkntah01nawlovbnkp3.?1789112047",
+   "marketCap": 720347,
+   "division": "DeFi",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "cat-wif-sword-2",
+   "mint": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+   "symbol": "SWORDCAT",
+   "name": "cat wif sword",
+   "image": "https://coin-images.coingecko.com/coins/images/102178914/large/465867mc59y7ppfmmuqe2nzqnx61.?1790687694",
+   "marketCap": 481550,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "sidiora-markets",
+   "mint": "5w3wVdJaESaJKyLmStM6Hv9UyUkmZ1b9DLQquAqqpump",
+   "symbol": "SID",
+   "name": "Sidiora Markets",
+   "image": "https://coin-images.coingecko.com/coins/images/102171979/large/IMG_3558.jpeg?1770804768",
+   "marketCap": 922274,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "stank",
+   "mint": "5wsjHxT5nW5jQuVupXUNnYszF3WoWCfGGk9LMcsCJzY8",
+   "symbol": "STANK",
+   "name": "STANK",
+   "image": "https://coin-images.coingecko.com/coins/images/102180141/large/ro17tlfhm0e9vl3fx9ldy0mt41v3.?1793952869",
+   "marketCap": 838771,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "agenc",
+   "mint": "5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump",
+   "symbol": "AGENC",
+   "name": "AgenC",
+   "image": "https://coin-images.coingecko.com/coins/images/102172181/large/k7l6bhoes1whvey0xxraa9hyyxg3.?1772069604",
+   "marketCap": 1117676,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ponke",
+   "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+   "symbol": "PONKE",
+   "name": "PONKE",
+   "image": "https://coin-images.coingecko.com/coins/images/33929/large/ponke-logo.png?1747200908",
+   "marketCap": 6203157,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Base Ecosystem",
+    "Solana Meme",
+    "Base Meme",
+    "Made in USA",
+    "Base Native"
+   ],
+   "otherChains": [
+    "base"
+   ]
+  },
+  {
+   "id": "ai-rig-complex",
+   "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+   "symbol": "ARC",
+   "name": "AI Rig Complex",
+   "image": "https://coin-images.coingecko.com/coins/images/52701/large/u312bPNA_400x400.jpg?1734044765",
+   "marketCap": 31877577,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Infrastructure",
+    "Solana Ecosystem",
+    "AI Agents",
+    "Pump.fun Ecosystem",
+    "AI Agent Launchpad",
+    "Binance Alpha Spotlight",
+    "AI Framework"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "gigachad-2",
+   "mint": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+   "symbol": "GIGA",
+   "name": "Gigachad",
+   "image": "https://coin-images.coingecko.com/coins/images/34755/large/IMG_0015.png?1705957165",
+   "marketCap": 11414335,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Murad Picks",
+    "4chan-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "rings",
+   "mint": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+   "symbol": "RINGS",
+   "name": "Rings",
+   "image": "https://coin-images.coingecko.com/coins/images/102180285/large/oja6jbk07v954ndda75uqq5jok58.?1794730196",
+   "marketCap": 1583594,
+   "division": "DeFi",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "codec-flow",
+   "mint": "69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump",
+   "symbol": "CODEC",
+   "name": "Codec Flow",
+   "image": "https://coin-images.coingecko.com/coins/images/56011/large/Mono_circle_black.png?1751697256",
+   "marketCap": 2730857,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "Peaq Ecosystem",
+    "Robotics",
+    "x402 Ecosystem"
+   ],
+   "otherChains": [
+    "peaq"
+   ]
+  },
+  {
+   "id": "vine",
+   "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+   "symbol": "VINE",
+   "name": "Vine",
+   "image": "https://coin-images.coingecko.com/coins/images/53859/large/vine.jpg?1737613523",
+   "marketCap": 6576583,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "rosa-inu",
+   "mint": "6FDJbSkiySbetXaELZYaL9im8mAyCkMfHB7rtDt9p3qp",
+   "symbol": "ROSA",
+   "name": "Rosa Inu",
+   "image": "https://coin-images.coingecko.com/coins/images/37963/large/ROSA_TOKEN_3.png?1716183016",
+   "marketCap": 1674281,
+   "division": "Meme",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Meme",
+    "Arbitrum Ecosystem"
+   ],
+   "otherChains": [
+    "arbitrum-one",
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "exfil-fun",
+   "mint": "6FhVPctYg363pQbs4iSvqyHe2cJzfsvFD96gePy6pump",
+   "symbol": "EXFIL",
+   "name": "Exfil.fun",
+   "image": "https://coin-images.coingecko.com/coins/images/102179479/large/uk1otgg9szcxckpz551lp1w86yyv.?1791903411",
+   "marketCap": 765928,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "stonk-3",
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "symbol": "STONK",
+   "name": "STONK",
+   "image": "https://coin-images.coingecko.com/coins/images/102175239/large/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603",
+   "marketCap": 38986185,
+   "division": "DeFi",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "agent-hustle-2",
+   "mint": "6HHzBVkxtoz86Bjy2duaUw77hVfJzQkuoLizWeEMBLEM",
+   "symbol": "EMBLEM",
+   "name": "Emblem Vault",
+   "image": "https://coin-images.coingecko.com/coins/images/102172850/large/emblem.jpg?1776233842",
+   "marketCap": 883778,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Infrastructure",
+    "Solana Ecosystem",
+    "AI Agents",
+    "AI Applications",
+    "DeFAI"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "catwifmask",
+   "mint": "6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump",
+   "symbol": "MASK",
+   "name": "catwifmask",
+   "image": "https://coin-images.coingecko.com/coins/images/66179/large/1000094640.jpg?1770528319",
+   "marketCap": 869406,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "cupsey-2",
+   "mint": "6NwarBvDkXhByqVp2Qkq5i9XbtA2B3Bwe8SWGu9vpump",
+   "symbol": "CUPSEY",
+   "name": "CUPSEY",
+   "image": "https://coin-images.coingecko.com/coins/images/102173624/large/IMG_8971.jpeg?1780537633",
+   "marketCap": 1757084,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "mil",
+   "mint": "6Tk3uHQpLDtd4Qob5fduLjfhXxAasWgvdo8hYeswxMiL",
+   "symbol": "MIL",
+   "name": "MIL",
+   "image": "https://coin-images.coingecko.com/coins/images/71598/large/photo_5983550026937994187_y.jpg?1768481638",
+   "marketCap": 3430665,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "dingocoin",
+   "mint": "6VYF5jXq6rfq4QRgGMG6co7b1Ev1Lj7KSbHBxfQ9e1L3",
+   "symbol": "DINGO",
+   "name": "Dingocoin",
+   "image": "https://coin-images.coingecko.com/coins/images/15989/large/dingocoin.png?1696515602",
+   "marketCap": 1446552,
+   "division": "Meme",
+   "categories": [
+    "Smart Contract Platform",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Proof of Work (PoW)"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "geom",
+   "mint": "6dX5M8DY6VTFtVRX5yzWn9RE4MkJTyoAVbAodk6cpump",
+   "symbol": "GEOM",
+   "name": "GEOM",
+   "image": "https://coin-images.coingecko.com/coins/images/102175245/large/IMG_3859.jpeg?1785934485",
+   "marketCap": 655094,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "georgeplaysclashroyale",
+   "mint": "6nR8wBnfsmXfcdDr1hovJKjvFQxNSidN6XFyfAFZpump",
+   "symbol": "CLASH",
+   "name": "GeorgePlaysClashRoyale",
+   "image": "https://coin-images.coingecko.com/coins/images/69554/large/682794wqoqtox6imt9rvnkfoci27.?1758961550",
+   "marketCap": 4459674,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "official-trump",
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "image": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
+   "marketCap": 229151508,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "PolitiFi",
+    "Made in USA",
+    "Trump-Affiliated"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "gorbagana",
+   "mint": "71Jvq4Epe2FCJ7JFSF7jLXdNk1Wy4Bhqd9iL6bEFELvg",
+   "symbol": "GOR",
+   "name": "Gorbagana",
+   "image": "https://coin-images.coingecko.com/coins/images/66756/large/gor.jpg?1750505363",
+   "marketCap": 335714,
+   "division": "Meme",
+   "categories": [
+    "Smart Contract Platform",
+    "Solana Ecosystem",
+    "Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "clawpump-tech",
+   "mint": "739dnZEG4yaBWFsY8L8ZwrfhGG6dhtCSercW8Umspump",
+   "symbol": "CLAW",
+   "name": "clawpump.tech",
+   "image": "https://coin-images.coingecko.com/coins/images/102172189/large/3jhcxebbu41dadfjhffe4m6gcpno.?1772071733",
+   "marketCap": 2829653,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "AI Agent Launchpad",
+    "Pump Fund Portfolio"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "swarms",
+   "mint": "74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump",
+   "symbol": "SWARMS",
+   "name": "Swarms",
+   "image": "https://coin-images.coingecko.com/coins/images/52988/large/swarms.jpg?1734921510",
+   "marketCap": 5997946,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "AI Agents",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight",
+    "AI Framework"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "gork",
+   "mint": "76EDL5qNcte2ZH29quTaFzagXjWAEY83CATEjyA6pump",
+   "symbol": "GORK",
+   "name": "@gork",
+   "image": "https://coin-images.coingecko.com/coins/images/55556/large/gork.png?1746652885",
+   "marketCap": 960309,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "loulou",
+   "mint": "7BMb4jNt2tQG81jX7W22H2h2UyL4SW9QJgz25HRhpump",
+   "symbol": "LOULOU",
+   "name": "LOULOU",
+   "image": "https://coin-images.coingecko.com/coins/images/50454/large/IMG_20241001_093313_137.jpg?1727777610",
+   "marketCap": 950875,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "popcat",
+   "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "symbol": "POPCAT",
+   "name": "Popcat",
+   "image": "https://coin-images.coingecko.com/coins/images/33760/large/image.jpg?1702964227",
+   "marketCap": 23220390,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed",
+    "Murad Picks",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "red-kitten-crew",
+   "mint": "7HgfXftRBBqsYtAEYcqjGLQrNJLL6Tww9ek4rE3Apump",
+   "symbol": "RKC",
+   "name": "Red Kitten Crew",
+   "image": "https://coin-images.coingecko.com/coins/images/102173251/large/1oalaxvi8nnwrxmqefu8dsb7virb.?1778652429",
+   "marketCap": 1048777,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "stonks-park",
+   "mint": "7gKKy2p1SaMkRFPX7caF96YpfuMMpDj82ZpjaffuvaU5",
+   "symbol": "PARK",
+   "name": "STONKS PARK",
+   "image": "https://coin-images.coingecko.com/coins/images/102178472/large/logonew.jpg?1789698110",
+   "marketCap": 332901,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "stepn",
+   "mint": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
+   "symbol": "GMT",
+   "name": "GMT",
+   "image": "https://coin-images.coingecko.com/coins/images/23597/large/token-gmt-200x200.png?1703153841",
+   "marketCap": 13306052,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "NFT",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Polygon Ecosystem",
+    "Play To Earn",
+    "Move To Earn",
+    "Ethereum Ecosystem",
+    "Binance Launchpad",
+    "Gaming Governance Token",
+    "Sports Games",
+    "Alameda Research Portfolio",
+    "YZi Labs (Prev. Binance Labs) Portfolio",
+    "Sequoia Capital Portfolio"
+   ],
+   "otherChains": [
+    "binance-smart-chain",
+    "ethereum",
+    "polygon-pos"
+   ]
+  },
+  {
+   "id": "sai-2",
+   "mint": "7k35PSHkzijfRN6FyCFJFCYpi2nNisnQFFCgtTj8hjXY",
+   "symbol": "NSAI",
+   "name": "SAI",
+   "image": "https://coin-images.coingecko.com/coins/images/102180454/large/Ticker_nSAI_Graphic.jpeg?1795703548",
+   "marketCap": 589446,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pipe-network",
+   "mint": "7s9MoSt7VV1J3jVNnw2AyocsQDBdCkPYz5apQDPKy9i5",
+   "symbol": "PIPE",
+   "name": "Pipe Network",
+   "image": "https://coin-images.coingecko.com/coins/images/69734/large/photo_2025-10-02_16-25-13.jpg?1759457063",
+   "marketCap": 723030,
+   "division": "Infrastructure",
+   "categories": [
+    "Storage",
+    "Solana Ecosystem",
+    "DePIN",
+    "Binance Alpha Spotlight",
+    "CoinList Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "had-to-take-profits-sir",
+   "mint": "7sGdNQSvUGpahh6qyXB3g5gsdK9FAzZM299KyCXspump",
+   "symbol": "HTTPS",
+   "name": "had to take profits sir",
+   "image": "https://coin-images.coingecko.com/coins/images/71162/large/br3jhvxb2cupnd65bku6ei6ftkp9.?1766097337",
+   "marketCap": 262897,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "samoyedcoin",
+   "mint": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+   "symbol": "SAMO",
+   "name": "Samoyedcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/15051/large/IXeEj5e.png?1696514710",
+   "marketCap": 1265695,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "antminer",
+   "mint": "7ypCq2CJ4fnbtS3z2B1W1UT2he5E3u7Md6Gy1ri7uGrQ",
+   "symbol": "ANT",
+   "name": "AntMiner",
+   "image": "https://coin-images.coingecko.com/coins/images/102178768/large/ant_miner_1x1.png?1790233863",
+   "marketCap": 421769,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Solana Token-2022"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "wormhole",
+   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+   "symbol": "W",
+   "name": "Wormhole",
+   "image": "https://coin-images.coingecko.com/coins/images/35087/large/W_Token_%283%29.png?1758122686",
+   "marketCap": 50950793,
+   "division": "Infrastructure",
+   "categories": [
+    "Solana Ecosystem",
+    "Arbitrum Ecosystem",
+    "Ethereum Ecosystem",
+    "Interoperability",
+    "Base Ecosystem",
+    "Multicoin Capital Portfolio",
+    "Cross-chain Communication",
+    "Made in USA",
+    "Governance",
+    "Base Native"
+   ],
+   "otherChains": [
+    "arbitrum-one",
+    "base",
+    "ethereum"
+   ]
+  },
+  {
+   "id": "rizzmas",
+   "mint": "85cQsFgbi8mBZxiPppbpPXuV7j1hA8tBwhjF4gKW6mHg",
+   "symbol": "RIZZMAS",
+   "name": "Rizzmas",
+   "image": "https://coin-images.coingecko.com/coins/images/52180/large/rizzmas.jpg?1792733127",
+   "marketCap": 376037,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Christmas Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "wojak-4",
+   "mint": "8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
+   "symbol": "WOJAK",
+   "name": "Wojak",
+   "image": "https://coin-images.coingecko.com/coins/images/70552/large/o6zl61yh9k32fu3rimuoe4sxlfeq.?1762469550",
+   "marketCap": 975196,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Pump.fun Ecosystem",
+    "Wojak-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "lock-in",
+   "mint": "8Ki8DpuWNxu9VsS3kQbarsCWMcFGWkzzA8pUPto9zBd5",
+   "symbol": "LOCKIN",
+   "name": "LOCK IN",
+   "image": "https://coin-images.coingecko.com/coins/images/38646/large/lockin.png?1718212159",
+   "marketCap": 482951,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Murad Picks"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "knots",
+   "mint": "8RVBk8vxLiUHueLUW1f4izFVqN3nWippLhkohKg6EGkS",
+   "symbol": "KNOTS",
+   "name": "KNOTS",
+   "image": "https://coin-images.coingecko.com/coins/images/102176833/large/Untitled_Artwork_213.PNG?1788862086",
+   "marketCap": 2651025,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "StonkFun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "quantum-inu-2",
+   "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+   "symbol": "QI",
+   "name": "Quantum Inu",
+   "image": "https://coin-images.coingecko.com/coins/images/102179372/large/04a7hhafp6m3mhze5s59jiq5w9i2.?1791614028",
+   "marketCap": 699186,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "alon",
+   "mint": "8XtRWb4uAAJFMP4QQhoYYCWR6XXb7ybcCdiqPwz9s5WS",
+   "symbol": "ALON",
+   "name": "Alon",
+   "image": "https://coin-images.coingecko.com/coins/images/53922/large/alon-logo.jpg?1737721293",
+   "marketCap": 1198032,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "mori-coin",
+   "mint": "8ZHE4ow1a2jjxuoMfyExuNamQNALv5ekZhsBn5nMDf5e",
+   "symbol": "MORI",
+   "name": "MORI COIN",
+   "image": "https://coin-images.coingecko.com/coins/images/66886/large/jczblkgbpxg0g3pky3uj0clklmzl.?1750931484",
+   "marketCap": 1737843,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "fight-2",
+   "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+   "symbol": "FIGHT",
+   "name": "FIGHT",
+   "image": "https://coin-images.coingecko.com/coins/images/70650/large/FIGHT_Token_Icon_200x200.png?1762972217",
+   "marketCap": 46515139,
+   "division": "Other",
+   "categories": [
+    "Sports",
+    "BNB Chain Ecosystem",
+    "Fan Token",
+    "Solana Ecosystem",
+    "Binance Alpha Spotlight",
+    "Governance",
+    "Binance Buildkey TGE"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "trencher",
+   "mint": "8ncucXv6U6epZKHPbgaEBcEK399TpHGKCquSt4RnmX4f",
+   "symbol": "TRENCHER",
+   "name": "Trencher",
+   "image": "https://coin-images.coingecko.com/coins/images/55353/large/trencher-logo.png?1745570962",
+   "marketCap": 439665,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "hot-bot",
+   "mint": "8nnaeWCw8mUypcGAgbmSuzAT85uWx4UN12adDrMhXrGF",
+   "symbol": "HOTBOT",
+   "name": "Hot Bot",
+   "image": "https://coin-images.coingecko.com/coins/images/102179031/large/ttcdnyfx1pxqajvv25icnze9z0jh.?1791013003",
+   "marketCap": 328100,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "fapcoin-4",
+   "mint": "8vGr1eX9vfpootWiUPYa5kYoGx9bTuRy2Xc4dNMrpump",
+   "symbol": "FAPCOIN",
+   "name": "Fapcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/71009/large/wywd5un4i41w8u8irnfsp0noqc57.?1765096991",
+   "marketCap": 635550,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "zen-ai",
+   "mint": "8vwqxHGz1H4XxyKajr99Yxm65HjYNVtqtCNoM2yWb13e",
+   "symbol": "ZAI",
+   "name": "Zen AI",
+   "image": "https://coin-images.coingecko.com/coins/images/53823/large/ZAI-icon200x200.png?1737491187",
+   "marketCap": 1755192,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "AI Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "gme",
+   "mint": "8wXtPeU6557ETkp9WHFY1n1EcU6NxDvbAggHGsMYiHsB",
+   "symbol": "GME",
+   "name": "GME",
+   "image": "https://coin-images.coingecko.com/coins/images/34930/large/GMEstop_%281%29_%281%29.png?1706689237",
+   "marketCap": 1604872,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Parody Meme",
+    "Wall Street Bets Themed",
+    "Stock market-themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "solangeles",
+   "mint": "8wxkvAfEns76yBzu4MnbV7VnXWjg3iDPA9uwAQ6cpump",
+   "symbol": "SOLANGELES",
+   "name": "SolAngeles",
+   "image": "https://coin-images.coingecko.com/coins/images/102173565/large/9kmz2hetpezjcxjtcvjqi39bvbn4.?1780217818",
+   "marketCap": 328120,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Ansem.io Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "zerebro",
+   "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+   "symbol": "ZEREBRO",
+   "name": "Zerebro",
+   "image": "https://coin-images.coingecko.com/coins/images/51289/large/zerebro_2.png?1730588883",
+   "marketCap": 22932676,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "AI Meme",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "look",
+   "mint": "9223LqDuoJXyhCtvi54DUQPGS8Xf29kUEQRr7Sfhmoon",
+   "symbol": "LOOK",
+   "name": "LOOK",
+   "image": "https://coin-images.coingecko.com/coins/images/69052/large/LOOK.png?1757348208",
+   "marketCap": 555490,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "xfee",
+   "mint": "96egraTCizRpzNx4WvMMhPJf7TKS7W5kUHeenmd1XfuN",
+   "symbol": "XFEE",
+   "name": "XFee",
+   "image": "https://coin-images.coingecko.com/coins/images/102173260/large/Xfee_logo1.png?1778673514",
+   "marketCap": 1670935,
+   "division": "DeFi",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "paid",
+   "mint": "98kfF7rmsg1QDUEoCqNE7g7M1FdrTt92TEp2CLzypump",
+   "symbol": "PAID",
+   "name": "Paid",
+   "image": "https://coin-images.coingecko.com/coins/images/102178845/large/paid.jpg?1790453410",
+   "marketCap": 1029594,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "the-official-67-coin",
+   "mint": "9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump",
+   "symbol": "67",
+   "name": "The Official 67 Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/69386/large/dextools-67-pfp.png?1766482275",
+   "marketCap": 740032,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "TikTok Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "fartcoin",
+   "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+   "symbol": "FARTCOIN",
+   "name": "Fartcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/50891/large/fart.jpg?1729503972",
+   "marketCap": 60500535,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "AI Meme",
+    "Pump.fun Ecosystem",
+    "Terminal of Truths",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ninjacat-2",
+   "mint": "9CPfv7rc6vxBd3jtovmZtf5Zy8bdvssv8c4BwzbGk147",
+   "symbol": "NINJACAT",
+   "name": "ninjacat",
+   "image": "https://coin-images.coingecko.com/coins/images/102178591/large/ninjacat_400x400.jpg?1790089149",
+   "marketCap": 318972,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Cat-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "prize-protocol",
+   "mint": "9DPToU6fkfE49vM7LqjjtK6BFfKKuAVrQDaKAnwXSDy9",
+   "symbol": "PRIZE",
+   "name": "Prize Protocol",
+   "image": "https://coin-images.coingecko.com/coins/images/102173006/large/PrizeProtocolLogoHighRes.png?1777125639",
+   "marketCap": 40565197,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Quest-to-Earn"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "comedian",
+   "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+   "symbol": "BAN",
+   "name": "Comedian",
+   "image": "https://coin-images.coingecko.com/coins/images/51100/large/ban.jpg?1730085215",
+   "marketCap": 37666739,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ket-3",
+   "mint": "9Pfync3ejPC9eHqVzq3nYQJAhyhjqpnB9UsaSfLxpump",
+   "symbol": "KET",
+   "name": "Ket",
+   "image": "https://coin-images.coingecko.com/coins/images/102174380/large/IMG_4120.jpeg?1783504194",
+   "marketCap": 862406,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "dogwifjob",
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "symbol": "JOB",
+   "name": "DogWifJob",
+   "image": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
+   "marketCap": 3648700,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "the-black-bull",
+   "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+   "symbol": "ANSEM",
+   "name": "The Black Bull",
+   "image": "https://coin-images.coingecko.com/coins/images/102174035/large/IMG_9497.jpeg?1782005339",
+   "marketCap": 9085217,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Ansem.io Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "xeriscoin",
+   "mint": "9ezFthWrDUpSSeMdpLW6SDD9TJigHdc4AuQ5QN5bpump",
+   "symbol": "XERIS",
+   "name": "XerisCoin",
+   "image": "https://coin-images.coingecko.com/coins/images/70879/large/0c1n8gvps655qp1plzcjmryv9gmc.?1764363933",
+   "marketCap": 2916893,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "utrade",
+   "mint": "9gExMiURmgzKZyq5PhGnxaLcFrt4hYcca87HK8VSXe4g",
+   "symbol": "UTT",
+   "name": "uTrade",
+   "image": "https://coin-images.coingecko.com/coins/images/68956/large/uTrade-Logo.png?1757075678",
+   "marketCap": 1009810,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Trading Bots"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "dacitycoin",
+   "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+   "symbol": "DCTY",
+   "name": "DacityCoin",
+   "image": "https://coin-images.coingecko.com/coins/images/102180382/large/dacity.jpg?1795304644",
+   "marketCap": 590974,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "scamcoin",
+   "mint": "9mNjA6BizTwpvd4DS3o7BjwZ6aPM9DC2jLHS7JFGbonk",
+   "symbol": "SCAM",
+   "name": "Scamcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/67568/large/scamcoin-square-200x200.png?1779253037",
+   "marketCap": 1923632,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "BONK.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "the-toad-pepe",
+   "mint": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump",
+   "symbol": "TOAD",
+   "name": "The Toad Pepe",
+   "image": "https://coin-images.coingecko.com/coins/images/102175460/large/2d6kj21foqb3982ba85mr71cf04r.?1786371694",
+   "marketCap": 301404,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Frog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "The Boy’s Club"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bless-2",
+   "mint": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S",
+   "symbol": "BLESS",
+   "name": "Bless",
+   "image": "https://coin-images.coingecko.com/coins/images/69339/large/Layer_1_%284%29.png?1758523043",
+   "marketCap": 39286933,
+   "division": "Infrastructure",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "DePIN",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "fwog",
+   "mint": "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+   "symbol": "FWOG",
+   "name": "Fwog",
+   "image": "https://coin-images.coingecko.com/coins/images/39453/large/fwog.png?1722318442",
+   "marketCap": 2465727,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Frog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "green-satoshi-token",
+   "mint": "AFbX8oGjGpmVFywbVouvhQSRmiW2aR1mohfahi4Y2AdB",
+   "symbol": "GST-SOL",
+   "name": "STEPN Green Satoshi Token on Solana",
+   "image": "https://coin-images.coingecko.com/coins/images/21841/large/gst.png?1696521196",
+   "marketCap": 413752,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "NFT",
+    "Solana Ecosystem",
+    "Play To Earn",
+    "Move To Earn",
+    "Gaming Utility Token"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "lendr-2",
+   "mint": "AGazYig7A8Co6ZapAPterBRLitdiP6AAaWiPH8jWLend",
+   "symbol": "LENDR",
+   "name": "Lendr",
+   "image": "https://coin-images.coingecko.com/coins/images/102180527/large/99nbvu2i3585iyq8ckd9zmfncq97.?1796263810",
+   "marketCap": 616879,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "solcex",
+   "mint": "AMjzRn1TBQwQfNAjHFeBb7uGbbqbJB7FzXAnGgdFPk6K",
+   "symbol": "SOLCEX",
+   "name": "SolCex",
+   "image": "https://coin-images.coingecko.com/coins/images/37290/large/IMG_20240420_231258_206.png?1713947143",
+   "marketCap": 866575,
+   "division": "Other",
+   "categories": [
+    "Exchange-based Tokens",
+    "Centralized Exchange (CEX) Token",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "arcium",
+   "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+   "symbol": "ARX",
+   "name": "Arcium",
+   "image": "https://coin-images.coingecko.com/coins/images/54948/large/Arcium_Logomark_04_400x400_circle.png?1782278429",
+   "marketCap": 38599787,
+   "division": "Infrastructure",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Cybersecurity",
+    "Binance Alpha Spotlight",
+    "CoinList Launchpad",
+    "Privacy"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "star-atlas",
+   "mint": "ATLASXmbPQxBUYbxPsV97usA3fPQYEqzQBUHgiFCUsXx",
+   "symbol": "ATLAS",
+   "name": "Star Atlas",
+   "image": "https://coin-images.coingecko.com/coins/images/17659/large/Icon_Reverse.png?1696517190",
+   "marketCap": 2117285,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "NFT",
+    "Metaverse",
+    "Solana Ecosystem",
+    "Animoca Brands Portfolio",
+    "Gaming Utility Token",
+    "Made in USA",
+    "MMO"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "artrade",
+   "mint": "ATRLuHph8dxnPny4WSNW7fxkhbeivBrtWbY6BfB4xpLj",
+   "symbol": "ATR",
+   "name": "Artrade",
+   "image": "https://coin-images.coingecko.com/coins/images/24894/large/Logo_token_CMC.png?1768588103",
+   "marketCap": 285744,
+   "division": "Gaming and NFT",
+   "categories": [
+    "NFT",
+    "Solana Ecosystem",
+    "NFT Marketplace",
+    "Real World Assets (RWA)",
+    "Art"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "qustream",
+   "mint": "AUuCEHQ7sm2i5GmaHrpE961voWcTY8U6mgrkhcV7pump",
+   "symbol": "QST",
+   "name": "QuStream",
+   "image": "https://coin-images.coingecko.com/coins/images/54695/large/qstlogocoin.png?1741096558",
+   "marketCap": 2638101,
+   "division": "Infrastructure",
+   "categories": [
+    "Smart Contract Platform",
+    "Solana Ecosystem",
+    "Layer 1 (L1)",
+    "Cybersecurity",
+    "Pump.fun Ecosystem",
+    "Quantum-Resistant"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "solama",
+   "mint": "AVLhahDcDQ4m4vHM4ug63oh7xc8Jtk49Dm5hoe9Sazqr",
+   "symbol": "SOLAMA",
+   "name": "Solama",
+   "image": "https://coin-images.coingecko.com/coins/images/34218/large/IMG_20240101_195943_869.jpg?1704278901",
+   "marketCap": 419621,
+   "division": "Meme",
+   "categories": [
+    "Gambling (GambleFi)",
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "guacamole",
+   "mint": "AZsHEMXd36Bj1EMNXhowJajpUXzrKcK57wW4ZGXVa7yR",
+   "symbol": "GUAC",
+   "name": "Guacamole",
+   "image": "https://coin-images.coingecko.com/coins/images/30119/large/Guacamole_Twitter_Icon.png?1715041813",
+   "marketCap": 466323,
+   "division": "Meme",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "cyberleek",
+   "mint": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+   "symbol": "CYBERLEEK",
+   "name": "CyberLeek",
+   "image": "https://coin-images.coingecko.com/coins/images/102175616/large/u5p8iho92d1t5f8m2k95da1j3yer.?1787116786",
+   "marketCap": 545018,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "xiiid",
+   "mint": "AtNfXEt9vSZtHovxVYKXrfFwATfddmeMvApugZzcdWiQ",
+   "symbol": "XIIID",
+   "name": "XIIID",
+   "image": "https://coin-images.coingecko.com/coins/images/102175654/large/XIIID_Logo_CNB_%281000x1000%29.png?1787276313",
+   "marketCap": 1872832,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Education",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "milk-money",
+   "mint": "Ax8PSfCXxmxb8C8kYTzN5CPpTe6PyeZfFf8rrXNCjupx",
+   "symbol": "MM",
+   "name": "Milk Money",
+   "image": "https://coin-images.coingecko.com/coins/images/69180/large/MM_LOGO.jpeg?1757749045",
+   "marketCap": 759948,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Market-Making Solution",
+    "Trading Bots"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "jobcoin-2",
+   "mint": "AyrQpt5xsVYiN4BqgZdd2tZJAWswT9yLUZmP1jKqpump",
+   "symbol": "JOBCOIN",
+   "name": "JOBCOIN",
+   "image": "https://coin-images.coingecko.com/coins/images/55399/large/HjxdVuqu_400x400_%281%29.jpg?1745825800",
+   "marketCap": 8086925,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "michi",
+   "mint": "AywAYdNJnSLSXwKWYxDciPjqGRnwp4iZdQptuuQTpump",
+   "symbol": "MICHI",
+   "name": "michi",
+   "image": "https://coin-images.coingecko.com/coins/images/102172383/large/michi.png?1773197540",
+   "marketCap": 2192560,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "knight-core",
+   "mint": "AzeNfRi7DX5HndH7dUgCxMD5sQPV7FPFH1cwDkoqpump",
+   "symbol": "KNIGHT",
+   "name": "Knight Core",
+   "image": "https://coin-images.coingecko.com/coins/images/102173243/large/ac970c40uia9jsyi8feul4zsy2v3.?1778593401",
+   "marketCap": 562376,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bankroll-2",
+   "mint": "B32ocrADBEo1XHsGVnxqP81SaK2NiZkQmmAoTnmT8Ybu",
+   "symbol": "BANKROLL",
+   "name": "Bankroll",
+   "image": "https://coin-images.coingecko.com/coins/images/102179730/large/6592858A-ED96-42C9-A1C7-7443F9C6668E.jpeg?1792731343",
+   "marketCap": 3145351,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bluzo",
+   "mint": "B79vBm5GccEPLFkxs1X6ibL2BxeqHhY54E2VKBz158V7",
+   "symbol": "BLZ",
+   "name": "Bluzo",
+   "image": "https://coin-images.coingecko.com/coins/images/102179747/large/IMG_1933.jpeg?1792939647",
+   "marketCap": 2040038,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "avici",
+   "mint": "BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta",
+   "symbol": "AVICI",
+   "name": "Avici",
+   "image": "https://coin-images.coingecko.com/coins/images/70082/large/avici.png?1760532923",
+   "marketCap": 2695507,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Payment Solutions",
+    "MetaDAO Launchpad",
+    "Neobank"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ghostwareos",
+   "mint": "BBKPiLM9KjdJW7oQSKt99RVWcZdhF6sEHRKnwqeBGHST",
+   "symbol": "GHOST",
+   "name": "GhostwareOS",
+   "image": "https://coin-images.coingecko.com/coins/images/70254/large/GhostwareOS.jpg?1761298288",
+   "marketCap": 275153,
+   "division": "Infrastructure",
+   "categories": [
+    "Solana Ecosystem",
+    "Privacy Infrastructure",
+    "Privacy"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bc-token",
+   "mint": "BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin",
+   "symbol": "BC",
+   "name": "BCGame Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/53197/large/Graphic_Only-200black.png?1746867614",
+   "marketCap": 88104699,
+   "division": "Other",
+   "categories": [
+    "Gambling (GambleFi)",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "manifesting",
+   "mint": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+   "symbol": "MANIFEST",
+   "name": "Manifesting",
+   "image": "https://coin-images.coingecko.com/coins/images/102173340/large/manifesting.jpg?1779374701",
+   "marketCap": 1784750,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "tina",
+   "mint": "BJUP7hZoN8GFunH3ucrdBjuphyz2Ryg1R8pt3D4tm6wZ",
+   "symbol": "TINA",
+   "name": "TINA",
+   "image": "https://coin-images.coingecko.com/coins/images/102180305/large/tina_logo_cgk.png?1794904482",
+   "marketCap": 12135186,
+   "division": "Infrastructure",
+   "categories": [
+    "Internet of Things (IOT)",
+    "Solana Ecosystem",
+    "DePIN",
+    "Solana Token-2022"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ben-pasternak",
+   "mint": "BLVxek8YMXUQhcKmMvrFTrzh5FXg8ec88Crp6otEaCMf",
+   "symbol": "BELIEVE",
+   "name": "Believe",
+   "image": "https://coin-images.coingecko.com/coins/images/53916/large/launchcoin.jpg?1747131421",
+   "marketCap": 1637723,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad",
+    "Meme",
+    "Solana Meme",
+    "Believe.app Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "backpack",
+   "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+   "symbol": "BP",
+   "name": "Backpack",
+   "image": "https://coin-images.coingecko.com/coins/images/102171961/large/image_%285%29.png?1774269858",
+   "marketCap": 156831150,
+   "division": "Infrastructure",
+   "categories": [
+    "Exchange-based Tokens",
+    "Centralized Exchange (CEX) Token",
+    "Solana Ecosystem",
+    "Wallets"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "sapling",
+   "mint": "BZFYNPeQAEW3HWQ4DNsTVahC1n4ZjTgn6jB2nnBbB96W",
+   "symbol": "SAPLING",
+   "name": "Sapling",
+   "image": "https://coin-images.coingecko.com/coins/images/102178997/large/coingecko-token-200.png?1790839796",
+   "marketCap": 717639,
+   "division": "DeFi",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad",
+    "Solana Token-2022"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "io",
+   "mint": "BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K",
+   "symbol": "IO",
+   "name": "io.net",
+   "image": "https://coin-images.coingecko.com/coins/images/37754/large/io_blackbg.png?1715446363",
+   "marketCap": 30744335,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Internet of Things (IOT)",
+    "Binance Launchpool",
+    "Solana Ecosystem",
+    "DePIN",
+    "Animoca Brands Portfolio",
+    "Multicoin Capital Portfolio",
+    "Delphi Ventures Portfolio",
+    "OKX Ventures Portfolio",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "jotchua",
+   "mint": "BcHEaaTCvycPwwsJ9yQTXdHP9X2gCLkznDbZ8VySpump",
+   "symbol": "JOTCHUA",
+   "name": "Jotchua",
+   "image": "https://coin-images.coingecko.com/coins/images/102173683/large/jnbudk9jp2bjbfk0w6lx2mefj6lg.?1780933223",
+   "marketCap": 1380147,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "idlemine",
+   "mint": "BjcRmwm8e25RgjkyaFE56fc7bxRgGPw96JUkXRJFEroT",
+   "symbol": "IDLE",
+   "name": "IdleMine",
+   "image": "https://coin-images.coingecko.com/coins/images/70169/large/idlemine_200.png?1760864620",
+   "marketCap": 10487955,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Play To Earn"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "myro",
+   "mint": "Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump",
+   "symbol": "MYRO",
+   "name": "MYRO",
+   "image": "https://coin-images.coingecko.com/coins/images/32878/large/photo_2026-06-22_19-15-07.jpg?1782207391",
+   "marketCap": 906539,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "GMCI Meme Index",
+    "GMCI Index"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "float",
+   "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+   "symbol": "FLOAT",
+   "name": "FLOAT",
+   "image": "https://coin-images.coingecko.com/coins/images/102179914/large/b8o2ikjsmltstd4cpe8dd88pfdk1.?1793346521",
+   "marketCap": 1005253,
+   "division": "DeFi",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bullish-degen",
+   "mint": "C2omVhcvt3DDY77S2KZzawFJQeETZofgZ4eNWWkXpump",
+   "symbol": "BULLISH",
+   "name": "Bullish Degen",
+   "image": "https://coin-images.coingecko.com/coins/images/69741/large/Pump1_profpic.png?1759478020",
+   "marketCap": 485681,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "collaterize",
+   "mint": "C7heQqfNzdMbUFQwcHkL9FvdwsFsDRBnfwZDDyWYCLTZ",
+   "symbol": "COLLAT",
+   "name": "Collaterize",
+   "image": "https://coin-images.coingecko.com/coins/images/54178/large/collaterize-logo.png?1761788970",
+   "marketCap": 489628,
+   "division": "Infrastructure",
+   "categories": [
+    "Smart Contract Platform",
+    "Solana Ecosystem",
+    "Layer 1 (L1)",
+    "Real World Assets (RWA)",
+    "Pump.fun Ecosystem",
+    "RWA Protocol"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "war-2",
+   "mint": "C9dJfTGUzhuqPWxh9mcDr66JZN4uzXh2gh9EWnEdpump",
+   "symbol": "WAR",
+   "name": "WAR",
+   "image": "https://coin-images.coingecko.com/coins/images/102172381/large/l2amlxsn8y5au0d76tcepw8lm42r.?1773192797",
+   "marketCap": 272548,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "collector-crypt",
+   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "symbol": "CARDS",
+   "name": "Collector Crypt",
+   "image": "https://coin-images.coingecko.com/coins/images/68728/large/cards-logo.jpeg?1756534539",
+   "marketCap": 114062201,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Real World Assets (RWA)",
+    "RWA Protocol",
+    "Trading Card RWA Platform"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "unstable-coin",
+   "mint": "CB9dDufT3ZuQXqqSfa1c5kY935TEreyBw9XJXxHKpump",
+   "symbol": "USDUC",
+   "name": "Unstable Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/56006/large/usduc-logo.jpg?1748000956",
+   "marketCap": 1224512,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Ethereum Ecosystem",
+    "Base Ecosystem",
+    "Solana Meme",
+    "Base Meme",
+    "Pump.fun Ecosystem",
+    "HyperEVM Ecosystem",
+    "Base Native",
+    "Robinhood Ecosystem"
+   ],
+   "otherChains": [
+    "base",
+    "ethereum",
+    "hyperevm",
+    "robinhood"
+   ]
+  },
+  {
+   "id": "burnie-senders",
+   "mint": "CGEDT9QZDvvH5GmVkWJH2BXiMJqMJySC9ihWyr7Spump",
+   "symbol": "BURNIE",
+   "name": "Burnie Senders",
+   "image": "https://coin-images.coingecko.com/coins/images/102172754/large/burnie.jpg?1775376002",
+   "marketCap": 463470,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "PolitiFi",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "sanctum-2",
+   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
+   "symbol": "SANC",
+   "name": "Sanctum",
+   "image": "https://coin-images.coingecko.com/coins/images/38485/large/CLOUD_128x128.png?1721331750",
+   "marketCap": 24228237,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Liquid Staking Governance Tokens",
+    "LSDFi",
+    "Liquid Staking",
+    "Governance"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pois",
+   "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+   "symbol": "POIS",
+   "name": "Pois",
+   "image": "https://coin-images.coingecko.com/coins/images/102180479/large/18vhobd3fdm3lqkc24j7aardr33i.?1795935813",
+   "marketCap": 1782061,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pepecat-2",
+   "mint": "CRAMvzDsSpXYsFpcoDr6vFLJMBeftez1E7277xwPpump",
+   "symbol": "PEPECAT",
+   "name": "PEPECAT",
+   "image": "https://coin-images.coingecko.com/coins/images/52185/large/pepecat.png?1732694890",
+   "marketCap": 3756853,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem",
+    "The Boy’s Club"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "credible-finance",
+   "mint": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
+   "symbol": "CRED",
+   "name": "Credible Finance",
+   "image": "https://coin-images.coingecko.com/coins/images/102174637/large/credible-finance.png?1784316427",
+   "marketCap": 15961250,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Payment Solutions"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "aura-final-boss-2",
+   "mint": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+   "symbol": "KIMCHI",
+   "name": "Aura Final Boss",
+   "image": "https://coin-images.coingecko.com/coins/images/102179673/large/KIMCHI.png?1792547588",
+   "marketCap": 795056,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Celebrity-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "apeonfone",
+   "mint": "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump",
+   "symbol": "FONE",
+   "name": "apeonfone",
+   "image": "https://coin-images.coingecko.com/coins/images/102176480/large/4f8dx0m7hfvmbi1skahg5bjkwx7d.?1787890380",
+   "marketCap": 640822,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "antfun",
+   "mint": "CWZ6BsdnjkDVTGkmL6bGbJXXig6ceef12KvyGQW14cMt",
+   "symbol": "ANTFUN",
+   "name": "AntFun",
+   "image": "https://coin-images.coingecko.com/coins/images/102174619/large/antfun_logo_200x200_transparent.png?1784200901",
+   "marketCap": 11100022,
+   "division": "Infrastructure",
+   "categories": [
+    "SocialFi",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Wallets",
+    "Trading Bots"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "altseason",
+   "mint": "CcLd8HTAKLWtQHatqPwBQjtuCA72FNB9E1ckRTEzpump",
+   "symbol": "ALTSZN",
+   "name": "ALTSEASON",
+   "image": "https://coin-images.coingecko.com/coins/images/102172954/large/u27jwvylj56dai7ey6o8qcvidj0k.?1776833501",
+   "marketCap": 1766887,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "neet",
+   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "symbol": "NEET",
+   "name": "Not in Employment, Education, or Training",
+   "image": "https://coin-images.coingecko.com/coins/images/55411/large/neet.jpg?1745850587",
+   "marketCap": 19501022,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "4chan-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "buttcoin-7",
+   "mint": "Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump",
+   "symbol": "BUTTCOIN",
+   "name": "Buttcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/71595/large/IMG_3410.PNG?1768472819",
+   "marketCap": 4031580,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pwease",
+   "mint": "CniPCE4b3s8gSUPhUiyMjXnytrEqUrMfSsnbBjLCpump",
+   "symbol": "PWEASE",
+   "name": "Pwease",
+   "image": "https://coin-images.coingecko.com/coins/images/54690/large/pwease.png?1741595213",
+   "marketCap": 1821043,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "moby-ai",
+   "mint": "Cy1GS2FqefgaMbi45UunrUzin1rfEmTUYnomddzBpump",
+   "symbol": "MOBY",
+   "name": "Moby AI",
+   "image": "https://coin-images.coingecko.com/coins/images/53613/large/PFP_V3.png?1736888476",
+   "marketCap": 879366,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "AI Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "401jk",
+   "mint": "Cz7LGKdZPpAxonXx23ZYPW3RtDQvjcf17ZDCZEzFpump",
+   "symbol": "401JK",
+   "name": "401jK",
+   "image": "https://coin-images.coingecko.com/coins/images/68871/large/photo_2025-08-28_15-16-54.jpg?1756844684",
+   "marketCap": 592218,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Parody Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "goatseus-maximus",
+   "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+   "symbol": "GOAT",
+   "name": "Goatseus Maximus",
+   "image": "https://coin-images.coingecko.com/coins/images/50717/large/GOAT_LOGO_NEW.jpg?1731292759",
+   "marketCap": 10206316,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "AI Meme",
+    "Pump.fun Ecosystem",
+    "Terminal of Truths",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "debridge",
+   "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+   "symbol": "DBR",
+   "name": "deBridge",
+   "image": "https://coin-images.coingecko.com/coins/images/38019/large/DBR_icon_Color.png?1724708885",
+   "marketCap": 85193947,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Bridge Governance Tokens",
+    "Cross-chain Communication",
+    "Intent",
+    "Governance"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "super-inu-2",
+   "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+   "symbol": "SI",
+   "name": "Super Inu",
+   "image": "https://coin-images.coingecko.com/coins/images/102178943/large/q628w8jis4oj4kojo982rwo68rje.?1790746669",
+   "marketCap": 14675924,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "StonkFun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ava-ai",
+   "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+   "symbol": "AVA",
+   "name": "Ava AI",
+   "image": "https://coin-images.coingecko.com/coins/images/51935/large/7VZQ0qhB_400x400_%282%29.jpg?1732206907",
+   "marketCap": 8205096,
+   "division": "Meme",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "Meme",
+    "AI Meme",
+    "AI Agents",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "zauthx402",
+   "mint": "DNhQZ1CE9qZ2FNrVhsCXwQJ2vZG8ufZkcYakTS5Jpump",
+   "symbol": "ZAUTH",
+   "name": "Zauthx402",
+   "image": "https://coin-images.coingecko.com/coins/images/71051/large/ZAUTH_LOGO.png?1765445510",
+   "marketCap": 849634,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "x402 Ecosystem",
+    "Pump Fund Portfolio"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "dowge",
+   "mint": "DQnkBM4eYYMnVE8Qy2K3BB7uts1fh2EwBVktEz6jpump",
+   "symbol": "DJI6930",
+   "name": "DOWGE",
+   "image": "https://coin-images.coingecko.com/coins/images/67020/large/d51pmf1y22q8zm2wn4e9419gohhe.?1751485800",
+   "marketCap": 2913107,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Pump.fun Ecosystem",
+    "Stock market-themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bonk",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "symbol": "BONK",
+   "name": "Bonk",
+   "image": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+   "marketCap": 169443293,
+   "division": "Meme",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Polygon Ecosystem",
+    "Meme",
+    "Arbitrum Ecosystem",
+    "Ethereum Ecosystem",
+    "Aptos Ecosystem",
+    "Dog-Themed",
+    "Solana Meme",
+    "Neon Ecosystem",
+    "GMCI Meme Index",
+    "GMCI Index",
+    "Made in USA",
+    "Unichain Ecosystem",
+    "Coinbase 50 Index",
+    "4chan-Themed"
+   ],
+   "otherChains": [
+    "aptos",
+    "arbitrum-one",
+    "binance-smart-chain",
+    "ethereum",
+    "neon-evm",
+    "polygon-pos",
+    "unichain"
+   ]
+  },
+  {
+   "id": "chill-guy",
+   "mint": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+   "symbol": "CHILLGUY",
+   "name": "Just a chill guy",
+   "image": "https://coin-images.coingecko.com/coins/images/51746/large/Scherm%C2%ADafbeelding_2024-11-15_om_20.57.58.png?1731926037",
+   "marketCap": 7363913,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "TikTok Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pippin",
+   "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+   "symbol": "PIPPIN",
+   "name": "pippin",
+   "image": "https://coin-images.coingecko.com/coins/images/51589/large/pippin_logo.png?1731570163",
+   "marketCap": 10206480,
+   "division": "Meme",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Infrastructure",
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "AI Meme",
+    "AI Agents",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight",
+    "AI Framework"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "housecoin-2",
+   "mint": "DitHyRMQiSDhn5cnKMJV2CDDt6sVct96YrECiM49pump",
+   "symbol": "HOUSE",
+   "name": "Housecoin",
+   "image": "https://coin-images.coingecko.com/coins/images/55056/large/house.jpg?1743469684",
+   "marketCap": 300199,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "drift-protocol",
+   "mint": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+   "symbol": "DRIFT",
+   "name": "Drift Protocol",
+   "image": "https://coin-images.coingecko.com/coins/images/37509/large/DRIFT.png?1715842607",
+   "marketCap": 5364550,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Derivatives",
+    "Prediction Markets",
+    "Perpetuals",
+    "Solana Ecosystem",
+    "Binance Alpha Spotlight",
+    "Governance"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "aura-on-sol",
+   "mint": "DtR4D9FtVoTX2569gaL837ZgrB6wNjj6tkmnX9Rdk9B2",
+   "symbol": "AURA",
+   "name": "aura",
+   "image": "https://coin-images.coingecko.com/coins/images/38376/large/aura_logo_200x200-01-01.png?1751114135",
+   "marketCap": 3428638,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "cartoon-money",
+   "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+   "symbol": "CBUCKS",
+   "name": "Cartoon Money",
+   "image": "https://coin-images.coingecko.com/coins/images/102179502/large/678EE431-2780-4460-84CE-2DA090A974B6_%281%29.jpeg?1791957341",
+   "marketCap": 3212526,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "elizaos",
+   "mint": "DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA",
+   "symbol": "ELIZAOS",
+   "name": "ElizaOS",
+   "image": "https://coin-images.coingecko.com/coins/images/70556/large/elizaOS_token_logo_high_quality.png?1763494093",
+   "marketCap": 1516754,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Ethereum Ecosystem",
+    "Base Ecosystem",
+    "AI Agents",
+    "Binance Alpha Spotlight",
+    "AI Framework",
+    "Made in USA",
+    "Base Native"
+   ],
+   "otherChains": [
+    "base",
+    "binance-smart-chain",
+    "ethereum"
+   ]
+  },
+  {
+   "id": "doodles",
+   "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+   "symbol": "DOOD",
+   "name": "Doodles",
+   "image": "https://coin-images.coingecko.com/coins/images/54399/large/dood.png?1774374789",
+   "marketCap": 8690974,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Entertainment",
+    "NFT",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Doodles LLC",
+    "Airdropped Tokens by NFT Projects",
+    "Binance Alpha Spotlight",
+    "Made in USA"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "useless-3",
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "symbol": "USELESS",
+   "name": "Useless Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/55684/large/coingeckoupdate.png?1755203747",
+   "marketCap": 79512455,
+   "division": "Meme",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "BONK.fun Ecosystem"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "moo-deng",
+   "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+   "symbol": "MOODENG",
+   "name": "Moo Deng",
+   "image": "https://coin-images.coingecko.com/coins/images/50264/large/MOODENG.jpg?1726726975",
+   "marketCap": 26272937,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Zoo-Themed",
+    "Binance Alpha Spotlight",
+    "TikTok Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "rt-pool-cc-token-v2",
+   "mint": "EFuksA43CLhwjPERsMxB1Mg33kg9QuhumiZQ7ihBEGca",
+   "symbol": "RTPLV2",
+   "name": "RT-Pool.cc Token V2",
+   "image": "https://coin-images.coingecko.com/coins/images/102174279/large/rt-logo_quad.png?1782919713",
+   "marketCap": 527925,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "choo-choo",
+   "mint": "EJAxERvKU4kEVXn3NarjvRtgaMaJyP9ZuMeKA7JJpump",
+   "symbol": "CHOO",
+   "name": "Choo Choo",
+   "image": "https://coin-images.coingecko.com/coins/images/102180049/large/45abi3kx7king4t4hvtfhjk4unf4.?1793709272",
+   "marketCap": 372265,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "dogwifcoin",
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "symbol": "WIF",
+   "name": "dogwifhat",
+   "image": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
+   "marketCap": 121957935,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "GMCI Meme Index",
+    "GMCI Index",
+    "Unichain Ecosystem"
+   ],
+   "otherChains": [
+    "unichain"
+   ]
+  },
+  {
+   "id": "bonfida",
+   "mint": "EchesyfXePKdLtoiZSL8pBe8Myagyy8ZRqsACNCFGnvp",
+   "symbol": "FIDA",
+   "name": "Bonfida",
+   "image": "https://coin-images.coingecko.com/coins/images/13395/large/bonfida.png?1696513157",
+   "marketCap": 10341189,
+   "division": "DeFi",
+   "categories": [
+    "Big Data",
+    "Infrastructure",
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "FTX Holdings",
+    "DWF Labs Portfolio",
+    "Name Service"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pumpcade",
+   "mint": "Eg2ymQ2aQqjMcibnmTt8erC6Tvk9PVpJZCxvVPJz2agu",
+   "symbol": "PUMPCADE",
+   "name": "PUMPCADE",
+   "image": "https://coin-images.coingecko.com/coins/images/70626/large/pumpcade_logo.png?1762849104",
+   "marketCap": 12362861,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "Pump Fund Portfolio"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "uk-financial-moonshot-token",
+   "mint": "EuwTQRtAQQe3FjvVMXepm8vrw3CLpRoQSoEpv6Fomoon",
+   "symbol": "UKFLMS",
+   "name": "UK FINANCIAL MOONSHOT TOKEN",
+   "image": "https://coin-images.coingecko.com/coins/images/102179781/large/uk_financial.png?1792947889",
+   "marketCap": 1206035,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bubblemaps",
+   "mint": "FQgtfugBdpFN7PZ6NdPrZpVLDBrPGxXesi4gVu3vErhY",
+   "symbol": "BMT",
+   "name": "Bubblemaps",
+   "image": "https://coin-images.coingecko.com/coins/images/52778/large/background-square.png?1734284378",
+   "marketCap": 9744073,
+   "division": "Other",
+   "categories": [
+    "Analytics",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Binance HODLer Airdrops",
+    "Binance Wallet IDO",
+    "InfoFi"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "natix-network",
+   "mint": "FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
+   "symbol": "NATIX",
+   "name": "NATIX Network",
+   "image": "https://coin-images.coingecko.com/coins/images/39016/large/NATIX_Token_Logo.png?1719933418",
+   "marketCap": 8852466,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Internet of Things (IOT)",
+    "Solana Ecosystem",
+    "DePIN",
+    "Robotics",
+    "CoinList Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "melania-meme",
+   "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+   "symbol": "MELANIA",
+   "name": "Melania Meme",
+   "image": "https://coin-images.coingecko.com/coins/images/53775/large/melania-meme.png?1737329885",
+   "marketCap": 42688826,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "PolitiFi",
+    "Made in USA",
+    "Trump-Affiliated"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "hogecoin",
+   "mint": "FVzqGqRmr4UH1Fif6dewmwbJ1p4YUZCu8dcw4Efopump",
+   "symbol": "HOGE",
+   "name": "Hogecoin",
+   "image": "https://coin-images.coingecko.com/coins/images/102180391/large/2076D031-C796-464B-A965-29573FAB1C0A.png?1795617506",
+   "marketCap": 268600,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "three-ws",
+   "mint": "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump",
+   "symbol": "THREE",
+   "name": "three.ws",
+   "image": "https://coin-images.coingecko.com/coins/images/102173088/large/Generated_Image_April_29__2026_-_11_39AM.jpg?1777732999",
+   "marketCap": 306683,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "AI Agent Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "jelly-my-jelly",
+   "mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
+   "symbol": "JELLYJELLY",
+   "name": "Jelly-My-Jelly",
+   "image": "https://coin-images.coingecko.com/coins/images/54087/large/jellyjelly-logo.webp?1738218050",
+   "marketCap": 40327323,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "giveback",
+   "mint": "Fh7mLxtPAysdvHcMcJ37A3vc6WvBVh7JVDwxmwk6pump",
+   "symbol": "GBACK",
+   "name": "GIVEBACK",
+   "image": "https://coin-images.coingecko.com/coins/images/70326/large/Logo.png?1770221504",
+   "marketCap": 2933153,
+   "division": "Meme",
+   "categories": [
+    "Charity",
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "1win-token",
+   "mint": "FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win",
+   "symbol": "1WIN",
+   "name": "1win Token",
+   "image": "https://coin-images.coingecko.com/coins/images/102179706/large/1win_Token_Logo.png?1792656224",
+   "marketCap": 9402677,
+   "division": "Other",
+   "categories": [
+    "Gambling (GambleFi)",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "paws-at-you",
+   "mint": "Fp4JkqEcKYKBKhb9iMu9NSDeo71HWgq2q9QtXaaKpump",
+   "symbol": "PAWS",
+   "name": "paws at you",
+   "image": "https://coin-images.coingecko.com/coins/images/102179854/large/c9vrju1t9ctsbcuu9tzrkskikxkb.?1793246073",
+   "marketCap": 281592,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "moonbirds",
+   "mint": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+   "symbol": "BIRB",
+   "name": "Moonbirds",
+   "image": "https://coin-images.coingecko.com/coins/images/69732/large/birb-logo.jpg?1759413928",
+   "marketCap": 16357419,
+   "division": "Meme",
+   "categories": [
+    "NFT",
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Airdropped Tokens by NFT Projects",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "act-i-the-ai-prophecy",
+   "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+   "symbol": "ACT",
+   "name": "Act I The AI Prophecy",
+   "image": "https://coin-images.coingecko.com/coins/images/50984/large/ai_prophecy.jpg?1729653897",
+   "marketCap": 9520747,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "AI Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "daydreams",
+   "mint": "GMzuntWYJLpNuCizrSR7ZXggiMdDzTNiEmSNHHunpump",
+   "symbol": "DREAMS",
+   "name": "Daydreams",
+   "image": "https://coin-images.coingecko.com/coins/images/53838/large/ddpfp.png?1758168085",
+   "marketCap": 2418919,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "Base Ecosystem",
+    "Starknet Ecosystem",
+    "AI Agents",
+    "Pump.fun Ecosystem",
+    "AI Applications",
+    "AI Framework",
+    "x402 Ecosystem",
+    "Base Native"
+   ],
+   "otherChains": [
+    "base",
+    "starknet"
+   ]
+  },
+  {
+   "id": "jean-phil",
+   "mint": "GTBxUiw6wJdmmkCGZgRHLyYxqu1vG4KtRpeox6yDpump",
+   "symbol": "JEANPHIL",
+   "name": "Jean Phil",
+   "image": "https://coin-images.coingecko.com/coins/images/102179093/large/jean_phil.jpg?1791149822",
+   "marketCap": 950964,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "TikTok Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "funny-money-2",
+   "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+   "symbol": "FUNNY",
+   "name": "Funny Money",
+   "image": "https://coin-images.coingecko.com/coins/images/102180551/large/funny-200.png?1796490263",
+   "marketCap": 265404,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Solana Token-2022",
+    "Pump.fun Ecosystem",
+    "Hybrid Token Standards"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "useful-coin-4",
+   "mint": "GWTP6M5bxhaJ1k2Kxvf8hhYaHE6jZMhh4cKzFuCpnc83",
+   "symbol": "USEFUL",
+   "name": "USEFUL COIN",
+   "image": "https://coin-images.coingecko.com/coins/images/102178422/large/useful.png?1789535339",
+   "marketCap": 306111,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "moonboy",
+   "mint": "GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump",
+   "symbol": "MOONBOY",
+   "name": "MoonBoy",
+   "image": "https://coin-images.coingecko.com/coins/images/102180552/large/IMG_5734.jpeg?1796490448",
+   "marketCap": 312845,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "hivello",
+   "mint": "Gdck9KXSSiMMhNyjUjo4sVT1GDzeZnZP2yse9jhax3GR",
+   "symbol": "HVLO",
+   "name": "Hivello",
+   "image": "https://coin-images.coingecko.com/coins/images/54330/large/Hivello_200x200.png?1739557275",
+   "marketCap": 342395,
+   "division": "Infrastructure",
+   "categories": [
+    "Solana Ecosystem",
+    "DePIN"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "jimothy-the-raccoon",
+   "mint": "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump",
+   "symbol": "JIMOTHY",
+   "name": "Jimothy The Raccoon",
+   "image": "https://coin-images.coingecko.com/coins/images/102174627/large/ds1bxricdzevh41l96amz78ormrh.?1784284675",
+   "marketCap": 1075735,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "wasted",
+   "mint": "GexThZHgaswpAQ7Fi8QrHFubjPimUNSYhJiAA7XZpump",
+   "symbol": "WASTED",
+   "name": "WASTED",
+   "image": "https://coin-images.coingecko.com/coins/images/102179982/large/wasted.jpg?1793587811",
+   "marketCap": 389411,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "chill-house",
+   "mint": "GkyPYa7NnCFbduLknCfBfP7p8564X1VZhwZYJ6CZpump",
+   "symbol": "CHILLHOUSE",
+   "name": "Chill House",
+   "image": "https://coin-images.coingecko.com/coins/images/55535/large/1irHeiVg_400x400.jpg?1746563474",
+   "marketCap": 428869,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "zreal-super-coin",
+   "mint": "GnFMf6JVRhAqPbA9r8yW16xycynKNkXfbaYbusLEpump",
+   "symbol": "ZREAL",
+   "name": "Z李REAL SUPER COIN",
+   "image": "https://coin-images.coingecko.com/coins/images/71667/large/zreal.jpg?1768820969",
+   "marketCap": 1219451,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "marsmi",
+   "mint": "GqXX9MfkURBZ5cFym9HDzqTL7uZkjtCSqLkUSe2xpump",
+   "symbol": "MARSMI",
+   "name": "MarsMi",
+   "image": "https://coin-images.coingecko.com/coins/images/67592/large/MarsMi_200x200.png?1753214052",
+   "marketCap": 6107983,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "blackcoin-3",
+   "mint": "Gqdw9DgDQuPekAwcvLvK7wgLGohGQntP45nVeAsZpump",
+   "symbol": "BLACKCOIN",
+   "name": "BLACKCOIN",
+   "image": "https://coin-images.coingecko.com/coins/images/102173934/large/IMG_0264.jpeg?1781338835",
+   "marketCap": 4877309,
+   "division": "Infrastructure",
+   "categories": [
+    "Privacy Coins",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "Privacy"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "grass",
+   "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+   "symbol": "GRASS",
+   "name": "Grass",
+   "image": "https://coin-images.coingecko.com/coins/images/40094/large/Grass.jpg?1725697048",
+   "marketCap": 203095936,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "DePIN",
+    "Polychain Capital Portfolio",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "rage-guy",
+   "mint": "GvV7sFu6FHJsSVXfpG7xqFnWar3c7YkcC74rqe7Bpump",
+   "symbol": "RAGEGUY",
+   "name": "Rage Guy",
+   "image": "https://coin-images.coingecko.com/coins/images/68944/large/rageguy.jpeg?1757051144",
+   "marketCap": 1823278,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "4chan-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "lmao",
+   "mint": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+   "symbol": "LMAO!",
+   "name": "LMAO!",
+   "image": "https://coin-images.coingecko.com/coins/images/70172/large/9axgyq5gybp6zfeqqhcmozdq0kcq.?1760869106",
+   "marketCap": 419412,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "the-spirit-of-gambling",
+   "mint": "H8xQ6poBjB9DTPMDTKWzWPrnxu4bDEhybxiouF8Ppump",
+   "symbol": "TOKABU",
+   "name": "The Spirit of Gambling",
+   "image": "https://coin-images.coingecko.com/coins/images/66772/large/tokaby_logo.png?1752656543",
+   "marketCap": 690559,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "purple-pepe",
+   "mint": "HBoNJ5v8g71s2boRivrHnfSB5MVPLDHHyVjruPfhGkvL",
+   "symbol": "PURPE",
+   "name": "PURPLE PEPE",
+   "image": "https://coin-images.coingecko.com/coins/images/38962/large/IMG_3953.jpeg?1719709952",
+   "marketCap": 2890295,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Frog-Themed",
+    "Solana Meme",
+    "The Boy’s Club",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ready",
+   "mint": "HKJHsYJHMVK5VRyHHk5GhvzY9tBAAtPvDkZfDH6RLDTd",
+   "symbol": "READY",
+   "name": "Ready Cards",
+   "image": "https://coin-images.coingecko.com/coins/images/52129/large/Ready.png?1784963485",
+   "marketCap": 730210,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Real World Assets (RWA)",
+    "Gaming Platform",
+    "RWA Protocol",
+    "Trading Card RWA Platform"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "suzy",
+   "mint": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+   "symbol": "SUZY",
+   "name": "หมูชาซู",
+   "image": "https://coin-images.coingecko.com/coins/images/102180566/large/m7sg86cifn4j160j6zjeag93oqmj.?1796652910",
+   "marketCap": 383464,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "alchemist-ai",
+   "mint": "HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump",
+   "symbol": "ALCH",
+   "name": "Alchemist AI",
+   "image": "https://coin-images.coingecko.com/coins/images/52302/large/small-logo.png?1733053544",
+   "marketCap": 21986821,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem",
+    "AI Applications",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "huma-finance",
+   "mint": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
+   "symbol": "HUMA",
+   "name": "Huma Finance",
+   "image": "https://coin-images.coingecko.com/coins/images/29215/large/huma.png?1696528173",
+   "marketCap": 9258041,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Payment Solutions",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "pyth-network",
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "image": "https://coin-images.coingecko.com/coins/images/31924/large/pyth.png?1701245725",
+   "marketCap": 323851867,
+   "division": "DeFi",
+   "categories": [
+    "Infrastructure",
+    "Decentralized Finance (DeFi)",
+    "Oracle",
+    "Analytics",
+    "Solana Ecosystem",
+    "Neon Ecosystem",
+    "Manta Network Ecosystem",
+    "Multicoin Capital Portfolio",
+    "GMCI DeFi Index",
+    "Delphi Ventures Portfolio",
+    "GMCI Index"
+   ],
+   "otherChains": [
+    "manta-pacific",
+    "neon-evm"
+   ]
+  },
+  {
+   "id": "anonymous-cat",
+   "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+   "symbol": "ZCAT",
+   "name": "Anonymous Cat",
+   "image": "https://coin-images.coingecko.com/coins/images/102176753/large/zcat.webp?1788637007",
+   "marketCap": 15816034,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Cat-Themed"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "chonketha-the-wet-beaver",
+   "mint": "HcfnJxLov6tY8i1dq9uYRRZKCvxADPpovcfkyXzdpump",
+   "symbol": "CHONKETHA",
+   "name": "Chonketha the Wet Beaver",
+   "image": "https://coin-images.coingecko.com/coins/images/102174708/large/beaver-cute-eyes.png?1784709661",
+   "marketCap": 956238,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "baton-3",
+   "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+   "symbol": "BATON",
+   "name": "baton",
+   "image": "https://coin-images.coingecko.com/coins/images/102176969/large/cruezthsf8l5npu4bmml31amfsyk.?1789111033",
+   "marketCap": 3397888,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "tdccp",
+   "mint": "Hg8bKz4mvs8KNj9zew1cEF9tDw1x2GViB4RFZjVEmfrD",
+   "symbol": "TDCCP",
+   "name": "TDCCP",
+   "image": "https://coin-images.coingecko.com/coins/images/55581/large/tdccp-logo.jpg?1746787823",
+   "marketCap": 10243908,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "bertram-the-pomeranian",
+   "mint": "HgBRWfYxEfvPhtqkaeymCQtHCrKE46qQ43pKe8HCpump",
+   "symbol": "BERT",
+   "name": "Bertram The Pomeranian",
+   "image": "https://coin-images.coingecko.com/coins/images/51480/large/photo_2025-04-22_23.04.39.png?1745405423",
+   "marketCap": 7637185,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "IP Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "hodl-7",
+   "mint": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
+   "symbol": "HODL",
+   "name": "HODL",
+   "image": "https://coin-images.coingecko.com/coins/images/102172983/large/IMG_4786.jpeg?1776957585",
+   "marketCap": 1396123,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "tokenos-ai",
+   "mint": "HmjCoarLh5duURfJ333DwfFiPyTCgFT35pRSAoP8pump",
+   "symbol": "TOS",
+   "name": "TokenOS AI",
+   "image": "https://coin-images.coingecko.com/coins/images/68900/large/tokenos.png?1756918876",
+   "marketCap": 2032150,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Smart Contract Platform",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "zylo-ecosystem",
+   "mint": "HnGCbLLonRzNRAFHqv5AbvZ4FixMkUQztE2egh4sAmqZ",
+   "symbol": "ZYLO",
+   "name": "Zylo Ecosystem",
+   "image": "https://coin-images.coingecko.com/coins/images/102174226/large/1000489906.png?1782576108",
+   "marketCap": 20592273,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Telegram Apps"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "kori",
+   "mint": "HtTYHz1Kf3rrQo6AqDLmss7gq5WrkWAaXn3tupUZbonk",
+   "symbol": "KORI",
+   "name": "Kori",
+   "image": "https://coin-images.coingecko.com/coins/images/55882/large/Kori_sup_dawg.jpeg?1747556841",
+   "marketCap": 1740612,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "BONK.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "nullmask",
+   "mint": "HuAXPyDWDaMYFKuwQHpqL1oPnj93zdzWmtvFGzCeCUa7",
+   "symbol": "MASK",
+   "name": "Nullmask",
+   "image": "https://coin-images.coingecko.com/coins/images/102178927/large/nullmask_400x400.jpg?1790689628",
+   "marketCap": 7026334,
+   "division": "Infrastructure",
+   "categories": [
+    "Solana Ecosystem",
+    "Privacy",
+    "StonkFun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "infinity-gaming",
+   "mint": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
+   "symbol": "$INF8",
+   "name": "Infinity Gaming",
+   "image": "https://coin-images.coingecko.com/coins/images/102178832/large/_INF8_LOGO.png?1790443604",
+   "marketCap": 53145013,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Gaming Utility Token"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "doublezero",
+   "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+   "symbol": "2Z",
+   "name": "DoubleZero",
+   "image": "https://coin-images.coingecko.com/coins/images/68339/large/Coingecko_-_PFP.png?1755694420",
+   "marketCap": 70754205,
+   "division": "Infrastructure",
+   "categories": [
+    "Infrastructure",
+    "Solana Ecosystem",
+    "Binance Alpha Spotlight",
+    "CoinList Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "tung-tung-tung-sahur-2",
+   "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+   "symbol": "TRIPLET",
+   "name": "Tung Tung Tung Sahur",
+   "image": "https://coin-images.coingecko.com/coins/images/102172342/large/TripleT.png?1772991763",
+   "marketCap": 1720637,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "TikTok Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pangea-2",
+   "mint": "JAFqCQSpy5YinrsmixWSMaD7jTn4MytJRkyWvYPnY6ea",
+   "symbol": "PANGEA",
+   "name": "Pangea",
+   "image": "https://coin-images.coingecko.com/coins/images/102179697/large/pangea.jpg?1792650662",
+   "marketCap": 282985,
+   "division": "DeFi",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Launchpad",
+    "Ethereum Ecosystem",
+    "Base Ecosystem",
+    "Robinhood Ecosystem"
+   ],
+   "otherChains": [
+    "base",
+    "binance-smart-chain",
+    "ethereum",
+    "robinhood"
+   ]
+  },
+  {
+   "id": "official-fo",
+   "mint": "JDzPbXboQYWVmdxXS3LbvjM52RtsV1QaSv2AzoCiai2o",
+   "symbol": "FO",
+   "name": "Official FO",
+   "image": "https://coin-images.coingecko.com/coins/images/55682/large/fo.jpg?1746982885",
+   "marketCap": 2779195,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "jupiter-exchange-solana",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "image": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+   "marketCap": 666909254,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Exchange (DEX)",
+    "Exchange-based Tokens",
+    "Decentralized Finance (DeFi)",
+    "Perpetuals",
+    "Solana Ecosystem",
+    "Launchpad",
+    "GMCI DeFi Index",
+    "Dex Aggregator",
+    "GMCI Index",
+    "Made in USA",
+    "Unichain Ecosystem"
+   ],
+   "otherChains": [
+    "unichain"
+   ]
+  },
+  {
+   "id": "griffain",
+   "mint": "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP",
+   "symbol": "GRIFFAIN",
+   "name": "GRIFFAIN",
+   "image": "https://coin-images.coingecko.com/coins/images/52547/large/aAp7HijF4Uf1SkZO3FsVMyrbBc5kux_0vIlI7Amxiu7ygza2T_Swtp8bA2KoL_yU0YWw7c52LG9wflD7b5KMZ6GNJgDtgQfmMKy75SBQ5ldIHl6qffC9SNWqKyvqKQJ5sWZgJnXztPPsuJD_IVTTdPlabPlxxuNq7OAxQcjCbRxnge3tim3QyyIrc5vTOzWR93BoZVf0pd7EzwziVlhzov.jpg?1733590142",
+   "marketCap": 8592439,
+   "division": "Meme",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "Meme",
+    "AI Meme",
+    "Pump.fun Ecosystem",
+    "AI Agent Launchpad",
+    "Binance Alpha Spotlight",
+    "DeFAI"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "kamino",
+   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+   "symbol": "KMNO",
+   "name": "Kamino",
+   "image": "https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?1767944671",
+   "marketCap": 116128242,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Lending/Borrowing Protocols",
+    "Solana Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "solayer",
+   "mint": "LAYER4xPpTCb3QL8S9u41EAhAX7mhBn8Q6xMTwY2Yzc",
+   "symbol": "LAYER",
+   "name": "Solayer",
+   "image": "https://coin-images.coingecko.com/coins/images/53498/large/Layer_Green.png?1744950002",
+   "marketCap": 6788208,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "LSDFi",
+    "Restaking",
+    "Stablecoin Issuer",
+    "YZi Labs (Prev. Binance Labs) Portfolio",
+    "Binance HODLer Airdrops",
+    "Polychain Capital Portfolio",
+    "Buidlpad Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "stairway-to-gold",
+   "mint": "LRxbtkvPfpctgR6MS52MAwtobrCCY9KiJgKMmpPpump",
+   "symbol": "GOLD",
+   "name": "Stairway to gold",
+   "image": "https://coin-images.coingecko.com/coins/images/102174228/large/IMG_7333.jpeg?1782576688",
+   "marketCap": 3417818,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Commodities Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "magic-eden",
+   "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+   "symbol": "ME",
+   "name": "Magic Eden",
+   "image": "https://coin-images.coingecko.com/coins/images/39850/large/_ME_Profile_Dark_2x.png?1734013082",
+   "marketCap": 17946033,
+   "division": "Gaming and NFT",
+   "categories": [
+    "NFT",
+    "Solana Ecosystem",
+    "NFT Marketplace",
+    "Paradigm Portfolio",
+    "Sequoia Capital Portfolio"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "metaplex",
+   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+   "symbol": "MPLX",
+   "name": "Metaplex",
+   "image": "https://coin-images.coingecko.com/coins/images/27344/large/mplx.png?1696526391",
+   "marketCap": 18872887,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "NFT",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Launchpad",
+    "Animoca Brands Portfolio",
+    "Multicoin Capital Portfolio",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "meta-2-2",
+   "mint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+   "symbol": "META",
+   "name": "MetaDAO",
+   "image": "https://coin-images.coingecko.com/coins/images/68320/large/META.png?1755335883",
+   "marketCap": 42931402,
+   "division": "DeFi",
+   "categories": [
+    "Solana Ecosystem",
+    "Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "meteora",
+   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "symbol": "MET",
+   "name": "Meteora",
+   "image": "https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561",
+   "marketCap": 93892250,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Exchange (DEX)",
+    "Exchange-based Tokens",
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Launchpad",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "cat-in-a-dogs-world",
+   "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+   "symbol": "MEW",
+   "name": "cat in a dogs world",
+   "image": "https://coin-images.coingecko.com/coins/images/36440/large/MEW.png?1711442286",
+   "marketCap": 22725678,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme",
+    "Cat-Themed",
+    "Binance Alpha Spotlight",
+    "IP Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "marinade",
+   "mint": "MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey",
+   "symbol": "MNDE",
+   "name": "Marinade",
+   "image": "https://coin-images.coingecko.com/coins/images/18867/large/c1.png?1750668234",
+   "marketCap": 9197829,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Liquid Staking Governance Tokens",
+    "Liquid Staking"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "tole-tole",
+   "mint": "MsGDybWRSNdNXkdDZhEksgzugT5CbVWUG2wkhwgpump",
+   "symbol": "MEIMEI",
+   "name": "Tole Tole",
+   "image": "https://coin-images.coingecko.com/coins/images/102174292/large/e8lzywjrwbrtxnxiufusbily9gtm.?1782978581",
+   "marketCap": 473571,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "otc",
+   "mint": "MukLDtJ8Cx9DxLbeyLRSWPSposTMWuwHANbuaudpump",
+   "symbol": "OTC",
+   "name": "OTC",
+   "image": "https://coin-images.coingecko.com/coins/images/102176519/large/pn8lxl1irryda52qtilqq983b8ep.?1788018945",
+   "marketCap": 581567,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "payai-network-2",
+   "mint": "PAYmo6moDF3Ro3X6bU2jwe2UdBnBhv8YjLgL1j4DxGu",
+   "symbol": "PAYAI",
+   "name": "PayAI Network",
+   "image": "https://coin-images.coingecko.com/coins/images/70756/large/payai.png?1763520601",
+   "marketCap": 4015531,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "x402 Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "perle",
+   "mint": "PERLEQKUNUp1dgFZ8EvyXHdN9d6ZQqfGxALDvfs6pDs",
+   "symbol": "PRL",
+   "name": "Perle",
+   "image": "https://coin-images.coingecko.com/coins/images/102172470/large/Symbol_-_Mango_%281%29.png?1773500485",
+   "marketCap": 9199875,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Infrastructure",
+    "Solana Ecosystem",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "umbra",
+   "mint": "PRVT6TB7uss3FrUd2D9xs2zqDBsa3GbMJMwCQsgmeta",
+   "symbol": "UMBRA",
+   "name": "Umbra",
+   "image": "https://coin-images.coingecko.com/coins/images/69818/large/UMBRA-200.png?1791900539",
+   "marketCap": 3285641,
+   "division": "Infrastructure",
+   "categories": [
+    "Solana Ecosystem",
+    "MetaDAO Launchpad",
+    "Privacy Infrastructure",
+    "Privacy"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "roam-token",
+   "mint": "RoamA1USA8xjvpTJZ6RvvxyDRzNh6GCA1zVGKSiMVkn",
+   "symbol": "ROAM",
+   "name": "ROAM Token",
+   "image": "https://coin-images.coingecko.com/coins/images/54737/large/roam-logo.jpg?1741262856",
+   "marketCap": 3955564,
+   "division": "Infrastructure",
+   "categories": [
+    "Retail",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "DePIN"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "sat-rush",
+   "mint": "SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH",
+   "symbol": "RUSH",
+   "name": "Sat Rush",
+   "image": "https://coin-images.coingecko.com/coins/images/102178449/large/rush.png?1789569760",
+   "marketCap": 1796360,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "genesysgo-shadow",
+   "mint": "SHDWyBxihqiCj6YekG2GUr7wqKLeLAMK1gHZck9pL6y",
+   "symbol": "SHDW",
+   "name": "Shadow Token",
+   "image": "https://coin-images.coingecko.com/coins/images/22271/large/Property_1_Color.png?1696521615",
+   "marketCap": 1051776,
+   "division": "Infrastructure",
+   "categories": [
+    "Storage",
+    "Solana Ecosystem",
+    "DePIN",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "seeker",
+   "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+   "symbol": "SKR",
+   "name": "Seeker",
+   "image": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg?1764922774",
+   "marketCap": 63111027,
+   "division": "Infrastructure",
+   "categories": [
+    "Infrastructure",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "solstice",
+   "mint": "SLXdx4BUt2v9uJQNzWqSfzTJ9UKLUDsvxHFMEEdrfgq",
+   "symbol": "SLX",
+   "name": "Solstice",
+   "image": "https://coin-images.coingecko.com/coins/images/71128/large/slx.png?1779455873",
+   "marketCap": 12114995,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Yield Farming",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Binance Alpha Spotlight",
+    "Governance"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "starpower",
+   "mint": "STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
+   "symbol": "STAR",
+   "name": "Starpower",
+   "image": "https://coin-images.coingecko.com/coins/images/102173394/large/starpower.png?1779343117",
+   "marketCap": 9647794,
+   "division": "Infrastructure",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "DePIN",
+    "Binance Alpha Spotlight",
+    "Binance Wallet IDO"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "streamflow",
+   "mint": "STREAMribRwybYpMmSYoCsQUdr6MZNXEqHgm7p1gu9M",
+   "symbol": "STREAM",
+   "name": "Streamflow",
+   "image": "https://coin-images.coingecko.com/coins/images/51424/large/05sf-logo-200x200.png?1731185130",
+   "marketCap": 1494413,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "solomon",
+   "mint": "SoLo9oxzLDpcq1dpqAgMwgce5WqkRDtNXK7EPnbmeta",
+   "symbol": "SOLO",
+   "name": "Solomon",
+   "image": "https://coin-images.coingecko.com/coins/images/70701/large/SOLO.png?1774540592",
+   "marketCap": 4529909,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Stablecoin Issuer",
+    "MetaDAO Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "sonic-svm",
+   "mint": "SonicxvLud67EceaEzCLRnMTBqzYUUYNr93DBkBdDES",
+   "symbol": "SONIC",
+   "name": "Sonic SVM",
+   "image": "https://coin-images.coingecko.com/coins/images/53061/large/Token.png?1735169618",
+   "marketCap": 5369978,
+   "division": "Infrastructure",
+   "categories": [
+    "Smart Contract Platform",
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Layer 2 (L2)",
+    "Gaming Blockchains",
+    "Sonic SVM Ecosystem"
+   ],
+   "otherChains": [
+    "sonic-svm"
+   ]
+  },
+  {
+   "id": "tensor",
+   "mint": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+   "symbol": "TNSR",
+   "name": "Tensor",
+   "image": "https://coin-images.coingecko.com/coins/images/35972/large/tnsr.png?1712687367",
+   "marketCap": 10944181,
+   "division": "Gaming and NFT",
+   "categories": [
+    "NFT",
+    "Solana Ecosystem",
+    "NFT Marketplace"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "kintara",
+   "mint": "Tqj8yFmagrg7oorpQkVGYR52r96RFTamvWfth9bpump",
+   "symbol": "KINS",
+   "name": "Kintara",
+   "image": "https://coin-images.coingecko.com/coins/images/102173474/large/fqh1kyqexcnpjt8420afe6bjhb00.?1779705768",
+   "marketCap": 426093,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "wen-4",
+   "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+   "symbol": "WEN",
+   "name": "Wen",
+   "image": "https://coin-images.coingecko.com/coins/images/34856/large/wen-logo-new.jpg?1741334229",
+   "marketCap": 3453420,
+   "division": "Meme",
+   "categories": [
+    "NFT",
+    "Solana Ecosystem",
+    "Meme",
+    "Fractionalized NFT",
+    "Solana Meme",
+    "NFTFi",
+    "Cat-Themed",
+    "AI Meme",
+    "Anime-Themed",
+    "Made in USA",
+    "IP Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "humidifi",
+   "mint": "WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U",
+   "symbol": "WET",
+   "name": "HumidiFi",
+   "image": "https://coin-images.coingecko.com/coins/images/70397/large/720oatTU_400x400.jpg?1765007223",
+   "marketCap": 6990160,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Exchange (DEX)",
+    "Decentralized Finance (DeFi)",
+    "Automated Market Maker (AMM)",
+    "Solana Ecosystem",
+    "MEV Protection",
+    "Jupiter DTF Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "wingbits",
+   "mint": "WingsAYbfs4qnEgcw8jpSvetqp8XHM3GkKvow54WLcd",
+   "symbol": "WINGS",
+   "name": "Wingbits",
+   "image": "https://coin-images.coingecko.com/coins/images/102172968/large/wingbits.jpg?1776904828",
+   "marketCap": 1717410,
+   "division": "Infrastructure",
+   "categories": [
+    "Solana Ecosystem",
+    "DePIN"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "dregg",
+   "mint": "XkeTXo1125vz5H9svJpGiw4JvLbN8VmMu9cmMvspump",
+   "symbol": "DREGG",
+   "name": "Dragon's Egg",
+   "image": "https://coin-images.coingecko.com/coins/images/102174255/large/vjxldb3yz7hvcgy8463bj6oag50r.?1782813124",
+   "marketCap": 788385,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "zebec-network",
+   "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+   "symbol": "ZBCN",
+   "name": "Zebec Network",
+   "image": "https://coin-images.coingecko.com/coins/images/37052/large/zbcn.jpeg?1713168241",
+   "marketCap": 133621777,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Real World Assets (RWA)",
+    "Payment Solutions",
+    "DePIN",
+    "Coinbase Ventures Portfolio",
+    "Alameda Research Portfolio",
+    "Circle Ventures Portfolio",
+    "OKX Ventures Portfolio",
+    "RWA Protocol",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "zeus-network",
+   "mint": "ZEUS1aR7aX8DFFJf5QjWj2ftDDdNTroMNGo8YoQm3Gq",
+   "symbol": "ZEUS",
+   "name": "Zeus Network",
+   "image": "https://coin-images.coingecko.com/coins/images/36692/large/logo-v1.png?1712427948",
+   "marketCap": 3803288,
+   "division": "Infrastructure",
+   "categories": [
+    "Infrastructure",
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Animoca Brands Portfolio",
+    "Cross-chain Communication",
+    "OKX Ventures Portfolio",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "the-white-whale",
+   "mint": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+   "symbol": "WHITEWHALE",
+   "name": "The White Whale",
+   "image": "https://coin-images.coingecko.com/coins/images/71239/large/whitewhale_400x400.jpg?1766580039",
+   "marketCap": 396739,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "boop-4",
+   "mint": "boopkpWqe68MSxLqBGogs8ZbUDN4GXaLhFwNP7mpP1i",
+   "symbol": "BOOP",
+   "name": "BOOP",
+   "image": "https://coin-images.coingecko.com/coins/images/55464/large/BOOP_coin_UI_4x.png?1746504130",
+   "marketCap": 1144625,
+   "division": "DeFi",
+   "categories": [
+    "BNB Chain Ecosystem",
+    "Solana Ecosystem",
+    "Launchpad",
+    "Binance Alpha Spotlight"
+   ],
+   "otherChains": [
+    "binance-smart-chain"
+   ]
+  },
+  {
+   "id": "the-bitcoin-mascot",
+   "mint": "dTzEP9JU2NRDPuWtM32gaVKip2fTHBqjheU1APBpump",
+   "symbol": "BITTY",
+   "name": "The Bitcoin Mascot",
+   "image": "https://coin-images.coingecko.com/coins/images/67374/large/np81u05cpqneklx7z6e6irmj8mj8.?1752587894",
+   "marketCap": 825907,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "unicorn-fart-dust",
+   "mint": "eL5fUxj2J4CiQsmW85k5FG9DvuQjjUoBHoQBi2Kpump",
+   "symbol": "UFD",
+   "name": "Unicorn Fart Dust",
+   "image": "https://coin-images.coingecko.com/coins/images/52931/large/UFD_PFP_-_Token_Image.png?1765987758",
+   "marketCap": 4149161,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem",
+    "Binance Alpha Spotlight",
+    "Made in USA",
+    "IP Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "helium",
+   "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+   "symbol": "HNT",
+   "name": "Helium",
+   "image": "https://coin-images.coingecko.com/coins/images/4284/large/helium_logo_use.png?1748092589",
+   "marketCap": 37560425,
+   "division": "Infrastructure",
+   "categories": [
+    "Communication",
+    "Internet of Things (IOT)",
+    "Smart Contract Platform",
+    "Solana Ecosystem",
+    "DePIN",
+    "Multicoin Capital Portfolio",
+    "Proof of Stake (PoS)",
+    "Alameda Research Portfolio",
+    "Pantera Capital Portfolio",
+    "Andreessen Horowitz (a16z) Portfolio",
+    "Made in USA",
+    "Coinbase 50 Index"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "jito-governance-token",
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "symbol": "JTO",
+   "name": "Jito",
+   "image": "https://coin-images.coingecko.com/coins/images/33228/large/jto.png?1701137022",
+   "marketCap": 87769981,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Liquid Staking Governance Tokens",
+    "Multicoin Capital Portfolio",
+    "Alameda Research Portfolio",
+    "Delphi Ventures Portfolio",
+    "Liquid Staking",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "moonwalk-fitness",
+   "mint": "moonThZEkkTVoNB7v6YVCQiT56JYDZ1oN185ba3WizL",
+   "symbol": "MF",
+   "name": "Moonwalk Fitness",
+   "image": "https://coin-images.coingecko.com/coins/images/69602/large/moonwalk.png?1759214994",
+   "marketCap": 349235,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Play To Earn",
+    "Move To Earn",
+    "YZi Labs (Prev. Binance Labs) Portfolio"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "nosana",
+   "mint": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
+   "symbol": "NOS",
+   "name": "Nosana",
+   "image": "https://coin-images.coingecko.com/coins/images/22553/large/POfb_I4u_400x400.jpg?1696521873",
+   "marketCap": 27883625,
+   "division": "AI",
+   "categories": [
+    "Artificial Intelligence (AI)",
+    "Solana Ecosystem",
+    "DePIN"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "octo-gaming",
+   "mint": "octo82drBEdm8CSDaEKBymVn86TBtgmPnDdmE64PTqJ",
+   "symbol": "OTK",
+   "name": "Octokn",
+   "image": "https://coin-images.coingecko.com/coins/images/29154/large/icon-otk-big-filled.png?1696528113",
+   "marketCap": 775775,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Solana Ecosystem",
+    "Gaming Platform",
+    "Arcade Games"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "omnipair",
+   "mint": "omfgRBnxHsNJh6YeGbGAmWenNkenzsXyBXm3WDhmeta",
+   "symbol": "OMFG",
+   "name": "Omnipair",
+   "image": "https://coin-images.coingecko.com/coins/images/68431/large/image_111142675_%281%29.png?1790778407",
+   "marketCap": 1180513,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Perpetuals",
+    "Solana Ecosystem",
+    "MetaDAO Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "oobit-2",
+   "mint": "oobQ3oX6ubRYMNMahG7VSCe8Z73uaQbAWFn6f22XTgo",
+   "symbol": "OOB",
+   "name": "Oobit",
+   "image": "https://coin-images.coingecko.com/coins/images/70632/large/oob.jpg?1762869409",
+   "marketCap": 1521909,
+   "division": "Other",
+   "categories": [
+    "Solana Ecosystem",
+    "Payment Solutions"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "orca",
+   "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+   "symbol": "ORCA",
+   "name": "Orca",
+   "image": "https://coin-images.coingecko.com/coins/images/17547/large/Orca_Logo.png?1696517083",
+   "marketCap": 63995048,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Exchange (DEX)",
+    "Exchange-based Tokens",
+    "Decentralized Finance (DeFi)",
+    "Yield Farming",
+    "Automated Market Maker (AMM)",
+    "Solana Ecosystem",
+    "Coinbase Ventures Portfolio",
+    "DeFiance Capital Portfolio",
+    "Made in USA"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "ore",
+   "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+   "symbol": "ORE",
+   "name": "ORE",
+   "image": "https://coin-images.coingecko.com/coins/images/36854/large/IMG_7340.png?1712633659",
+   "marketCap": 36294140,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Finance (DeFi)",
+    "Solana Ecosystem",
+    "Mobile Mining"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "star-atlas-dao",
+   "mint": "poLisWXnNRwC6oBu1vHiuKQzFjGL4XDSu4g9qjz9qVk",
+   "symbol": "POLIS",
+   "name": "Star Atlas DAO",
+   "image": "https://coin-images.coingecko.com/coins/images/17789/large/POLIS.jpg?1696517312",
+   "marketCap": 1728525,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Metaverse",
+    "Solana Ecosystem",
+    "Gaming Governance Token",
+    "Alameda Research Portfolio",
+    "Made in USA",
+    "MMO"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "pump-fun",
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "image": "https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376",
+   "marketCap": 815891824,
+   "division": "DeFi",
+   "categories": [
+    "Decentralized Exchange (DEX)",
+    "Exchange-based Tokens",
+    "SocialFi",
+    "Decentralized Finance (DeFi)",
+    "Automated Market Maker (AMM)",
+    "Solana Ecosystem",
+    "Launchpad",
+    "CoinList Launchpad"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "book-of-meme",
+   "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+   "symbol": "BOME",
+   "name": "BOOK OF MEME",
+   "image": "https://coin-images.coingecko.com/coins/images/36071/large/bome.png?1710407255",
+   "marketCap": 28881890,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Frog-Themed",
+    "Solana Meme",
+    "GMCI Meme Index",
+    "GMCI Index"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "the-original-doge",
+   "mint": "utLyQQCPvjuCc6zeaXdsFeEC3JNdxKS3vxaZWoGdoge",
+   "symbol": "OGDOGE",
+   "name": "The Original Doge",
+   "image": "https://coin-images.coingecko.com/coins/images/102173204/large/bafkreiehbpfgronbmzour2tx7dhh363qhhy2a2f73agakett4klh5eubfq.ipfs.dweb.link.jpeg?1778343166",
+   "marketCap": 801669,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "verse-world",
+   "mint": "vRseBFqTy9QLmmo5qGiwo74AVpdqqMTnxPqWoWMpump",
+   "symbol": "VERSE",
+   "name": "Verse World",
+   "image": "https://coin-images.coingecko.com/coins/images/66483/large/image00001.jpeg?1749502715",
+   "marketCap": 11122688,
+   "division": "Gaming and NFT",
+   "categories": [
+    "Gaming (GameFi)",
+    "Metaverse",
+    "Solana Ecosystem",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "hachiko-3",
+   "mint": "x95HN3DWvbfCBtTjGm587z8suK3ec6cwQwgZNLbWKyp",
+   "symbol": "HACHI",
+   "name": "Hachiko",
+   "image": "https://coin-images.coingecko.com/coins/images/71158/large/photo_2025-11-26_21.08.19.png?1766075974",
+   "marketCap": 529657,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Dog-Themed",
+    "Solana Meme"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "fartboy",
+   "mint": "y1AZt42vceCmStjW4zetK3VoNarC1VxJ5iDjpiupump",
+   "symbol": "$FARTBOY",
+   "name": "Fartboy",
+   "image": "https://coin-images.coingecko.com/coins/images/53829/large/91IYNhRrJBL._UF1000_1000_QL80_.jpg?1737555683",
+   "marketCap": 10431046,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  },
+  {
+   "id": "the-last-play",
+   "mint": "zGh48JtNHVBb5evgoZLXwgPD2Qu4MhkWdJLGDAupump",
+   "symbol": "RETIRE",
+   "name": "The Last Play",
+   "image": "https://coin-images.coingecko.com/coins/images/51422/large/mgfmhg-01-01.png?1731184322",
+   "marketCap": 1714451,
+   "division": "Meme",
+   "categories": [
+    "Solana Ecosystem",
+    "Meme",
+    "Solana Meme",
+    "Pump.fun Ecosystem"
+   ],
+   "otherChains": []
+  }
+ ],
+ "steps": [
+  {
+   "count": 1261,
+   "step": "listed_in_categories"
+  },
+  {
+   "count": 1258,
+   "step": "with_solana_mint"
+  },
+  {
+   "count": 694,
+   "step": "home_chain_solana"
+  },
+  {
+   "count": 593,
+   "step": "market_cap_floor"
+  },
+  {
+   "count": 358,
+   "step": "volume_floor"
+  },
+  {
+   "count": 358,
+   "step": "candidates"
+  },
+  {
+   "count": 2,
+   "step": "not_native_solana"
+  },
+  {
+   "count": 72,
+   "step": "excluded_category"
+  },
+  {
+   "count": 2,
+   "step": "excluded_wrapper"
+  },
+  {
+   "count": 0,
+   "step": "excluded_offensive"
+  },
+  {
+   "count": 0,
+   "step": "metadata_failed"
+  },
+  {
+   "count": 0,
+   "step": "over_cap"
+  },
+  {
+   "count": 282,
+   "step": "tracked"
+  }
+ ],
+ "duplicates": [],
+ "excluded": [
+  {
+   "id": "global-dollar",
+   "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+   "symbol": "USDG",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "usdgo",
+   "mint": "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+   "symbol": "USDGO",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "wrapped-solana",
+   "mint": "So11111111111111111111111111111111111111112",
+   "symbol": "WSOL",
+   "reason": "excluded_category",
+   "detail": "Wrapped-Tokens"
+  },
+  {
+   "id": "jito-staked-sol",
+   "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "symbol": "JITOSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "jupiter-perpetuals-liquidity-provider-token",
+   "mint": "27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4",
+   "symbol": "JLP",
+   "reason": "excluded_category",
+   "detail": "LP Tokens"
+  },
+  {
+   "id": "binance-staked-sol",
+   "mint": "BNso1VUJnh4zcfpZa6986Ea66P6TCp59hvtNJ8b1X85",
+   "symbol": "BNSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "payfi-strategy-token-usdc",
+   "mint": "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw",
+   "symbol": "PSTUSDC",
+   "reason": "excluded_wrapper",
+   "detail": "Wrapper by name: PayFi Strategy Token USDC"
+  },
+  {
+   "id": "hastra-prime",
+   "mint": "3b8X44fLF9ooXaUm3hhSgjpmVs6rZZ3pPoGnGahc3Uu7",
+   "symbol": "PRIME",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "jupiter-staked-sol",
+   "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+   "symbol": "JUPSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "onyc",
+   "mint": "5Y8NV33Vv7WbnLfq3zBcKSdYPrk7g2KoiQoe7M2tcxp5",
+   "symbol": "ONYC",
+   "reason": "excluded_category",
+   "detail": "Yield-Bearing Stablecoin"
+  },
+  {
+   "id": "usx",
+   "mint": "6FrrzDk5mQARGc1TDYoyVnSyRdds1t4PbtohCD6p3tgG",
+   "symbol": "USX",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "cash-4",
+   "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
+   "symbol": "CASH",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "msol",
+   "mint": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
+   "symbol": "MSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "hastra-auto",
+   "mint": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
+   "symbol": "AUTO",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking"
+  },
+  {
+   "id": "socean-staked-sol",
+   "mint": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
+   "symbol": "INF",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "phantom-staked-sol",
+   "mint": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+   "symbol": "PSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "circle-xstock",
+   "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+   "symbol": "CRCLX",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "usd-infra",
+   "mint": "dawn7ZUF7h7anFuEsDdAU1Y3HYwikwqNMAENZsQJdNL",
+   "symbol": "USD.INFRA",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "omnibridge-bridged-zcash-solana",
+   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "symbol": "ZEC",
+   "reason": "excluded_category",
+   "detail": "Bridged-Tokens"
+  },
+  {
+   "id": "bybit-staked-sol",
+   "mint": "Bybit2vBJGhPF52GBdNaQfUJ6ZpThSgHBobjWZpLPb4B",
+   "symbol": "BBSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "wrapped-ethereum-sollet",
+   "mint": "2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk",
+   "symbol": "SOETH",
+   "reason": "excluded_category",
+   "detail": "Wrapped-Tokens"
+  },
+  {
+   "id": "blazestake-staked-sol",
+   "mint": "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1",
+   "symbol": "BSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "gate-staked-sol",
+   "mint": "gateMurAxe4YFoUR6J63gXGKtkbTfdkMdLjZrCmThFP",
+   "symbol": "GTSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "jupusd",
+   "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+   "symbol": "JUPUSD",
+   "reason": "not_native_solana",
+   "detail": null
+  },
+  {
+   "id": "mexc-staked-sol",
+   "mint": "7cBuurYDdaqxnem7KyMTci6SWhjJKroZ6NUjqH2ewEPB",
+   "symbol": "MXSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staked SOL"
+  },
+  {
+   "id": "helius-staked-sol",
+   "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+   "symbol": "HSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "usdpt-western-union",
+   "mint": "HVWf8JmLoHs99Lw8Psf3fyqAtA4crWxCPkrmSdNjhNH3",
+   "symbol": "USDPT",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "openai-republic-pre-ipo",
+   "mint": "8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3",
+   "symbol": "PREOPAI",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "solana-bridged-trx-solana",
+   "mint": "GbbesPbaYh5uiAZSYNXTc7w9jty1rpg3P9L4JeN4LkKc",
+   "symbol": "TRX",
+   "reason": "excluded_category",
+   "detail": "Bridged-Tokens"
+  },
+  {
+   "id": "hylo-usd",
+   "mint": "5YMkXAYccHSGnHn9nob9xEvv6Pvka9DZWH7nTbotTu9E",
+   "symbol": "HYUSD",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "spacex-backpack-securities",
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "symbol": "SPCX",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "spacex-republic-pre-ipo",
+   "mint": "4HtfQVWujUfTmZJbtDjSjdJPmqYyri4BpnipjqsD9HLS",
+   "symbol": "PRESPCX",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "solomon-usdv",
+   "mint": "USDvUSpnhCr9yBgj3UyVrD239HRUv4RsHwH2FxsWuMk",
+   "symbol": "USDV",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "staked-usd-infra",
+   "mint": "GvEMgNT6GKiYTvg7TskDio6RKzQdCuhwmH55tVCLaJTe",
+   "symbol": "SUSD.INFRA",
+   "reason": "excluded_category",
+   "detail": "Yield-Bearing Stablecoin"
+  },
+  {
+   "id": "lido-staked-sol",
+   "mint": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
+   "symbol": "STSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "bitget-staked-sol",
+   "mint": "bgSoLfRx1wRPehwC9TyG568AGjnf1sQG1MYa8s3FbfY",
+   "symbol": "BGSOL",
+   "reason": "excluded_category",
+   "detail": "Liquid Staking Tokens"
+  },
+  {
+   "id": "magic-internet-money-runes",
+   "mint": "M1M6sdffCs3ozzhpRveweRCWdZhxth4mvVujPtYEC3h",
+   "symbol": "MIM",
+   "reason": "not_native_solana",
+   "detail": null
+  },
+  {
+   "id": "micron-technology-backpack-securities",
+   "mint": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+   "symbol": "MU",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "anthropic-prestocks-2",
+   "mint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+   "symbol": "ANTHROPIC",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "take-two-interactive-software-backpack-securities",
+   "mint": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+   "symbol": "TTWO",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "zar-universal",
+   "mint": "2WvREMqcoxtGuKTyyuzVMH7xDkeH8mY6phduvUofPRXN",
+   "symbol": "ZARU",
+   "reason": "excluded_category",
+   "detail": "Stablecoins"
+  },
+  {
+   "id": "nvidia-backpack-securities",
+   "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+   "symbol": "NVDA",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "sk-hynix-backpack-securities",
+   "mint": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+   "symbol": "SKHY",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "hylo-leveraged-sol",
+   "mint": "4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs",
+   "symbol": "XSOL",
+   "reason": "excluded_category",
+   "detail": "Leveraged Token"
+  },
+  {
+   "id": "gold-11",
+   "mint": "GoLDppdjB1vDTPSGxyMJFqdnj134yH6Prg9eqsGDiw6A",
+   "symbol": "GOLD",
+   "reason": "excluded_wrapper",
+   "detail": "Tokenized gold (ORO), reviewed by hand: CoinGecko lists it only under Real World Assets"
+  },
+  {
+   "id": "zeus-netwok-zbtc",
+   "mint": "zBTCug3er3tLyffELcvDNrKkCymbPWysGcWihESYfLg",
+   "symbol": "ZBTC",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "tesla-backpack-securities",
+   "mint": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+   "symbol": "TSLA",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "openai-prestocks-2",
+   "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+   "symbol": "OPENAI",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "tessera-kalshi-tokenized-share",
+   "mint": "TKLSidmLVt3cqGaaodG8tyRzoANfQwoh67AccjmubeZ",
+   "symbol": "TKALSHI",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "neuralink-prestocks",
+   "mint": "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S",
+   "symbol": "NEURAL",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "meta-platforms-backpack-securities",
+   "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+   "symbol": "META",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "kalshi-prestocks",
+   "mint": "PreLWGkkeqG1s4HEfFZSy9moCrJ7btsHuUtfcCeoRua",
+   "symbol": "KALSHI",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "robostrategy-backpack-securities",
+   "mint": "BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T",
+   "symbol": "BOT",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "spacex-prestocks-2",
+   "mint": "PreANxuXjsy2pvisWWMNB6YaJNzr7681wJJr2rHsfTh",
+   "symbol": "SPACEX",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "sandisk-backpack-securities",
+   "mint": "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH",
+   "symbol": "SNDK",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "openai-tessera-pre-ipo",
+   "mint": "oPAiAikWTaFj9RYoRFD35ccfwhnMcB3ThgBZRHSkjTZ",
+   "symbol": "TOPENAI",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "trump-media-technology-group-corp-common-stock-backpack-securities",
+   "mint": "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
+   "symbol": "DJT",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "invesco-qqq-trust-backpack-securities",
+   "mint": "QQQvDYxG7g11Rr4rnaJqDddmP9ocH74YhE3mDaG37R9",
+   "symbol": "QQQ",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "tessera-spacex-tokenized-share",
+   "mint": "TSPXcLV76s6V2zDiZQ18kBfcbnjaE2ZzNT3ga2Pd99v",
+   "symbol": "TSPACEX",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "advanced-micro-devices-backpack-securities",
+   "mint": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES",
+   "symbol": "AMD",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "alphabet-backpack-securities",
+   "mint": "GooGLMvZtJZXHdNZy95RUrAMCCKxV6ghK3qE5ddBgVm5",
+   "symbol": "GOOGL",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "polymarket-prestocks",
+   "mint": "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP",
+   "symbol": "POLYMARKET",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "roundhill-memory-etf-backpack-securities",
+   "mint": "DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw",
+   "symbol": "DRAM",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "dfdv-xstock",
+   "mint": "Xs2yquAgsHByNzx68WJC55WHjHBvG9JsMB7CWjTLyPy",
+   "symbol": "DFDVX",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "strategy-backpack-securities",
+   "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+   "symbol": "MSTR",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "eli-lilly-and-company-backpack-securities",
+   "mint": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+   "symbol": "LLY",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "amc-entertainment-backpack-securities",
+   "mint": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc",
+   "symbol": "AMC",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "xhype-3",
+   "mint": "7ga6rtE9qSb3wdEiDCpTu2kHqoGVfT52jD8ign1rYTvx",
+   "symbol": "XHYPE",
+   "reason": "excluded_category",
+   "detail": "Leveraged Token"
+  },
+  {
+   "id": "state-street-spdr-s-p-500-etf-trust-backpack-securities",
+   "mint": "SPYBo66VJPFjh1pXMb9Le53kDYWTK1zzYVDeVRWtsbi",
+   "symbol": "SPY",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "etherfuse-tesouro",
+   "mint": "BRNTNaZeTJANz9PeuD8drNbBHwGgg7ZTjiQYrFgWQ48p",
+   "symbol": "TESOURO",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "hims-hers-health-backpack-securities",
+   "mint": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx",
+   "symbol": "HIMS",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "amazon-backpack-securities",
+   "mint": "AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B",
+   "symbol": "AMZN",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "nebius-group-n-v-backpack-securities",
+   "mint": "NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG",
+   "symbol": "NBIS",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "cypherpunk-technologies-backpack-securities",
+   "mint": "CYPHuMmCL1GxJWa2tsPhLKykC7GrHJTCHwbXD4g5uawK",
+   "symbol": "CYPH",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "draftkings-backpack-securities",
+   "mint": "DKNGQFNGQmoBdXSRGKJ8tTu7uPDasw5JDcfMmWniNfow",
+   "symbol": "DKNG",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  },
+  {
+   "id": "robinhood-markets-backpack-securities",
+   "mint": "HooDYv5RewLRiMLnEVq3VJqdqxhuE6c5eYvqejMC3e9A",
+   "symbol": "HOOD",
+   "reason": "excluded_category",
+   "detail": "Tokenized Assets"
+  }
+ ],
+ "failed": [],
+ "candidates": 358
+}

@@ -11,3 +11,4 @@ data/runs/
 *keypair*.json
 id.json
 *.key
+.vercel/

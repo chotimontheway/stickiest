@@ -24,5 +24,6 @@ POLIS -22% (sudden drop 7 Dec 2026, often dust accounts closing)
 Method: score = 100 x share of holders kept since the holder peak x share of price lost since the high. Net holder counts, weekly points, daily closes. Only tokens whose price at least halved are ranked.
 
 6/6
+Full table: https://stickiest.vercel.app
 Not sealed yet.
 Data from CoinGecko: https://www.coingecko.com

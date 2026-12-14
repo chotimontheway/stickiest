@@ -19,9 +19,9 @@ function walk(dir, out = []) {
 }
 const TEXT = /\.(mjs|js|json|html|css|txt|md|svg|example)$/;
 const shipped = () => [
-  ...['src', 'public', 'scripts', 'test', 'dist', 'data/boards', 'data/seals'].flatMap(d => walk(path.join(ROOT, d))),
-  ...['README.md', 'package.json', '.env.example', '.gitignore', 'LICENSE'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f)),
-].filter(f => TEXT.test(f) || /LICENSE|\.gitignore$/.test(f));
+  ...['api', 'src', 'public', 'scripts', 'test', 'dist', 'data/boards', 'data/seals'].flatMap(d => walk(path.join(ROOT, d))),
+  ...['README.md', 'package.json', 'vercel.json', '.vercelignore', '.env.example', '.gitignore', 'LICENSE'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f)),
+].filter(f => TEXT.test(f) || /LICENSE|\.(git|vercel)ignore$/.test(f));
 
 const DASHES = new RegExp('[\u2013\u2014]');
 // a double hyphen used as punctuation or a placeholder: surrounded by spaces, or standing alone as a value

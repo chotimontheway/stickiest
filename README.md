@@ -2,7 +2,7 @@
 
 **When the price crashed, who stayed?** A weekly league table of Solana tokens ranked by how much of their holder crowd is still there after the price fell, built from CoinGecko data and sealed on Solana.
 
-Live demo: not deployed yet. The link goes here once it is; until then run it locally in two minutes (see Quick start).
+Live demo: [https://stickiest.vercel.app](https://stickiest.vercel.app) (the current board is week 51 of 2026, as of Monday 14 Dec 2026, 00:00 UTC; week 50 is in the archive). It also runs locally in two minutes (see Quick start).
 
 Data from CoinGecko: [https://www.coingecko.com](https://www.coingecko.com)
 
@@ -41,7 +41,7 @@ A trader or a community manager can see in one row whether a community survives 
 
 ## Quick start
 
-You need Node 20.12 or newer and git. The repo ships the week 50 board and the built site, so the site runs without any key.
+You need Node 20.12 or newer and git. The repo ships the week 50 and week 51 boards and the built site, so the site runs without any key.
 
 ```
 git clone <this repository> stickiest
@@ -64,7 +64,7 @@ Put them in `.env`. If you also run Rug Detective next to this folder, `npm run 
 Other commands:
 
 ```
-npm test                       # 155 tests, no network
+npm test                       # 160 tests, no network
 npm run report                 # fetch from CoinGecko, build this week's board, export data and rebuild the site
 node src/report.mjs --dry-run  # prints an upper bound of the CoinGecko calls a run would make, writes nothing
 npm run build                  # rebuild dist/ from the board files only (no API calls)
@@ -88,7 +88,7 @@ The six endpoints, why each is used, and how many distinct answers the sample bo
 5. `GET /coins/{id}/market_chart?vs_currency=usd&days=max&interval=daily`: daily prices for the drawdown, the 7 day and 4 week price change and the chart. 309 calls, cached per board date.
 6. `GET /onchain/networks/solana/tokens/{mint}/info`: the top 10 wallet share of supply for the tokens people will look at (the top of every board and the headline tokens), stored in the board as a dated snapshot. 107 calls, cached 6 days.
 
-Call counts during development: 1,262 CoinGecko calls in total for this project, 155 of them the probes made while writing the spec and 1,107 made while developing and running the report. The figures in the list above are the distinct answers held in the disk cache. A weekly run on a new date costs about 1 + 9 + (new coins only) + 2 per tracked token + the top 10 lookups, roughly 700 to 750 calls for 282 tokens. Before each stage the report checks the calls it still needs against `CG_PROJECT_CAP` and stops before going over it.
+Call counts during development: 1,262 CoinGecko calls in total for this project, 155 of them the probes made while writing the spec and 1,107 made while developing and running the report. The week 51 run on 14 Dec 2026 made 589 more network calls (409 answers came from the cache), 1,851 in total. The figures in the list above are the distinct answers held in the disk cache. A weekly run on a new date costs about 1 + 9 + (new coins only) + 2 per tracked token + the top 10 lookups, roughly 700 to 750 calls for 282 tokens. Before each stage the report checks the calls it still needs against `CG_PROJECT_CAP` and stops before going over it.
 
 Endpoints tried and not used (from the probes): `holders_chart?days=30` has gaps (missing days), so the 7 day and 4 week changes use the weekly points; the onchain pools lists and megafilter only surfaced tokens that are already listed coins.
 
@@ -107,9 +107,20 @@ The data is about Solana tokens (holder counts per Solana mint), and every weekl
   A memo signed by any other address does not count.
 - `SEAL_CLUSTER=devnet` by default, `mainnet-beta` when the wallet is funded (about 0.01 SOL covers more than 100 seals). A devnet seal is never shown as a mainnet seal.
 
-Status: **the sample board is not sealed yet.** The signer address above holds 0 SOL on devnet and on mainnet (checked 14 Dec 2026), and the public devnet faucet cannot be reached by RPC from a script. Every page says "Not sealed on Solana yet", and `node scripts/verify.mjs 2026-W50` prints FAIL "no confirmed seal" until a seal exists. To seal: send devnet SOL (for example from faucet.solana.com) or a little mainnet SOL to the signer, then run `npm run seal`; the site rebuilds itself with the seal.
+Status: **neither board (week 50, week 51) is sealed yet.** The signer address above holds 0 SOL on devnet and on mainnet (checked with getBalance on the public RPCs on 14 Dec 2026 at 09:22 UTC), and the public devnet faucet cannot be reached by RPC from a script. Every page says "Not sealed on Solana yet", and `node scripts/verify.mjs 2026-W51` prints FAIL "no confirmed seal" until a seal exists. To seal: send devnet SOL (for example from faucet.solana.com) or a little mainnet SOL to the signer, then run `npm run seal`; the site rebuilds itself with the seal.
 
 ![The Verify page recomputes the board hash in the browser](docs/screenshots/verify.png)
+
+## Hosting
+
+The live site runs on Vercel (project `stickiest`):
+
+- The pages, data files, cards, embeds and thread are the prebuilt `dist/` folder, served as static files by Vercel. Vercel runs no build and no install: `dist/` is built here with `npm run build` and `SITE_URL=https://stickiest.vercel.app`, so canonical links, share images and embeds use the production origin.
+- The read only JSON API (`/api/*` and `/healthz`) is one Vercel function, `api/index.js`, which runs the same `createApp` as `src/server.mjs` and reads only `data/boards` and `data/seals`. It needs no key, and no secret is set on Vercel.
+- `.vercelignore` uploads only `api`, `src`, `public`, `dist`, `data/boards`, `data/seals`, `package.json` and `vercel.json`; `.env` and keypairs never leave this machine. The CoinGecko key is used only by `npm run report` on this machine.
+- `vercel.json` sets the same security headers as the local server (CSP, `frame-ancestors *` only for `/embed/`, CORS for `/data/` and `/embed/`).
+- A new week goes live by running `npm run report` here and deploying again (`npx vercel deploy --prod`).
+- The API rate limit is kept in memory per function instance, so on Vercel it is per instance, not global. Vercel's own firewall may also show a browser check to a script that sends many requests quickly.
 
 ## Architecture
 
@@ -137,7 +148,7 @@ Score      = 100 x kept x price fall, rounded to 1 decimal
 ```
 
 - Board date: the latest Monday 00:00 UTC, the time of CoinGecko's weekly holder point. The week label is its ISO week.
-- Universe: Solana native coins in CoinGecko's Solana meme and Solana ecosystem categories with a market cap of at least $250,000 and 24 h volume of at least $5,000, minus stablecoins, wrapped, bridged, staked and tokenized assets. For week 50: 1,261 listed in the categories, 694 with Solana as the home chain, 358 candidates after the floors, 76 excluded, 282 tracked.
+- Universe: Solana native coins in CoinGecko's Solana meme and Solana ecosystem categories with a market cap of at least $250,000 and 24 h volume of at least $5,000, minus stablecoins, wrapped, bridged, staked and tokenized assets. For week 50: 1,261 listed in the categories, 694 with Solana as the home chain, 358 candidates after the floors, 76 excluded, 282 tracked. For week 51: 1,264 listed, 683 with Solana as the home chain, 340 candidates, 62 excluded, 278 tracked, 207 ranked.
 - The price window starts in the week the token first had 100 holders (or at its first CoinGecko price if later). Holder data begins on 7 Oct 2024, so for older tokens the window starts there.
 - Stickiest ranks only tokens whose price is at least 50% below the window high. Not ranked: too new (under 12 weekly points, 31 tokens), small (peak under 2,000 holders, 16), a holder jump before the peak that looks like an airdrop or dust (19), and price fall under 50% (11). All 77 are listed with the reason.
 - Movement arrows compare with last week's board rebuilt from the same series cut at the previous Monday, with no extra calls.
@@ -159,7 +170,7 @@ The Method page of the site has every rule and threshold in full.
 
 ## Tests
 
-`npm test` runs 155 tests with `node:test` and no network: metrics and flags on real recorded CoinGecko answers (TRUMP, BONK, WIF, RAY and others in `test/fixtures/`), the universe rules, board ranking and ties, canonical JSON and hashing, the seal transaction bytes against a golden value, the verify script (PASS on a good chain, FAIL on a changed number, a wrong signer, a devnet seal shown as mainnet, a chain that runs backwards), the server routes and input validation, and text rules over everything shipped (no em or en dashes, no shortened addresses, CoinGecko attribution on every page, no key value in any file).
+`npm test` runs 160 tests with `node:test` and no network: metrics and flags on real recorded CoinGecko answers (TRUMP, BONK, WIF, RAY and others in `test/fixtures/`), the universe rules, board ranking and ties, canonical JSON and hashing, the seal transaction bytes against a golden value, the verify script (PASS on a good chain, FAIL on a changed number, a wrong signer, a devnet seal shown as mainnet, a chain that runs backwards), the server routes and input validation, the Vercel function and its rewrites and upload list, and text rules over everything shipped (no em or en dashes, no shortened addresses, CoinGecko attribution on every page, no key value in any file).
 
 ## Text rules
 

@@ -1,0 +1,19 @@
+# Upload only what the deployment serves or runs: the prebuilt site (dist), the API function and the
+# code and board files it reads. Everything else stays on this machine.
+/*
+!/api
+!/src
+!/public
+!/dist
+!/data
+/data/*
+!/data/boards
+!/data/seals
+!/package.json
+!/vercel.json
+# never upload secrets or keypairs, wherever they are
+.env
+.env*
+*keypair*.json
+id.json
+*.key

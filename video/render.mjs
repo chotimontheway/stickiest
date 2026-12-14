@@ -1,0 +1,683 @@
+// Makes the demo film: dist/video/stk-demo.mp4 (1920 by 1080, 30 frames a second, H.264 with AAC sound
+// at -14 LUFS, true peak at -1 dBTP or under).
+//
+//   node video/render.mjs [profile-root=<folder>]                 the whole film
+//   node video/render.mjs stills=3,15,40 [profile-root=<folder>]  pictures of those seconds and one sheet
+//                                                                 of them all, in dist/video/stills
+//   site=http://127.0.0.1:8822                                    a local copy instead (to try a change)
+//
+// How: every page in the film is the production site (the Live demo address in README.md), opened in a
+// headless Chrome or Edge with a new, empty profile (made under profile-root, the system temp folder by
+// default, and deleted at the end; downloads are refused). The film is made frame by frame:
+// video/director.js moves a camera over the real pages and draws the cursor, captions and highlights;
+// the tabs, the search box, the TRUMP row, the head to head links and the menu are really clicked or
+// typed into at their moments, and the Verify page really hashes the board in the browser and reads the
+// seal from Solana mainnet. The hook, title, CoinGecko and closing cards are drawn by video/cards.js.
+// Every number on screen is read from the live site: from its pages while they are filmed, and for the
+// cards from its own data files (/data/weeks.json, the TRUMP token file, /project.js) and its Method
+// page. The music (video/music.mjs) runs on the same clock (video/timeline.mjs). Needs ffmpeg.
+
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { FPS, FRAMES, SCENES, MOMENTS, DURATION, cueFrame } from './timeline.mjs';
+import { renderMusic } from './music.mjs';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, 'dist', 'video');
+const LOUDNESS = -14; // LUFS, integrated
+const PEAK_LIMIT = 0.79; // the limiter's first ceiling in sample values; lowered if the AAC goes over TRUE_PEAK
+const TRUE_PEAK = -1; // dBTP, the most the AAC in the film may reach
+const TRUMP = '6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN';
+
+const args = process.argv.slice(2);
+const flag = name => {
+  const i = args.findIndex(a => a.replace(/^-+/, '').split('=')[0] === name);
+  if (i < 0) return null;
+  return args[i].includes('=') ? args[i].slice(args[i].indexOf('=') + 1) : (args[i + 1] ?? '');
+};
+const stills = flag('stills')?.split(',').map(Number).filter(n => Number.isFinite(n) && n >= 0) ?? null;
+const profileRoot = path.resolve(flag('profile-root') || os.tmpdir());
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ffmpeg = list => { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...list], { encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.error) throw new Error(`ffmpeg did not start: ${r.error.message}`); return r; };
+const need = (m, what) => { if (!m) throw new Error(`the film could not find ${what}`); return m; };
+const unhtml = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+fs.mkdirSync(out, { recursive: true });
+const t0 = Date.now();
+
+// The production site and the repository, as README.md names them
+const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+const LIVE_SITE = new URL(need(readme.match(/^Live demo: \[(https:\/\/[^\]]+)\]/m), 'the Live demo line in README.md')[1]).origin;
+// site=<origin> films a local copy instead, only to try a change to the film; the film itself is made
+// from the production site
+const SITE = flag('site') ? new URL(flag('site')).origin : LIVE_SITE;
+const HOST = new URL(LIVE_SITE).host;
+const REPO = need(readme.match(/https:\/\/github\.com\/chotimontheway\/stickiest(?=[^\w-]|$)/), 'the repository address in README.md')[0];
+
+// What the cards show, read from the live site's own files
+const get = async (p, as = 'json') => {
+  for (let i = 0; i < 4; i++) {
+    const r = await fetch(SITE + p, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'stickiest-demo-film' } });
+    if (r.ok && !r.headers.get('x-vercel-mitigated')) return as === 'json' ? r.json() : r.text();
+    console.log(`${p} answered ${r.status}${r.headers.get('x-vercel-mitigated') ? ' (Vercel checkpoint)' : ''}; waiting`);
+    await sleep(20000 * (i + 1));
+  }
+  throw new Error(`${SITE}${p} could not be read`);
+};
+const weeks = await get('/data/weeks.json');
+const W = weeks[0];
+const tok = await get(`/data/${W.week}/t/${TRUMP}.json`);
+const projectJs = await get('/project.js', 'text');
+const SIGNER = need(projectJs.match(/PROJECT_SIGNER = '([1-9A-HJ-NP-Za-km-z]{32,44})'/), 'the project signer in /project.js')[1];
+const methodHtml = await get('/method/', 'text');
+const homeHtml = await get('/', 'text');
+const kicker = unhtml(need(homeHtml.match(/<p class="mast-kicker">([\s\S]*?)<\/p>/), 'the masthead kicker')[1]);
+const footTag = unhtml(need(homeHtml.match(/<p class="footer-tag">[\s\S]*?<\/p>\s*<p[^>]*>([\s\S]*?)<\/p>/), 'the footer line')[1]);
+const weekLabel = unhtml(need(homeHtml.match(/<span class="mast-week"><b>([^<]+)<\/b>/), 'the week line')[1]);
+const runLine = need(unhtml(methodHtml).match(/A weekly run reads about ([\d,]+) CoinGecko answers \((\d+) holder histories, (\d+) price histories/), 'the weekly run line on the Method page');
+console.log(`site ${SITE}, ${weekLabel} (${W.week}), signer ${SIGNER}`);
+
+// numbers in the site's own formats
+const pct1 = x => `${(x * 100).toFixed(1)}%`;
+const T = tok.token;
+// each line as a percent of its own peak (holders of the holder peak, price of the window high, as the
+// token page draws them), from the holder peak week on: before it, a launch ramp from a handful of holders
+const peakIdx = need(T.series.t.indexOf(T.holders.peakAt) + 1, 'the holder peak week in the series') - 1;
+const hookSeries = T.series.t.map((d, i) => [Date.parse(d) / 1000, T.series.h[i] == null ? null : (T.series.h[i] / T.holders.peak) * 100, T.series.p[i] == null ? null : (T.series.p[i] / T.price.peak) * 100]).slice(peakIdx);
+const lastH = T.holders.retention, lastP = T.price.now / T.price.peak;
+const money = x => (x >= 100 ? `$${x.toFixed(0)}` : x >= 1 ? `$${x.toFixed(2)}` : `$${x.toPrecision(3)}`);
+const intf = x => x.toLocaleString('en-US');
+
+const ENDPOINT_WHY = [
+  [/^\/coins\/list/, [['Every coin with its platforms: ', false], ['the Solana mint', true], [' and the home chain of each token', false]]],
+  [/^\/coins\/markets/, [['The candidates: ', false], ['Solana meme and ecosystem tokens', true], [' by market cap, page by page', false]]],
+  [/^\/coins\/\{id\}$/, [['Categories for the ', false], ['division', true], [' and the exclusions, plus image and links', false]]],
+  [/holders_chart/, [['Weekly holder counts', true], [': the heart of the board, the "kept" in every row', false]]],
+  [/market_chart/, [['Daily prices', true], [' for the price fall, the 7 day and 4 week changes and the charts', false]]],
+  [/\/info$/, [['Top 10 wallet share', true], [' of supply, as a dated snapshot on the token pages', false]]],
+];
+const endpoints = tok.source.endpoints;
+if (endpoints.length !== 6 || tok.source.name !== 'CoinGecko') throw new Error('the token file no longer lists six CoinGecko endpoints');
+
+const cardsData = {
+  hook: {
+    cue: cueFrame('hook'), qAt: 150,
+    kicker: `${T.name} (${T.symbol}) on Solana, ${weekLabel}`,
+    line1: [[`The price of ${T.name} fell `, null], [pct1(T.price.drawdown), 'p'], ['.', null]],
+    line2: [['Its holders: still ', null], [pct1(lastH), 'h'], [' of the peak.', null]],
+    question: 'Price charts show the crash. This ranks who stayed.',
+    series: hookSeries,
+    axis: [[100, '100'], [50, '50'], [0, '0']],
+    peakLabel: `Each line as a percent of its own peak. Holder peak ${intf(T.holders.peak)}`,
+    hLabel: `Holders ${pct1(lastH)}`, hSub: `${intf(T.holders.now)} holders`,
+    pLabel: `Price ${pct1(lastP)}`, pSub: money(T.price.now),
+  },
+  title: { kicker, tag: footTag },
+  data: {
+    title: 'How CoinGecko data drives it',
+    sub: 'Six CoinGecko API endpoints build every weekly board. The key stays on the build machine; the site needs none.',
+    rows: endpoints.map(ep => ({ ep, why: need(ENDPOINT_WHY.find(([re]) => re.test(ep.split('?')[0])), `a purpose for ${ep}`)[1] })),
+    foot: `A weekly run reads about ${runLine[1]} CoinGecko answers: ${runLine[2]} holder histories, ${runLine[3]} price histories.`,
+  },
+  outro: {
+    kicker,
+    links: [['Live', HOST], ['Code', REPO.replace(/^https:\/\//, '')], ['Sealed', `on Solana mainnet, signer ${SIGNER}`, 'm'], ['Built for', 'Superteam Long Tail hackathon, Analytics, Data and Media track', 's']],
+    foot: `(coingecko.com): weekly holder counts and daily prices. ${weekLabel}.`,
+  },
+};
+
+// Motion helpers
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const ease = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const ramp = (f, a, b) => ease(clamp01((f - a) / (b - a)));
+const mix = (a, b, p) => (typeof a === 'number' ? a + (b - a) * p : Object.fromEntries(Object.keys(a).map(k => [k, typeof a[k] === 'number' ? a[k] + (b[k] - a[k]) * p : b[k]])));
+const keys = (f, list) => {
+  if (f <= list[0][0]) return list[0][1];
+  for (let i = 1; i < list.length; i++) if (f <= list[i][0]) return mix(list[i - 1][1], list[i][1], ease((f - list[i - 1][0]) / (list[i][0] - list[i - 1][0])));
+  return list.at(-1)[1];
+};
+const during = (f, a, b, fade = 12) => ramp(f, a, a + fade) * (1 - ramp(f, b - fade, b));
+const pick = (f, items) => items.find(it => f >= it[0] && f < it[1]) || null;
+const capAt = (f, items) => { const it = pick(f, items); return it ? { text: it[2], lead: it[3] || '', o: during(f, it[0], it[1]) } : null; };
+const hlAt = (f, items) => { const it = pick(f, items); return it && it[2] ? { ...it[2], o: during(f, it[0], it[1], 10) } : null; };
+const clickAt = (f, at) => { const c = at.filter(a => a <= f).at(-1); return c != null && f - c < 16 ? (f - c) / 16 : null; };
+const pressAt = (f, box, at) => (box ? { ...box, o: during(f, at, at + 12, 3) } : null);
+const fades = (lf, n, inF = 10, outF = 10) => clamp01((inF ? 1 - ramp(lf, 0, inF) : 0) + (outF ? ramp(lf, n - outF, n) : 0));
+const union = (...rs) => {
+  rs = rs.flat().filter(Boolean);
+  if (!rs.length) return null;
+  const x = Math.min(...rs.map(r => r.x)), y = Math.min(...rs.map(r => r.y));
+  return { x, y, w: Math.max(...rs.map(r => r.x + r.w)) - x, h: Math.max(...rs.map(r => r.y + r.h)) - y };
+};
+const mid = r => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
+// The camera. The frame is 1280 by 720 CSS pixels; its lowest BAND pixels hold the caption, so a framed
+// block ends above them.
+const BAND = 120;
+const USABLE = 720 - BAND;
+const frameTop = (fx, top, s) => ({ fx, fy: top + 360 / s, s });
+const fitTop = (box, top, bottom, max = 1.3, room = 40) => { const s = Math.max(1, Math.min(max, (1280 - room) / box.w, (USABLE - 12) / (bottom - top))); return frameTop(box.x + box.w / 2, top, s); };
+const drift = (c, k) => ({ ...c, s: c.s * k });
+// the band covers the page from y down, while a shot holds (null while the camera moves)
+const maskAt = (f, items) => { const it = items.find(m => f >= m[0] && f < m[1]); return it ? it[2] : null; };
+const firstSentence = s => need(s.match(/^[^.]+\./), `a sentence in "${s}"`)[0];
+
+// Servers and the browser
+const freePort = () => new Promise(r => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.ttf': 'font/ttf' };
+const allowed = [path.join(root, 'video') + path.sep, path.join(root, 'public', 'fonts') + path.sep];
+const server = http.createServer((req, res) => {
+  const file = path.join(root, path.normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, ''));
+  if (req.method !== 'GET' || !allowed.some(d => file.startsWith(d)) || !TYPES[path.extname(file)] || !fs.existsSync(file)) return void res.writeHead(404).end('Not found');
+  res.writeHead(200, { 'content-type': TYPES[path.extname(file)], 'cache-control': 'no-store' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const cardsBase = `http://127.0.0.1:${server.address().port}`;
+
+const exe = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
+if (!exe) throw new Error('Neither Chrome nor Edge was found on this computer.');
+fs.mkdirSync(profileRoot, { recursive: true });
+const profile = fs.mkdtempSync(path.join(profileRoot, 'stk-film-profile-'));
+const port = await freePort();
+const browser = spawn(exe, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-sync', '--disable-extensions', '--hide-scrollbars', '--mute-audio', '--window-size=1280,720', '--force-device-scale-factor=1.5', '--force-color-profile=srgb', 'about:blank'], { stdio: 'ignore' });
+
+let ended = false;
+async function end() {
+  if (ended) return;
+  ended = true;
+  browser.kill();
+  server.close();
+  await sleep(1000);
+  for (let i = 0; i < 12; i++) { try { fs.rmSync(profile, { recursive: true, force: true }); break; } catch { await sleep(500); } }
+  console.log(fs.existsSync(profile) ? `the browser profile could not be removed: ${profile}` : 'the browser profile was removed');
+}
+
+try {
+  let target = null;
+  for (let i = 0; i < 80 && !target; i++) { try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page'); } catch { await sleep(250); } }
+  if (!target) throw new Error('The browser did not start.');
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((ok, no) => ((ws.onopen = ok), (ws.onerror = no)));
+  let ids = 0;
+  const waiting = new Map();
+  const thrown = [];
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); }
+    else if (m.method === 'Runtime.exceptionThrown') thrown.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
+  };
+  const send = (method, params = {}) => new Promise(r => { const id = ++ids; waiting.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+  const run = async expression => {
+    const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? JSON.stringify(r.result.exceptionDetails));
+    return r.result?.result?.value;
+  };
+  const J = JSON.stringify;
+  const shot = async () => Buffer.from((await send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true })).result.data, 'base64');
+
+  await send('Runtime.enable');
+  await send('Page.enable');
+  await send('Page.setBypassCSP', { enabled: true });
+  const dl = await send('Browser.setDownloadBehavior', { behavior: 'deny' });
+  if (dl.error) await send('Page.setDownloadBehavior', { behavior: 'deny' });
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `if (location.origin === ${J(SITE)}) { window.__film = ${J({ band: BAND })};\n${fs.readFileSync(path.join(root, 'video', 'director.js'), 'utf8')} }` });
+
+  // waits until a page is ready: its own condition, every image loaded (lazy ones made eager), fonts
+  async function settle(ready, what) {
+    let ok = false;
+    for (let i = 0; i < 400 && !ok; i++) {
+      ok = await run(`document.readyState !== 'loading' && !/Security Checkpoint/i.test(document.title) && (${ready})`).catch(() => false);
+      if (!ok) await sleep(100);
+    }
+    if (!ok) {
+      const title = await run('document.title').catch(() => '');
+      throw new Error(`${what} did not get ready (${title})`);
+    }
+    await run(`(() => { for (const i of document.querySelectorAll('img[loading="lazy"]')) i.loading = 'eager'; return true; })()`);
+    await run(`Promise.race([document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))), new Promise(r => setTimeout(r, 10000))]).then(() => true)`);
+    await sleep(600);
+  }
+  async function open(url, ready) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await send('Page.navigate', { url });
+      try { await settle(`location.href === ${J(url)} && (${ready})`, url); return; } catch (e) {
+        const title = await run('document.title').catch(() => '');
+        if (!/Security Checkpoint/i.test(title) || attempt === 2) throw e;
+        console.log('Vercel checkpoint; waiting 3 minutes'); await sleep(180000);
+      }
+    }
+  }
+  const page = { key: null };
+  // a real click on an element of the current page that opens another page
+  async function clickThrough(spec, ready, what) {
+    const before = await run('location.href');
+    const ok = await run(`(() => { const e = window.__find(${J(spec)}); if (!e) return false; e.click(); return true; })()`);
+    if (!ok) throw new Error(`the film could not find ${J(spec)} to click`);
+    for (let i = 0; i < 200; i++) { const h = await run('location.href').catch(() => before); if (h !== before) break; await sleep(100); }
+    await settle(ready, what);
+  }
+  const rects = spec => run(`window.__rects(${J(spec)})`);
+  const text = spec => run(`window.__text(${J(spec)})`);
+  const waitFor = async (cond, what, ms = 30000) => {
+    const t = Date.now();
+    while (Date.now() - t < ms) { if (await run(cond).catch(() => false)) return; await sleep(100); }
+    throw new Error(`timed out waiting for ${what}`);
+  };
+
+  // ---------- the scenes on the live site ----------
+  const tableReady = tab => `document.getElementById('tab-${tab}').getAttribute('aria-selected') === 'true' && !document.querySelector('.row-skel') && !!document.querySelector('.league-table tbody tr.row')`;
+  const homeReady = `!!document.querySelector('.chart-hero .chart-plot svg .sc-dot') && document.querySelectorAll('.league-table tbody tr.row').length >= 10 && !!document.querySelector('.tiles .tile-value')`;
+  const tokenReady = `!!document.querySelector('.token-head') && !!document.querySelector('.chart-main .chart-plot svg line.grid') && !!document.querySelector('.field-text')`;
+  const vsReady = `!!document.querySelector('#vs-h') && /kept/.test(document.querySelector('#vs-h').textContent) && document.querySelectorAll('.vs-charts svg').length >= 2`;
+  const fadeReady = `!!document.querySelector('.fade-panel .chart-plot svg line.grid') && !!document.querySelector('.fade .tiles .tile-value')`;
+  const verifyReady = `!!document.querySelector('[data-seal-box] .result') && /INTACT|DIFFERENT/.test((document.querySelector('[data-file-result]') || {}).textContent || '')`;
+  const PAGES = {
+    home: { url: `${SITE}/`, ready: homeReady },
+    token: { url: `${SITE}/t/${TRUMP}/`, ready: tokenReady, via: ['home', `.league-table tbody tr.row a[href*="${TRUMP}"]`] },
+    vs: { url: null, ready: vsReady, via: ['token', ['.field-links a', '^Compare']] },
+    fade: { url: `${SITE}/fade/`, ready: fadeReady, via: ['vs', '.topbar .nav a[href="/fade/"]'] },
+    verify: { url: `${SITE}/verify/`, ready: verifyReady, via: ['fade', '.topbar .nav a[href="/verify/"]'] },
+  };
+  const PAGE_OF = { home: 'home', table: 'home', search: 'home', token: 'token', vs: 'vs', fade: 'fade', verify: 'verify' };
+
+  async function enterPage(key) {
+    if (page.key === key) return;
+    const P = PAGES[key];
+    if (P.via && page.key === P.via[0]) await clickThrough(P.via[1], P.ready, key);
+    else await open(P.url || `${SITE}/vs/?a=${TRUMP}&b=${weeks[0].leader.mint}`, P.ready);
+    page.key = key;
+    page.url = await run('location.href');
+  }
+
+  // Each scene: setup() measures its page and returns frame(lf) and its actions (real clicks and typing
+  // at their frames, each followed by a fresh measure)
+  const SC = {};
+  SC.home = async () => {
+    const M = await rects({ mastLine: '.mast-line', badge: '.badge-sealed', cg: '.mast-cg', heroText: '.hero-text', headline: '#hero-h', fig: '.hero-fig', map: '.chart-hero', plot: '.chart-hero .chart-plot', sentence: '.hero-sentence' });
+    const week = need((await text('.mast-week')).match(/^Week \d+, \d{4}/), 'the week on the home page')[0];
+    const figText = await text('.hero-fig .fig');
+    const figCap = await text('.hero-fig .fig-cap');
+    const sym = need(figCap.match(/of (\S+?)'s holder peak/), 'the symbol in the headline figure')[1];
+    const ranked = need((await text('.hero-sentence')).match(/one of the (\d+) ranked tokens/), 'the ranked count')[1];
+    // the dots of TRUMP and of the leader, found by pointing at each dot and reading the tooltip
+    const dots = await run(`(() => {
+      const plot = document.querySelector('.chart-hero .chart-plot'), tip = document.querySelector('.chart-hero .chart-tip');
+      const b = document.body, keep = b.style.transform; b.style.transform = 'none';
+      const box = plot.getBoundingClientRect(), found = {};
+      for (const c of plot.querySelectorAll('circle.sc-dot')) {
+        const x = +c.getAttribute('cx'), y = +c.getAttribute('cy');
+        plot.dispatchEvent(new PointerEvent('pointermove', { clientX: box.left + x, clientY: box.top + y, bubbles: true, pointerType: 'mouse' }));
+        const head = (tip.querySelector('.tip-head') || {}).textContent || '';
+        const sym = head.split(' (')[0];
+        if (sym === 'TRUMP' || sym === ${J(sym)}) found[sym] = { x, y, tip: [...tip.querySelectorAll('.tip-row')].map(r => r.textContent.trim()) };
+      }
+      plot.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
+      b.style.transform = keep;
+      return found;
+    })()`);
+    const tr = need(dots.TRUMP, 'the TRUMP dot on the league map'), lead = need(dots[sym], `the ${sym} dot on the league map`);
+    const tKept = need(tr.tip[0].match(/^([\d.]+%) kept/), 'the kept share in the TRUMP tooltip')[1];
+    const tFall = need(tr.tip[1].match(/^([\d.]+%) price fall/), 'the price fall in the TRUMP tooltip')[1];
+    const tScore = need(tr.tip[2].match(/^([\d.]+) score/), 'the score in the TRUMP tooltip')[1];
+    const camA = { fx: 640, fy: 360, s: 1 };
+    const camB = frameTop(640, M.heroText.y - 22, 1);
+    const pl = M.plot, sP = Math.min(1.42, (USABLE - 16) / pl.h, (1280 - 40) / pl.w);
+    const camC = frameTop(pl.x + pl.w / 2, pl.y - 6, sP);
+    const P = d => ({ x: pl.x + d.x, y: pl.y + d.y });
+    const pL = P(lead), pT = P(tr);
+    return {
+      frame: lf => ({
+        cam: keys(lf, [[0, camA], [130, drift(camA, 1.0)], [160, camB], [290, drift(camB, 1.01)], [326, camC], [559, drift(camC, 1.01)]]),
+        hl: hlAt(lf, [[22, 136, union(M.mastLine)], [170, 292, M.fig]]),
+        wash: lf >= 300 ? { ...M.map, o: ramp(lf, 300, 326) } : null,
+        hover: lf >= 360 && lf < 548 ? { sel: '.chart-hero .chart-plot', ...keys(lf, [[360, { x: lead.x - 60, y: lead.y + 70 }], [392, { x: lead.x, y: lead.y }], [430, { x: lead.x, y: lead.y }], [470, { x: tr.x, y: tr.y }], [548, { x: tr.x, y: tr.y }]]) } : null,
+        cur: { x: 0, y: 0, atHover: true, o: lf >= 360 ? ramp(lf, 360, 372) * (1 - ramp(lf, 536, 548)) : 0 },
+        cap: capAt(lf, [
+          [8, 146, `The live board for ${week}.`, `${HOST}:`],
+          [164, 296, `${sym} kept ${figText} of its holder peak.`, 'Headline of the week:'],
+          [330, 446, `all ${ranked} ranked tokens, kept against price fall.`, 'The league map:'],
+          [452, 556, `TRUMP kept ${tKept} through a ${tFall} price fall, score ${tScore}.`],
+        ]),
+        fade: fades(lf, 560, 12, 0),
+      }),
+      actions: [],
+    };
+  };
+
+  SC.table = async () => {
+    const specs = { tiles: 'section.tiles', demos: 'section.demos', head: '.league-head', tabs: '.tabs', note: '.board-note', rows: { all: '.league-table tbody tr.row:nth-child(-n+3)' }, row1: '.league-table tbody tr.row', growth: '#tab-growth', losing: '#tab-scatter', thead: '.league-table thead' };
+    let M = await rects(specs);
+    const tiles = await run(`[...document.querySelectorAll('section.tiles .tile')].map(t => [t.querySelector('.tile-label').textContent.trim(), t.querySelector('.tile-value').textContent.trim()])`);
+    const tracked = need(tiles.find(t => t[0] === 'Tokens tracked'), 'the tokens tracked tile')[1];
+    const medKept = need(tiles.find(t => t[0] === 'Median kept'), 'the median kept tile')[1];
+    const note0 = firstSentence(await text('.board-note'));
+    if (!/^Ranked by score: the share of peak holders still holding, times the share of price lost\.$/.test(note0)) throw new Error(`the Stickiest note changed: ${note0}`);
+    const nGrowth = await text('#tab-growth .tab-n'), nLosing = await text('#tab-scatter .tab-n');
+    let noteG = null, noteL = null, M2 = null, M3 = null;
+    const camT = fitTop(union(M.tiles, M.demos), M.tiles.y - 26, M.demos.y + M.demos.h + 6, 1.15);
+    const camL = frameTop(640, M.head.y - 14, 1.12);
+    const { tabGrowth: g, tabLosing: l } = MOMENTS;
+    const cur = lf => {
+      const G = mid(M.growth), L2 = mid(M.losing);
+      return { ...keys(lf, [[236, { x: G.x + 120, y: G.y + 160 }], [g - 6, { x: G.x, y: G.y + 4 }], [g + 40, { x: G.x + 10, y: G.y + 8 }], [l - 6, { x: L2.x, y: L2.y + 4 }], [l + 60, { x: L2.x + 20, y: L2.y + 10 }]]), o: ramp(lf, 236, 248) * (1 - ramp(lf, 620, 636)), click: clickAt(lf, [g, l]) };
+    };
+    return {
+      frame: lf => ({
+        cam: keys(lf, [[0, drift(camT, 1.01)], [120, camT], [156, camL], [639, drift(camL, 1.012)]]),
+        mask: maskAt(lf, [[0, 122, M.demos.y + M.demos.h + 12]]),
+        hl: hlAt(lf, [[12, 116, M.tiles], [172, 290, M.row1], [g + 10, l - 6, M2 && M2.rows], [l + 10, 636, M3 && M3.rows]]),
+        cur: cur(lf),
+        press: lf >= g && lf < g + 14 ? pressAt(lf, M.growth, g) : lf >= l && lf < l + 14 ? pressAt(lf, M.losing, l) : null,
+        cap: capAt(lf, [
+          [6, 118, `${tracked} tokens tracked; the median ranked token kept ${medKept}.`],
+          [166, 292, 'share of holders kept × share of price lost.', 'Ranked by score:'],
+          [g + 8, l - 6, `${nGrowth} tokens with holders up over 4 weeks as the price fell.`, 'Growing while falling:'],
+          [l + 8, 636, noteL, 'Losing holders fastest:'],
+        ]),
+      }),
+      actions: [
+        { at: g, run: async () => { await run(`document.getElementById('tab-growth').click(), true`); await waitFor(tableReady('growth'), 'the Growing while falling tab'); await sleep(900); noteG = firstSentence(await text('.board-note')); if (!/^Holders up over the last 4 weeks while the price fell\.$/.test(noteG)) throw new Error(`the Growing while falling note changed: ${noteG}`); M2 = await rects(specs); } },
+        { at: l, run: async () => { await run(`document.getElementById('tab-scatter').click(), true`); await waitFor(tableReady('scatter'), 'the Losing holders fastest tab'); await sleep(900); noteL = firstSentence(await text('.board-note')); M3 = await rects(specs); } },
+      ],
+    };
+  };
+
+  SC.search = async () => {
+    const specs = { head: '.league-head', q: '#q', stick: '#tab-stickiest', losing: '#tab-scatter', row: `.league-table tbody tr.row a[href*="${TRUMP}"]`, trow: { all: `.league-table tbody tr.row` } };
+    let M = await rects(specs);
+    const camL = frameTop(640, M.head.y - 14, 1.12);
+    const { tabStickiest: st, searchFocus: fo, searchType: ty, searchRow: rw } = MOMENTS;
+    const S0 = mid(M.stick), L2 = mid(M.losing), Q = { x: M.q.x + 60, y: M.q.y + M.q.h / 2 };
+    const WORD = 'TRUMP';
+    return {
+      frame: lf => {
+        const R = M.row ? { x: M.row.x + 100, y: M.row.y + 16 } : Q;
+        return {
+          cam: keys(lf, [[0, drift(camL, 1.012)], [239, drift(camL, 1.025)]]),
+          cur: { ...keys(lf, [[0, { x: L2.x + 20, y: L2.y + 10 }], [st - 6, { x: S0.x, y: S0.y + 4 }], [st + 14, { x: S0.x + 6, y: S0.y + 6 }], [fo - 4, Q], [fo + 30, { x: Q.x + 4, y: Q.y + 4 }], [ty + 50, { x: Q.x + 8, y: Q.y + 30 }], [rw - 8, R], [rw + 20, R]]), o: 1 - ramp(lf, 226, 238), click: clickAt(lf, [st, fo, rw]) },
+          press: lf >= st && lf < st + 14 ? pressAt(lf, M.stick, st) : null,
+          hl: hlAt(lf, [[ty + 70, 236, M.row ? M.trow : null]]),
+          cap: capAt(lf, [[8, 110, 'Search by symbol, name or full address.'], [122, 236, 'One row: kept, price fall, score, five weeks of form, holders.']]),
+          fade: fades(lf, 240, 0, 10),
+        };
+      },
+      actions: [
+        { at: st, run: async () => { await run(`document.getElementById('tab-stickiest').click(), true`); await waitFor(tableReady('stickiest'), 'the Stickiest tab'); await sleep(700); M = await rects(specs); } },
+        { at: fo, run: async () => { await run(`document.getElementById('q').focus({ preventScroll: true }), true`); } },
+        ...[...WORD].map((_, i) => ({ at: ty + i * 6, run: async () => { await run(`(() => { const i = document.getElementById('q'); i.value = ${J(WORD.slice(0, i + 1))}; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`); } })),
+        { at: ty + 5 * 6 + 2, run: async () => { await waitFor(`document.querySelectorAll('.league-table tbody tr.row').length <= 3 && !!document.querySelector('.league-table tbody tr.row a[href*="${TRUMP}"]')`, 'the TRUMP row'); await sleep(500); M = await rects(specs); } },
+      ],
+    };
+  };
+
+  SC.token = async () => {
+    const M = await rects({ conc: 'p.conc', crumbs: 'nav.crumbs', head: '.token-head', addr: '.token-addr', lead: 'p.lead', tiles: '.tiles-6', kept3: { all: '.tiles-6 .tile:nth-child(-n+3)' }, timing: 'p.timing', chart: 'figure.chart-main', plot: '.chart-main .chart-plot', field: '.token-field', fieldText: '.field-text', compare: ['.field-links a', '^Compare'] });
+    const G = await run(`window.__plot('.chart-main .chart-plot')`);
+    const tv = await run(`[...document.querySelectorAll('.tiles-6 .tile')].map(t => [t.querySelector('.tile-label').textContent.trim(), t.querySelector('.tile-value').textContent.trim()])`);
+    const tile = l => need(tv.find(t => t[0] === l), `the ${l} tile`)[1];
+    const name = (await text('h1.token-name')).replace(/\s+\S+$/, '');
+    const field = need((await text('.field-text')).match(/the (\d+) other tokens tracked that long had a median of ([\d.]+%)/), 'the Against the field sentence');
+    const ends = await run(`[...document.querySelectorAll('.chart-main .end-label')].map(e => e.textContent.replace(/\\s+/g, ' ').trim())`);
+    const hEnd = need(ends.join(' | ').match(/Holders\s*([\d.]+%)/), 'the holders end label')[1];
+    const pEnd = need(ends.join(' | ').match(/Price\s*([\d.]+%)/), 'the price end label')[1];
+    const cA = fitTop(M.head, M.crumbs.y - 12, M.lead.y + M.lead.h + 8, 1.15);
+    const cB = fitTop(M.tiles, M.tiles.y - 18, M.timing.y + M.timing.h + 10, 1.18);
+    const cC = fitTop(M.chart, M.chart.y - 8, M.chart.y + M.chart.h + 4, 1.2, 12);
+    const cD = fitTop(union(M.field, M.conc), M.field.y - 22, M.conc.y + M.conc.h + 12, 1.18, 80);
+    cD.fx = Math.max(cD.fx, M.field.x - 36 + 640 / cD.s);
+    const hx = f => G.ox + G.x1 + (G.x2 - G.x1) * f, hy = G.oy + G.yTop + (G.yBot - G.yTop) * 0.5;
+    const C = mid(M.compare), cc = MOMENTS.compareClick;
+    return {
+      frame: lf => ({
+        cam: keys(lf, [[0, drift(cA, 1.015)], [150, cA], [168, cB], [310, drift(cB, 1.01)], [328, cC], [550, drift(cC, 1.008)], [568, cD], [719, drift(cD, 1.01)]]),
+        mask: maskAt(lf, [[0, 150, M.lead.y + M.lead.h + 16], [168, 310, M.timing.y + M.timing.h + 16], [328, 550, M.chart.y + M.chart.h + 12], [568, 720, M.conc.y + M.conc.h + 16]]),
+        hl: hlAt(lf, [[22, 150, M.addr], [176, 306, M.kept3]]),
+        hover: lf >= 344 && lf < 452 ? { sel: '.chart-main .chart-plot', x: hx(keys(lf, [[344, 0.03], [436, 0.86]])), y: hy } : null,
+        cur: lf < 560 ? { atHover: true, o: ramp(lf, 344, 354) * (1 - ramp(lf, 440, 452)) } : { ...keys(lf, [[580, { x: C.x + 160, y: C.y + 90 }], [cc - 6, { x: C.x, y: C.y + 3 }], [cc + 30, { x: C.x + 4, y: C.y + 5 }]]), o: ramp(lf, 580, 590), click: clickAt(lf, [cc]) },
+        press: pressAt(lf, lf >= cc ? M.compare : null, cc),
+        cap: capAt(lf, [
+          [10, 150, 'every token has a page, with its full Solana mint address.', `${name}:`],
+          [172, 306, `Kept ${tile('Kept')}, price fall ${tile('Price fall')}, score ${tile('Score')} (kept × price fall).`],
+          [334, 440, 'Holders against price, each as a percent of its own peak.'],
+          [444, 554, `Now: holders at ${hEnd} of peak, price at ${pEnd} of its high.`],
+          [572, 716, `${field[1]} tokens that far past their peak kept a median ${field[2]}.`, 'Against the field:'],
+        ]),
+        fade: fades(lf, 720, 10, 6),
+      }),
+      actions: [],
+    };
+  };
+
+  SC.vs = async () => {
+    const specs = { kicker: '.vs p.kicker', pick: 'form.vs-pick', pop: '.vs-popular', match: ['.vs-popular a', 'MELANIA'], verdict: '.vs-verdict', vhead: '#vs-h', sub: '.vs-sub', charts: '.vs-charts', fadeNav: '.topbar .nav a[href="/fade/"]' };
+    let M = await rects(specs);
+    let head = null;
+    const mc = MOMENTS.matchupClick, fc = MOMENTS.fadeClick;
+    const cA = frameTop(640, M.kicker.y - 20, 1.08);
+    let cB = null, cC = null;
+    return {
+      frame: lf => {
+        const P = mid(M.match), Fn = mid(M.fadeNav);
+        const camTop = { fx: 640, fy: 360, s: 1 };
+        return {
+          cam: lf < 130 ? keys(lf, [[0, drift(cA, 1.01)], [129, cA]]) : keys(lf, [[130, cB], [244, drift(cB, 1.01)], [262, cC], [420, drift(cC, 1.008)], [436, camTop]]),
+          mask: maskAt(lf, [[0, 130, M.pop.y + M.pop.h + 18], [130, 244, M.sub.y + M.sub.h + 8], [262, 420, M.charts.y + M.charts.h + 12], [436, 480, M.vhead.y - 6]]),
+          cur: lf < 140 ? { ...keys(lf, [[20, { x: P.x + 150, y: P.y + 120 }], [mc - 6, { x: P.x, y: P.y + 3 }], [mc + 20, { x: P.x + 4, y: P.y + 5 }]]), o: ramp(lf, 20, 30) * (1 - ramp(lf, 126, 138)), click: clickAt(lf, [mc]) }
+            : { ...keys(lf, [[420, { x: Fn.x - 120, y: Fn.y + 160 }], [fc - 6, { x: Fn.x, y: Fn.y + 3 }], [fc + 20, { x: Fn.x + 3, y: Fn.y + 4 }]]), o: ramp(lf, 420, 430), click: clickAt(lf, [fc]) },
+          press: lf < 140 ? pressAt(lf, M.match, mc) : pressAt(lf, M.fadeNav, fc),
+          hl: hlAt(lf, [[16, 110, M.pop]]),
+          cap: capAt(lf, [
+            [8, 110, "pick any two tokens on this week's board.", 'Head to head:'],
+            [140, 254, 'One line says who kept more; below, every number side by side.'],
+            [262, 418, 'Holders on the left, price on the right, each as a percent of its own peak.'],
+          ]),
+          fade: fades(lf, 480, 10, 10),
+        };
+      },
+      actions: [
+        { at: mc, run: async () => {
+          await run(`window.__find(${J(specs.match)}).click(), true`);
+          await waitFor(`${vsReady} && /MELANIA/.test(document.querySelector('#vs-h').textContent)`, 'the TRUMP v MELANIA matchup');
+          await settle('true', 'the matchup');
+          M = await rects(specs);
+          const h = await text('#vs-h');
+          const m = need(h.match(/^(\S+) kept more of its crowd: ([\d.]+%) of its holder peak, against ([\d.]+%) for (\S+?)\.?$/), `the matchup headline "${h}"`);
+          head = `${m[1]} kept ${m[2]} of its holder peak, ${m[4]} ${m[3]}.`;
+          cB = fitTop(M.verdict, M.verdict.y - 16, M.sub.y + M.sub.h + 12, 1.25);
+          cC = fitTop(M.charts, M.charts.y - 10, M.charts.y + M.charts.h + 6, 1.2, 12);
+        } },
+      ],
+    };
+  };
+
+  SC.fade = async () => {
+    const M = await rects({ kicker: '.fade p.kicker', tiles: '.fade .tiles', panel: { all: '.fade-panel' }, verifyNav: '.topbar .nav a[href="/verify/"]' });
+    const tv = await run(`[...document.querySelectorAll('.fade .tiles .tile')].map(t => [t.querySelector('.tile-label').textContent.trim(), t.querySelector('.tile-value').textContent.trim()])`);
+    const hT = need(tv.find(t => /^Holders, (\d+) weeks on$/.test(t[0])), 'the holders tile of The fade');
+    const pT = need(tv.find(t => /^Price, (\d+) weeks on$/.test(t[0])), 'the price tile of The fade');
+    const nT = need(tv.find(t => t[0] === 'Tokens in this curve'), 'the token count of The fade');
+    const wk = hT[0].match(/(\d+)/)[1];
+    const cA = fitTop(M.tiles, M.kicker.y - 18, M.tiles.y + M.tiles.h + 8, 1.15);
+    const cB = fitTop(M.panel, M.panel.y - 8, M.panel.y + M.panel.h + 4, 1.2, 12);
+    const top = { fx: 640, fy: 360, s: 1 };
+    const V = mid(M.verifyNav), vc = MOMENTS.verifyClick;
+    return {
+      frame: lf => ({
+        cam: keys(lf, [[0, drift(cA, 1.01)], [144, cA], [160, cB], [266, drift(cB, 1.006)], [280, top]]),
+        mask: maskAt(lf, [[0, 144, M.tiles.y + M.tiles.h + 14], [160, 266, M.panel.y + M.panel.h + 12]]),
+        hl: hlAt(lf, [[44, 144, M.tiles]]),
+        cur: { ...keys(lf, [[272, { x: V.x - 140, y: V.y + 150 }], [vc - 6, { x: V.x, y: V.y + 3 }], [vc + 20, { x: V.x + 3, y: V.y + 4 }]]), o: ramp(lf, 272, 280), click: clickAt(lf, [vc]) },
+        press: pressAt(lf, lf >= vc ? M.verifyNav : null, vc),
+        cap: capAt(lf, [
+          [6, 152, `every token lined up at its own holder peak (${nT[1]} tokens at ${wk} weeks).`, 'The fade:'],
+          [158, 304, `${wk} weeks on, the median token kept ${hT[1]} of holders; price was at ${pT[1]}.`],
+        ]),
+        fade: fades(lf, 320, 10, 10),
+      }),
+      actions: [],
+    };
+  };
+
+  SC.verify = async () => {
+    const step = n => `ol.vsteps > li:nth-child(${n})`;
+    const M = await rects({ h1: '.verify h1.page-h', s1: step(1), kv1: `${step(1)} dl.kv`, intact: '[data-file-result]', s2h: `${step(2)} .vstep-h`, memo: '[data-seal-box] code.memo', kv2: '[data-seal-box] dl.kv', match: '[data-seal-box] .result', s3: step(3), s5: step(5), s5h: `${step(5)} .vstep-h` });
+    const fileRes = await text('[data-file-result]'), sealRes = await text('[data-seal-box] .result');
+    if (!/^INTACT/.test(fileRes)) throw new Error(`the board file check did not pass: ${fileRes}`);
+    if (!/MATCH: the hash in the memo read from Solana equals the hash your browser computed/.test(sealRes)) throw new Error(`the seal check did not match: ${sealRes}`);
+    const cluster = await text(['[data-seal-box] dl.kv dd', '^mainnet-beta$']);
+    if (!cluster) throw new Error('the seal is not on mainnet-beta');
+    const signerShown = await run(`(document.querySelector('[data-seal-box]').textContent || '').includes(${J(SIGNER)})`);
+    if (!signerShown) throw new Error('the Verify page does not name the project signer');
+    const cue = cueFrame('verify');
+    const cA = fitTop(M.s1, M.h1.y - 16, M.intact.y + M.intact.h + 10, 1.08);
+    const cB = fitTop(M.kv2, M.s2h.y - 14, M.match.y + M.match.h + 12, 1.15, 20);
+    // the chain of seals is short: centred in the frame, the steps around it washed out
+    const sC = Math.min(1.15, (1280 - 20) / M.s5.w);
+    const cC = frameTop(M.s5.x + M.s5.w / 2, M.s5.y - Math.max(18, (USABLE - M.s5.h * sC) / (2 * sC)), sC);
+    return {
+      frame: lf => ({
+        cam: keys(lf, [[0, drift(cA, 1.01)], [140, cA], [160, cB], [476, drift(cB, 1.012)], [494, cC], [799, drift(cC, 1.01)]]),
+        mask: maskAt(lf, [[0, 140, M.intact.y + M.intact.h + 16], [160, 476, M.match.y + M.match.h + 16], [494, 800, M.s5.y + M.s5.h + 12]]),
+        hl: hlAt(lf, [[30, 146, union(M.kv1, M.intact)], [170, cue - 4, M.memo], [cue + 2, 476, M.match]]),
+        wash: lf >= 484 ? { ...M.s5, o: ramp(lf, 484, 504) } : null,
+        cap: capAt(lf, [
+          [8, 148, 'Every weekly board is one JSON file; your browser computes its SHA-256.'],
+          [164, cue - 4, 'That hash was written to Solana mainnet as a memo, read from the chain just now.'],
+          [cue + 4, 476, 'Match: the hash on Solana equals the one your browser computed.'],
+          [498, 642, 'The seals form a chain: each names the seal of the week before.'],
+          [648, 794, 'Nobody has to trust the site that the numbers were not edited later.'],
+        ]),
+        fade: fades(lf, 800, 10, 14),
+      }),
+      actions: [],
+    };
+  };
+
+  // ---------- the frame loop ----------
+  let cur = null; // { id, frame, actions, done }
+  let onCards = false;
+  const shown = new Map();
+  async function enterScene(sc) {
+    if (cur && cur.id === sc.id) return;
+    if (SC[sc.id]) {
+      await enterPage(PAGE_OF[sc.id]);
+      onCards = false;
+      const s = await SC[sc.id]();
+      cur = { id: sc.id, ...s, done: 0 };
+    } else {
+      if (!onCards) {
+        await send('Page.navigate', { url: `${cardsBase}/video/cards.html` });
+        await waitFor('window.__ready === true && document.readyState === "complete"', 'the cards page');
+        await run('document.fonts.ready.then(() => true)');
+        await run(`window.__data = ${J(cardsData)}; true`);
+        onCards = true;
+        page.key = null;
+      }
+      cur = { id: sc.id, card: true };
+    }
+  }
+  const sceneAt = f => SCENES.findLast(s => s.firstFrame <= f);
+  async function frame(f) {
+    const sc = sceneAt(f), lf = f - sc.firstFrame;
+    await enterScene(sc);
+    if (cur.card) return run(`window.__scene(${J(sc.id)}, ${lf}, ${sc.frames}); true`);
+    while (cur.done < cur.actions.length && cur.actions[cur.done].at <= lf) { await cur.actions[cur.done].run(); cur.done++; }
+    const st = cur.frame(lf);
+    if (st.cap && st.cap.o > 0) { const k = `${st.cap.lead ? st.cap.lead + ' ' : ''}${st.cap.text}`; const c = shown.get(k) || { first: f, last: f }; c.last = f; shown.set(k, c); }
+    return run(`window.__apply(${J(st)})`);
+  }
+
+  // no caption or card text may hold a dash mark or a double hyphen
+  const DASH = /[\u2012-\u2015\u2212]|--/;
+  const cardTexts = JSON.stringify({ ...cardsData, hook: { ...cardsData.hook, series: null }, data: { ...cardsData.data, rows: cardsData.data.rows.map(r => r.why) } });
+  if (DASH.test(cardTexts)) throw new Error('a card text holds a dash mark');
+
+  if (stills) {
+    const dir = path.join(out, 'stills');
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    const wanted = [...new Set(stills.map(s => Math.min(FRAMES - 1, Math.round(s * FPS))))].sort((a, b) => a - b);
+    let n = 0;
+    for (const f of wanted) {
+      await frame(f);
+      await sleep(150);
+      fs.writeFileSync(path.join(dir, `s_${String(++n).padStart(3, '0')}.png`), await shot());
+      console.log(`  ${(f / FPS).toFixed(2)} s  ${sceneAt(f).id} +${f - sceneAt(f).firstFrame}`);
+    }
+    const cols = Math.min(4, wanted.length);
+    ffmpeg(['-v', 'error', '-y', '-i', path.join(dir, 's_%03d.png'), '-vf', `scale=640:360,tile=${cols}x${Math.ceil(wanted.length / cols)}:padding=6:color=0x222222`, '-frames:v', '1', path.join(dir, 'sheet.png')]);
+    console.log(`${wanted.length} pictures and sheet.png in ${dir}`);
+  } else {
+    // the sound first: the music at -14 LUFS integrated under a limiter, measured and set again until
+    // it lands within 0.2 LU; then encoded to AAC and measured again, with the ceiling lowered until the
+    // AAC itself stays at TRUE_PEAK or under. The film carries that AAC as it is.
+    const tmp = path.join(out, 'tmp');
+    fs.mkdirSync(tmp, { recursive: true });
+    const wav = path.join(out, 'music.wav'), master = path.join(tmp, 'master.wav'), coded = path.join(tmp, 'master.m4a');
+    fs.writeFileSync(wav, renderMusic());
+    const measure = file => {
+      const e = ffmpeg(['-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-']).stderr;
+      const sum = e.slice(e.lastIndexOf('Summary:'));
+      return { i: Number((sum.match(/I:\s+(-?[\d.]+) LUFS/) || [])[1]), tp: Number((sum.match(/Peak:\s+(-?[\d.]+) dBFS/) || [])[1]) };
+    };
+    let gain = LOUDNESS - measure(wav).i, ceiling = PEAK_LIMIT, heard = null, aac = null;
+    for (let round = 0; round < 6; round++) {
+      for (let k = 0; k < 5; k++) {
+        ffmpeg(['-v', 'error', '-y', '-i', wav, '-af', `volume=${gain.toFixed(3)}dB,alimiter=limit=${ceiling.toFixed(4)}:level=false:attack=1:release=60,aresample=48000`, '-c:a', 'pcm_s24le', master]);
+        heard = measure(master);
+        if (Math.abs(heard.i - LOUDNESS) <= 0.2) break;
+        gain += LOUDNESS - heard.i;
+      }
+      ffmpeg(['-v', 'error', '-y', '-i', master, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', coded]);
+      aac = measure(coded);
+      if (aac.tp <= TRUE_PEAK) break;
+      ceiling *= 10 ** ((TRUE_PEAK - 0.2 - aac.tp) / 20);
+    }
+    console.log(`sound: ${heard.i} LUFS and true peak ${heard.tp} dBTP before AAC, ${aac.i} LUFS and ${aac.tp} dBTP after`);
+    if (!(aac.tp <= TRUE_PEAK)) throw new Error(`the AAC sound peaks at ${aac.tp} dBTP, over ${TRUE_PEAK}`);
+    const mp4 = path.join(out, 'stk-demo.mp4');
+    const packer = spawn('ffmpeg',
+      // prettier-ignore
+      ['-hide_banner', '-loglevel', 'error', '-y',
+        '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
+        '-i', coded,
+        '-vf', 'scale=1920:1080:flags=lanczos,scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv',
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-profile:v', 'high', '-g', String(FPS * 2),
+        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+        '-c:a', 'copy',
+        '-movflags', '+faststart', '-shortest', mp4],
+      { stdio: ['pipe', 'inherit', 'inherit'] });
+    const packed = new Promise((ok, no) => packer.on('exit', code => (code === 0 ? ok() : no(new Error(`ffmpeg ended with ${code}`)))));
+    const tf = Date.now();
+    for (let f = 0; f < FRAMES; f++) {
+      await frame(f);
+      const png = await shot();
+      if (f === 0) { const w = png.readUInt32BE(16), h = png.readUInt32BE(20); if (w !== 1920 || h !== 1080) console.log(`frames are ${w} by ${h}; ffmpeg scales them to 1920 by 1080`); }
+      if (!packer.stdin.write(png)) await new Promise(r => packer.stdin.once('drain', r));
+      if (f % 300 === 299) console.log(`  ${f + 1} of ${FRAMES} frames, ${((Date.now() - tf) / 1000).toFixed(0)} s`);
+    }
+    packer.stdin.end();
+    await packed;
+    const fin = measure(mp4);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    console.log(`wrote ${mp4} (${(fs.statSync(mp4).size / 1e6).toFixed(1)} MB, ${DURATION.toFixed(2)} s): ${fin.i} LUFS, true peak ${fin.tp} dBTP; ${((Date.now() - t0) / 1000).toFixed(0)} s in all`);
+  }
+  // every caption shown: no dash marks, and the reading speed
+  const bad = [...shown.keys()].filter(k => DASH.test(k));
+  if (bad.length) console.log(`CAPTIONS WITH A DASH MARK: ${bad.join(' | ')}`);
+  const rates = [...shown].map(([k, c]) => ({ k, rate: k.length / ((c.last - c.first + 1) / FPS) }));
+  if (!stills) {
+    const fast = rates.filter(c => c.rate > 17);
+    console.log(fast.length ? `captions over 17 characters a second: ${fast.map(c => `${c.rate.toFixed(1)} "${c.k}"`).join('; ')}` : `all ${shown.size} captions read at 17 characters a second or less`);
+    console.log('captions:\n' + [...shown].map(([k, c]) => `  ${(c.first / FPS).toFixed(1)}s ${k}`).join('\n'));
+  }
+  if (thrown.length) console.log(`the pages reported: ${[...new Set(thrown)].slice(0, 4).join(' | ')}`);
+} finally {
+  await end();
+}

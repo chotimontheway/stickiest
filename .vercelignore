@@ -5,6 +5,7 @@
 !/src
 !/public
 !/dist
+/dist/video
 !/data
 /data/*
 !/data/boards

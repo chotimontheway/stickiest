@@ -12,3 +12,6 @@ data/runs/
 id.json
 *.key
 .vercel/
+
+# the demo film: the rendered MP4, its music and stills (source in video/)
+dist/video/

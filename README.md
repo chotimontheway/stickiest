@@ -44,7 +44,7 @@ A trader or a community manager can see in one row whether a community survives 
 You need Node 20.12 or newer and git. The repo ships the week 50 and week 51 boards and the built site, so the site runs without any key.
 
 ```
-git clone <this repository> stickiest
+git clone https://github.com/chotimontheway/stickiest.git
 cd stickiest
 npm install
 cp .env.example .env          # on Windows cmd: copy .env.example .env

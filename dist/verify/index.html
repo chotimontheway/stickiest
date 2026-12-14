@@ -23,7 +23,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/fonts/SourceSerif4-Semibold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/StickiestSerif-Semibold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/theme.js"></script>
 <script type="module" src="/js/verify.js"></script>
@@ -58,10 +58,17 @@
 <div data-seal-box><p class="muted">Reading the seal record...</p></div></li>
 
 <li class="vstep"><h2 class="vstep-h"><span class="vnum">3</span> The project signer</h2>
-<p>Every seal is signed by this address. A memo signed by anyone else does not count.</p><p><span class="addr"><code>2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco</code><button type="button" class="copy" data-copy="2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco" aria-label="Copy signer address">Copy</button></span></p><p class="links"><a href="https://explorer.solana.com/address/2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco?cluster=devnet" rel="noopener" target="_blank">Signer on Solana Explorer (devnet)</a><a href="https://explorer.solana.com/address/2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco" rel="noopener" target="_blank">Signer on Solana Explorer (mainnet)</a></p></li>
+<p>Every seal is signed by this address. A memo signed by anyone else does not count.</p><p><span class="addr"><code>2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco</code><button type="button" class="copy" data-copy="2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco" aria-label="Copy signer address">Copy</button></span></p><p class="links"><a href="https://explorer.solana.com/address/2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco" rel="noopener" target="_blank">Signer on Solana Explorer (mainnet)</a></p></li>
 
 <li class="vstep"><h2 class="vstep-h"><span class="vnum">4</span> Check it yourself</h2>
-<p>The command line check uses Node built ins only. It loads the board, recomputes the hash, reads the seal transaction from a public Solana RPC, checks the memo and the signer, and walks the chain of previous seals back to the first one.</p>
+<p>The command line check uses Node built ins only (Node 20.12 or newer). It loads the board, recomputes the hash, reads the seal transaction from a public Solana RPC, checks the memo and the signer, and walks the chain of previous seals back to the first one.</p>
+<p>Get the script: it is three small files, <a href="/verify/kit/scripts/verify.mjs">scripts/verify.mjs</a>, <a href="/verify/kit/public/canonical.js">public/canonical.js</a> and <a href="/verify/kit/public/project.js">public/project.js</a>. Read them before you run them. These lines download them into a new folder and run the check against this site (curl ships with Windows 10 and later, macOS and Linux):</p>
+<pre class="cmd-block"><code data-kit>curl -fsS --create-dirs -o stickiest-verify/scripts/verify.mjs https://stickiest.vercel.app/verify/kit/scripts/verify.mjs
+curl -fsS --create-dirs -o stickiest-verify/public/canonical.js https://stickiest.vercel.app/verify/kit/public/canonical.js
+curl -fsS --create-dirs -o stickiest-verify/public/project.js https://stickiest.vercel.app/verify/kit/public/project.js
+cd stickiest-verify
+node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app</code></pre>
+<p class="muted">The signer the script accepts is the address in public/project.js. To rely on an address you got elsewhere, add <code>--wallet</code> followed by that address. Inside a copy of the project folder the shorter commands below work too.</p>
 <div class="cmd"><code data-cmd>node scripts/verify.mjs 2026-W51</code><button type="button" class="copy" data-copy="node scripts/verify.mjs 2026-W51" data-cmd-copy aria-label="Copy command">Copy</button></div>
 <div class="cmd"><code data-cmd-site>node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app</code><button type="button" class="copy" data-copy="node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app" data-cmd-site-copy aria-label="Copy command">Copy</button></div></li>
 
@@ -73,7 +80,7 @@
 </article></main><footer class="footer"><div class="wrap">
 <div class="footer-grid">
 <div><p class="footer-name">Stickiest Communities</p><p class="footer-tag">The price crashed. How much of the crowd is still here?</p><p>A weekly league table of Solana tokens ranked by how well they kept their holders after their price fell.</p></div>
-<div><h2 class="footer-h">Read</h2><ul><li><a href="/vs/">Head to head</a></li><li><a href="/fade/">The fade</a></li><li><a href="/method/">Method</a></li><li><a href="/verify/">Verify a board</a></li><li><a href="/embed/top10.html">Top 10 widget</a></li></ul></div>
+<div><h2 class="footer-h">Read</h2><ul><li><a href="/vs/">Head to head</a></li><li><a href="/fade/">The fade</a></li><li><a href="/method/">Method</a></li><li><a href="/verify/">Verify a board</a></li><li><a href="/widget/">Top 10 widget</a></li></ul></div>
 <div><h2 class="footer-h">Archive</h2><ul><li><a href="/">Week 51, 2026</a></li><li><a href="/weeks/2026-W50/">Week 50, 2026</a></li><li><a href="/weeks/">All weeks</a></li></ul></div>
 </div>
 <p class="footer-legal">Not financial advice. <a class="cg" href="https://www.coingecko.com" rel="noopener" target="_blank">Data from CoinGecko</a>. Holder counts are net counts from CoinGecko onchain data; prices are CoinGecko daily prices at 00:00 UTC.</p>

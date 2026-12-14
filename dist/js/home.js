@@ -260,11 +260,15 @@ input.addEventListener('input', () => { clearTimeout(typing); typing = setTimeou
 searchForm.addEventListener('submit', e => {
   e.preventDefault();
   setState({ q: input.value.trim().slice(0, 64) }, { animate: false });
-  // an exact address or symbol match opens the token page
-  if (table) {
+  // Enter on a full address, or on a symbol that exactly one tracked token has, opens the token page;
+  // a symbol two tokens share stays on the filtered table so the reader can pick one
+  if (table && state.q) {
     const q = state.q;
-    const exact = Object.values(table.rows).find(r => r.m === q || norm(r.s) === norm(q));
-    if (exact && (exact.m === q || !rowsEl.children.length)) location.href = `${base}/t/${exact.m}/`;
+    const rows = Object.values(table.rows);
+    const byAddress = rows.find(r => r.m === q);
+    const bySymbol = rows.filter(r => norm(r.s) === norm(q));
+    const exact = byAddress || (bySymbol.length === 1 ? bySymbol[0] : null);
+    if (exact) location.href = `${base}/t/${exact.m}/`;
   }
 });
 window.addEventListener('hashchange', () => { Object.assign(state, readHash()); render(); });

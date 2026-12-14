@@ -46,7 +46,7 @@ export function events(m, th = THRESHOLDS) {
   return { spikes, drops };
 }
 
-const weeksAgoText = n => (n === 0 ? 'this week' : n === 1 ? '1 week ago' : `${n} weeks ago`);
+export const weeksAgoText = n => (n === 0 ? 'this week' : n === 1 ? '1 week ago' : `${n} weeks ago`);
 
 // All flags of one token. m: computeMetrics result; asOfMs: the board's Monday.
 export function computeFlags(m, asOfMs, th = THRESHOLDS) {

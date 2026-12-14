@@ -90,9 +90,9 @@ test('vercel.json serves the prebuilt dist and sends only the API routes to the 
   const fn = v.functions['api/index.js'];
   assert.match(fn.includeFiles, /data\/\{boards,seals\}/);
   for (const r of v.rewrites) {
-    assert.ok(r.source === '/healthz' || r.source === '/api' || r.source.startsWith('/api/'), r.source);
+    assert.ok(r.source === '/healthz' || r.source === '/healthz/' || r.source === '/api' || r.source.startsWith('/api/'), r.source);
     assert.ok(r.destination.startsWith('/api/index?'), r.destination);
-    assert.equal(restorePath(r.destination.replace(':route*', 'boards/latest')), r.source === '/healthz' ? '/healthz' : r.source === '/api' ? '/api/' : '/api/boards/latest');
+    assert.equal(restorePath(r.destination.replace(':route*', 'boards/latest')), r.source.startsWith('/healthz') ? '/healthz' : r.source === '/api' ? '/api/' : '/api/boards/latest');
   }
   const embed = v.headers.find(h => h.source === '/embed/(.*)').headers.find(h => h.key === 'Content-Security-Policy').value;
   assert.match(embed, /frame-ancestors \*/);

@@ -397,7 +397,11 @@ export async function sealBoard({
 }
 
 // GET /api/seal/:week: the stored record plus a chain check, cached 10 minutes, at most 1 read a second.
-export function createSealChecker({ dir = dirs.seals, rpcFor = c => makeRpc(c === 'mainnet-beta' && !config.sealRpcUrl ? PUBLIC_RPC['mainnet-beta'] : sealRpcUrl(c), { timeoutMs: 8000, retries: 1 }), now = Date.now, ttlMs = 10 * 60e3 } = {}) {
+// deadlineMs: the whole chain read (network check, then the transaction) answers within this time, so
+// a slow or hung RPC gets the app's own "Could not reach Solana" answer, well inside the 15 second
+// limit of the Vercel function, instead of a platform timeout. A read that finishes later still fills
+// the cache for the next request.
+export function createSealChecker({ dir = dirs.seals, rpcFor = c => makeRpc(c === 'mainnet-beta' && !config.sealRpcUrl ? PUBLIC_RPC['mainnet-beta'] : sealRpcUrl(c), { timeoutMs: 5000, retries: 1 }), now = Date.now, ttlMs = 10 * 60e3, deadlineMs = 10e3 } = {}) {
   const cache = new Map();
   const networks = new Map(); // cluster -> network its RPC serves (asked once per process)
   const inflight = new Map(); // cluster:signature -> the promise of the chain read in progress
@@ -449,7 +453,10 @@ export function createSealChecker({ dir = dirs.seals, rpcFor = c => makeRpc(c ==
     else if (now() - lastRead < 1000) chain = hit ? hit.chain : { ok: false, error: 'Too many seal checks right now; please try again in a few seconds' };
     else {
       lastRead = now();
-      const p = readChain(rec, key).finally(() => inflight.delete(key));
+      let timer;
+      const late = new Promise(resolve => { timer = setTimeout(() => resolve({ ok: false, error: 'Could not reach Solana right now; the hash is still checkable with the CLI.', detail: 'deadline' }), deadlineMs); });
+      const read = readChain(rec, key).finally(() => inflight.delete(key));
+      const p = Promise.race([read, late]).finally(() => clearTimeout(timer));
       inflight.set(key, p);
       chain = await p;
     }

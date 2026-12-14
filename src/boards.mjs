@@ -124,9 +124,20 @@ export function rankBoards(tokens, asOfMs, th = THRESHOLDS) {
   return { overall: overallRows.map(t => t.mint), overallPos, divisions, divisionPos, scatter, growth, growthExcluded, growthNotes };
 }
 
+// The overall positions of a published board file ({ mint: position }), for movement.
+export function publishedPositions(board) {
+  const out = {};
+  if (!board || !board.boards || !board.tokens) return out;
+  for (const m of board.boards.overall || []) { const t = board.tokens[m]; if (t && t.rank && t.rank.overall != null) out[m] = t.rank.overall; }
+  return out;
+}
+
 // Everything that goes into the board JSON except source, universe and timestamps.
 // entries: [{ meta, holders, prices }] or [{ meta, failed: true }]
-export function assembleBoard(entries, asOfMs, th = THRESHOLDS) {
+// published: the board file of the week before, when there is one. Movement and the "new leader" test
+// then compare with that published (and sealed) board, and a token that was not ranked on it is new.
+// Without it, last week is rebuilt from the same series cut 7 days earlier.
+export function assembleBoard(entries, asOfMs, th = THRESHOLDS, { published = null } = {}) {
   const build = at => {
     const tokens = [], notRanked = [];
     for (const e of entries) {
@@ -139,9 +150,11 @@ export function assembleBoard(entries, asOfMs, th = THRESHOLDS) {
   const cur = build(asOfMs);
   // the previous week, reconstructed from the same series truncated at asOf minus 7 days
   const prevAt = asOfMs - WEEK;
-  const prev = build(prevAt);
-  const prevPositions = {};
-  for (const [mint, p] of prev.boards.overallPos) prevPositions[mint] = p.pos;
+  const usePublished = !!(published && published.week === isoWeek(prevAt) && published.boards);
+  const prev = usePublished ? null : build(prevAt);
+  let prevPositions = {};
+  if (usePublished) prevPositions = publishedPositions(published);
+  else for (const [mint, p] of prev.boards.overallPos) prevPositions[mint] = p.pos;
 
   const tokenMap = {};
   for (const t of cur.tokens) {
@@ -172,7 +185,7 @@ export function assembleBoard(entries, asOfMs, th = THRESHOLDS) {
   // headline (spec 5.5)
   const ranked = cur.boards.overall.map(m => tokenMap[m]);
   const leader = ranked[0] || null;
-  const prevLeader = prev.boards.overall[0] || null;
+  const prevLeader = usePublished ? (published.boards.overall[0] || null) : (prev.boards.overall[0] || null);
   let headline;
   if (leader && leader.mint !== prevLeader) {
     headline = { kind: 'new_leader', text: headlineText.new_leader(leader), mint: leader.mint, previousLeader: prevLeader };
@@ -209,7 +222,7 @@ export function assembleBoard(entries, asOfMs, th = THRESHOLDS) {
   return {
     headline, stats,
     boards: { overall: cur.boards.overall, divisions: cur.boards.divisions, scatter: cur.boards.scatter, growth: cur.boards.growth, growthExcluded: cur.boards.growthExcluded, growthNotes: cur.boards.growthNotes },
-    previous: { week: isoWeek(prevAt), asOf: dayOf(prevAt), reconstructed: true, positions: prevPositions },
+    previous: { week: isoWeek(prevAt), asOf: dayOf(prevAt), reconstructed: !usePublished, positions: prevPositions },
     tokens: tokenMap,
     notRanked,
   };

@@ -5,8 +5,8 @@
 @font-face { font-family: 'Inter'; src: url('/fonts/inter-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/fonts/inter-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/fonts/inter-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Source Serif 4'; src: url('/fonts/SourceSerif4-Semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Source Serif 4'; src: url('/fonts/SourceSerif4-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Stickiest Serif'; src: url('/fonts/StickiestSerif-Semibold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Stickiest Serif'; src: url('/fonts/StickiestSerif-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 
 :root {
@@ -32,7 +32,7 @@
   --hover: rgba(26, 24, 20, 0.045);
   --gap-fill: rgba(92, 87, 77, 0.10);
   --devnet: #1f5fae;
-  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --serif: 'Stickiest Serif', 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
   color-scheme: light;
@@ -530,6 +530,8 @@ tbody.fade tr { animation: fadein-row 120ms ease-out backwards; }
 .memo { display: inline-block; padding: 8px 10px; background: var(--card); border: 1px solid var(--rule); }
 .cmd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); margin: 8px 0; max-width: 46em; }
 .cmd code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+.cmd-block { margin: 8px 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); max-width: 46em; overflow-x: auto; }
+.cmd-block code { white-space: pre; font-size: 13px; }
 .chain { padding-left: 1.2em; }
 
 /* ---------- archive ---------- */
@@ -549,7 +551,8 @@ tbody.fade tr { animation: fadein-row 120ms ease-out backwards; }
 .nf .nf-h { margin-top: 8px; }
 .nf-search { max-width: 560px; margin: 0 0 12px; }
 .search-row { display: flex; gap: 8px; }
-.search-row input { flex: 1; min-height: 44px; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 2px; background: var(--card); color: var(--ink); font: 400 16px var(--sans); }
+.search-row .btn { flex: none; }
+.search-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 2px; background: var(--card); color: var(--ink); font: 400 16px var(--sans); }
 .nf-results { list-style: none; padding: 0; margin: 0 0 20px; max-width: 560px; }
 .nf-results li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
 
@@ -685,4 +688,9 @@ tbody.fade tr { animation: fadein-row 120ms ease-out backwards; }
   .nav a { padding: 7px 6px; }
   .nav .n-long { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .nav .n-short { display: inline; }
+}
+/* very narrow phones (320 px): the six short labels still fit on one row without scrolling */
+@media (max-width: 379px) {
+  .nav { width: calc(100% + 20px); }
+  .nav a { padding: 7px 4px; font-size: 13px; }
 }

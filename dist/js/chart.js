@@ -171,6 +171,26 @@ export function chartLayout(m, { width = 720, height = 320, compact = false, end
   return { width, height, margin, plotW, plotH, yMax, ticks, X, Y, roomy, compact };
 }
 
+// Where the holder peak label goes: right of the dot when the dot is in the left 60% of the plot,
+// otherwise left of it, but always inside the chart. The width is estimated (12 px semibold, about
+// 7.2 px a character, a little more than Inter needs), so a phone never cuts the label off. When the
+// full label fits on neither side, the date is dropped, and the label is moved inside if still needed.
+export function peakLabelSpot(x, L, full, short) {
+  const { margin, plotW } = L;
+  const lo = 2, hi = margin.l + plotW + (L.roomy ? 0 : margin.r) - 2;
+  const est = s => s.length * 7.2;
+  const fitsR = w => x + 8 + w <= hi, fitsL = w => x - 8 - w >= lo;
+  const preferRight = x < margin.l + plotW * 0.6;
+  for (const label of [full, short]) {
+    const w = est(label);
+    if (preferRight && fitsR(w)) return { label, x: x + 8, anchor: 'start' };
+    if (fitsL(w)) return { label, x: x - 8, anchor: 'end' };
+    if (fitsR(w)) return { label, x: x + 8, anchor: 'start' };
+  }
+  const w = est(short);
+  return { label: short, x: Math.max(lo, Math.min(x + 8, hi - w)), anchor: 'start' };
+}
+
 function endInfo(m, L) {
   const ih = lastIdx(m.hi), ip = lastIdx(m.pi);
   const out = [];
@@ -297,9 +317,8 @@ export function chartSVG(m, opts = {}) {
   if (m.mode === 'peak' && m.peakIdx >= 0 && m.hi[m.peakIdx] != null && !L.compact && m.peakIdx < m.n - 1) {
     const x = X(m.peakIdx), y = Y(m.hi[m.peakIdx]);
     parts.push(`<circle class="dot dot-holders" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>`);
-    const right = x < margin.l + plotW * 0.6;
-    const label = `Holder peak ${int(m.hBase)}, ${longDate(m.hBaseAt)}`;
-    parts.push(`<text class="mark-label" x="${(x + (right ? 8 : -8)).toFixed(1)}" y="${(y - 9).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${esc(label)}</text>`);
+    const p = peakLabelSpot(x, L, `Holder peak ${int(m.hBase)}, ${longDate(m.hBaseAt)}`, `Holder peak ${int(m.hBase)}`);
+    parts.push(`<text class="mark-label" x="${p.x.toFixed(1)}" y="${(y - 9).toFixed(1)}" text-anchor="${p.anchor}">${esc(p.label)}</text>`);
   }
 
   // the daily price high (the price line's 100), when it falls between two weekly points

@@ -2,7 +2,7 @@
 @font-face { font-family: 'Inter'; src: url('/fonts/inter-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/fonts/inter-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('/fonts/inter-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Source Serif 4'; src: url('/fonts/SourceSerif4-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Stickiest Serif'; src: url('/fonts/StickiestSerif-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
 :root { --paper: #fffdf7; --ink: #1a1814; --ink2: #5c574d; --rule: #d9d3c4; --accent: #7a1f2b; --s-holders: #257de0; --s-price: #f47230; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #1f1d18; --ink: #efebe0; --ink2: #a8a294; --rule: #34312a; --accent: #e6a0a8; --s-holders: #338ced; --s-price: #e76624; color-scheme: dark; } }
 :root[data-theme="dark"] { --paper: #1f1d18; --ink: #efebe0; --ink2: #a8a294; --rule: #34312a; --accent: #e6a0a8; --s-holders: #338ced; --s-price: #e76624; color-scheme: dark; }
@@ -14,7 +14,7 @@ a { color: inherit; }
 .embed-token .e-card { height: 176px; }
 .e-top { display: flex; align-items: center; gap: 10px; }
 .e-id { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.e-id b { font: 700 18px/1.1 'Source Serif 4', Georgia, serif; }
+.e-id b { font: 700 18px/1.1 'Stickiest Serif', 'Source Serif 4', Georgia, serif; }
 .e-id span { color: var(--ink2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .e-pos { text-align: right; }
 .e-pos b { display: block; font: 700 22px/1 'Inter', sans-serif; }
@@ -49,7 +49,7 @@ a { color: inherit; }
 .crest-rim path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .embed-top .e-card { padding-bottom: 6px; }
 .e-head { display: flex; flex-direction: column; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
-.e-head a { text-decoration: none; font: 700 19px/1.15 'Source Serif 4', Georgia, serif; }
+.e-head a { text-decoration: none; font: 700 19px/1.15 'Stickiest Serif', 'Source Serif 4', Georgia, serif; }
 .e-head span { color: var(--ink2); font-size: 12px; }
 .e-list { list-style: none; margin: 0; padding: 0; }
 .e-list li { display: flex; align-items: center; gap: 8px; height: 30px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
@@ -64,3 +64,15 @@ a { color: inherit; }
 .e-list b { width: 36px; text-align: right; }
 .embed-top .e-attr { padding: 8px 0 0; display: flex; justify-content: space-between; }
 .e-cols .e-kept { font-size: 10px; color: inherit; }
+/* framed narrower than the 360 px default: a smaller sparkline, tighter stats, and a footer that wraps */
+@media (max-width: 339px) {
+  .embed-token .e-card { height: auto; min-height: 176px; }
+  .e-mid { gap: 8px; }
+  .e-stats { gap: 0 8px; }
+  .e-stats b { font-size: 17px; }
+  .e-spark, .e-spark svg { width: 72px; }
+  .e-foot { flex-wrap: wrap; row-gap: 2px; }
+}
+@media (max-width: 259px) { .e-spark { display: none; } }
+/* opened on its own in a wide window, the top 10 keeps the width it was designed for */
+.embed-top .e-card { max-width: 480px; }

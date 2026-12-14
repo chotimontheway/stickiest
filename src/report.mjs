@@ -17,7 +17,7 @@ import { paths, TTL, isCached, projectRemaining, cgStats, seriesComplete, cached
 import { buildUniverse, universeProblem, isCapError, refreshUniverseTokens, RULES, RULE_TEXT } from './universe.mjs';
 import { THRESHOLDS } from './metrics.mjs';
 import { assembleBoard } from './boards.mjs';
-import { asOfFor, isoWeek, mondayOfWeek, dayOf, isoZ } from './time.mjs';
+import { asOfFor, isoWeek, mondayOfWeek, dayOf, isoZ, WEEK } from './time.mjs';
 import { canonicalJson } from '../public/canonical.js';
 import { anySeal, pendingSeal, boardHash } from './seal.mjs';
 import { exportWeek, readBoardBytes, listWeeks, readBoard } from './export.mjs';
@@ -209,7 +209,10 @@ export async function runReport({ week = null, force = false, dryRun = false, do
     throw new Error(`${realFailures.length} of ${entries.length} tokens failed to fetch (more than 10%). Nothing was written. First error: ${realFailures[0].error}`);
   }
 
-  const core = assembleBoard(entries, asOfMs, THRESHOLDS);
+  // movement compares with last week's published (and sealed) board when there is one
+  let published = null;
+  try { published = readBoard(isoWeek(asOfMs - WEEK)); } catch { published = null; }
+  const core = assembleBoard(entries, asOfMs, THRESHOLDS, { published });
 
   // top 10 wallet concentration (E9, cached 6 days) for the tokens people will look at: a snapshot
   // read while the board is built, sealed with it; `at` is CoinGecko's own last_updated time and

@@ -33,7 +33,7 @@ A trader or a community manager can see in one row whether a community survives 
 - **The fade** (`/fade/`): the median and middle half of holders and price, week by week after the holder peak, across every token that passes the data checks.
 - **Method** page with the formulas, a worked TRUMP example, the universe steps with real counts and every excluded coin with its reason.
 - **Verify** page: downloads the board, computes its SHA-256 in the browser with Web Crypto and compares it with the memo read from Solana.
-- **Share and embed**: 1200 x 630 and 1080 x 1080 board cards, a card per ranked token (205 PNGs), embeddable widgets (`/embed/top10.html`, `/embed/token/<mint>.html`, light and dark), and a generated 6 post text thread (`dist/thread/2026-W50.txt`, never posted).
+- **Share and embed**: 1200 x 630 and 1080 x 1080 board cards, a card per ranked token (205 PNGs), embeddable widgets (the top 10 at `/widget/` with its snippet, and `/embed/token/<mint>.html` on each token page, light and dark), and a generated 6 post text thread (`dist/thread/2026-W50.txt`, never posted).
 - **Archive** of weeks, light and dark themes, and a phone layout.
 - **Read only JSON API** with per IP rate limiting.
 
@@ -64,7 +64,7 @@ Put them in `.env`. If you also run Rug Detective next to this folder, `npm run 
 Other commands:
 
 ```
-npm test                       # 160 tests, no network
+npm test                       # 170 tests, no network
 npm run report                 # fetch from CoinGecko, build this week's board, export data and rebuild the site
 node src/report.mjs --dry-run  # prints an upper bound of the CoinGecko calls a run would make, writes nothing
 npm run build                  # rebuild dist/ from the board files only (no API calls)
@@ -99,7 +99,7 @@ The data is about Solana tokens (holder counts per Solana mint), and every weekl
 - The board is one canonical JSON file (keys sorted at every depth, no whitespace), `data/boards/<week>.json`, also served at `/api/boards/<week>/raw`.
 - `npm run seal` sends one transaction from the project wallet with a compute budget instruction and an SPL Memo, no transfer and no other instruction. The memo is
   `stickiest/1 board <week> sha256:<64 hex> prev:<previous seal signature or genesis>`, so the seals form a chain week after week. The transaction is built and signed with Node's built in ed25519 (no Solana SDK). Its maximum fee is 37,000 lamports; the command prints the memo and the fee and asks for a yes before sending.
-- `node scripts/verify.mjs <week> [--site URL] [--rpc URL]` needs no key and only Node built ins: it recomputes the hash, reads the seal transaction and every earlier seal named by `prev` from a public Solana RPC (never through the site), and checks the hash, week, signer, network and chain order. The Verify page does the same in the browser.
+- `node scripts/verify.mjs <week> [--site URL] [--rpc URL]` needs no key and only Node built ins (the Verify page offers the script and the two files it imports for download, under `/verify/kit/`): it recomputes the hash, reads the seal transaction and every earlier seal named by `prev` from a public Solana RPC (never through the site), and checks the hash, week, signer, network and chain order. The Verify page does the same in the browser.
 - The project signer address is
 
   `2ybWkr53nKbDwUeHcFFtZdyNkr3sdJRHPtLD4g71JRco`
@@ -121,7 +121,7 @@ The live site runs on Vercel (project `stickiest`):
 - The pages, data files, cards, embeds and thread are the prebuilt `dist/` folder, served as static files by Vercel. Vercel runs no build and no install: `dist/` is built here with `npm run build` and `SITE_URL=https://stickiest.vercel.app`, so canonical links, share images and embeds use the production origin.
 - The read only JSON API (`/api/*` and `/healthz`) is one Vercel function, `api/index.js`, which runs the same `createApp` as `src/server.mjs` and reads only `data/boards` and `data/seals`; `/api/seal/<week>` reads the seal transactions from the public Solana mainnet RPC (cached 10 minutes). It needs no key, and no secret is set on Vercel.
 - `.vercelignore` uploads only `api`, `src`, `public`, `dist`, `data/boards`, `data/seals`, `package.json` and `vercel.json`; `.env` and keypairs never leave this machine. The CoinGecko key is used only by `npm run report` on this machine.
-- `vercel.json` sets the same security headers as the local server (CSP, `frame-ancestors *` only for `/embed/`, CORS for `/data/` and `/embed/`).
+- `vercel.json` sets the same CSP as the local server (`frame-ancestors *` only for `/embed/`). Unlike the local server, which adds `Access-Control-Allow-Origin: *` only for `/data/` and `/embed/`, Vercel sends that header on every static file (all of them are public, read only and sent without credentials). It also sets cache lifetimes: one year for `/fonts/`, 5 minutes for `/css/` and `/js/`, one hour for `/img/` and `/cards/`, and the platform default (revalidate every time) for pages and data. API URLs with a trailing slash are rewritten to the function too.
 - A new week goes live by running `npm run report` here and deploying again (`npx vercel deploy --prod`).
 - The API rate limit is kept in memory per function instance, so on Vercel it is per instance, not global. Vercel's own firewall may also show a browser check to a script that sends many requests quickly.
 
@@ -136,7 +136,7 @@ Data flow, one step per line:
 5. `src/server.mjs` (node:http only) serves `dist/` and the read only API on port 8822.
 6. `scripts/seal.mjs` with `src/seal.mjs` writes the memo to Solana; `scripts/verify.mjs` checks it against any public RPC.
 
-- Node 20.12+ ESM, one dependency (`@resvg/resvg-js` for the PNG cards), no frontend build step. The pages are prerendered HTML enhanced by small ES modules in `public/js/` (hand written SVG charts, no chart library). Fonts are vendored (Source Serif 4, Inter, JetBrains Mono, SIL OFL).
+- Node 20.12+ ESM, one dependency (`@resvg/resvg-js` for the PNG cards), no frontend build step. The pages are prerendered HTML enhanced by small ES modules in `public/js/` (hand written SVG charts, no chart library). Fonts are vendored (Source Serif 4, Inter, JetBrains Mono, SIL OFL); the pages use a Latin subset of Source Serif 4 renamed Stickiest Serif, as the Reserved Font Name rule asks, and the cards use the original files (see `public/fonts/README.txt`).
 - API routes: `GET /api/boards`, `/api/boards/latest`, `/api/boards/:week`, `/api/boards/:week/raw`, `/api/tokens/:week/:mint`, `/api/seal/:week`, `/healthz`. All read only, inputs validated (week `YYYY-Www`, base58 mint), error text scrubbed so no key or URL can leak.
 - A sealed week cannot be overwritten without `--force`, and a forced rebuild must be sealed again with `prev` pointing at the old seal, so a correction stays visible in the chain.
 
@@ -154,7 +154,7 @@ Score      = 100 x kept x price fall, rounded to 1 decimal
 - Universe: Solana native coins in CoinGecko's Solana meme and Solana ecosystem categories with a market cap of at least $250,000 and 24 h volume of at least $5,000, minus stablecoins, wrapped, bridged, staked and tokenized assets. For week 50: 1,261 listed in the categories, 694 with Solana as the home chain, 358 candidates after the floors, 76 excluded, 282 tracked. For week 51: 1,264 listed, 683 with Solana as the home chain, 340 candidates, 62 excluded, 278 tracked, 207 ranked.
 - The price window starts in the week the token first had 100 holders (or at its first CoinGecko price if later). Holder data begins on 7 Oct 2024, so for older tokens the window starts there.
 - Stickiest ranks only tokens whose price is at least 50% below the window high. Not ranked: too new (under 12 weekly points, 31 tokens), small (peak under 2,000 holders, 16), a holder jump before the peak that looks like an airdrop or dust (19), and price fall under 50% (11). All 77 are listed with the reason.
-- Movement arrows compare with last week's board rebuilt from the same series cut at the previous Monday, with no extra calls.
+- Movement compares with last week's published board (the archived, sealed file): position then minus position now, and NEW for a token that was not ranked on it. `npm run report` stores that movement in the new board; the week 51 board was built before this rule and stores positions rebuilt from its own series (`previous.reconstructed: true`), so the site computes its movement against the published week 50 board when it builds the pages, without changing the sealed file. Only when there is no published board for the week before is last week rebuilt from the same series cut at the previous Monday.
 
 The Method page of the site has every rule and threshold in full.
 
@@ -173,7 +173,7 @@ The Method page of the site has every rule and threshold in full.
 
 ## Tests
 
-`npm test` runs 160 tests with `node:test` and no network: metrics and flags on real recorded CoinGecko answers (TRUMP, BONK, WIF, RAY and others in `test/fixtures/`), the universe rules, board ranking and ties, canonical JSON and hashing, the seal transaction bytes against a golden value, the verify script (PASS on a good chain, FAIL on a changed number, a wrong signer, a devnet seal shown as mainnet, a chain that runs backwards), the server routes and input validation, the Vercel function and its rewrites and upload list, and text rules over everything shipped (no em or en dashes, no shortened addresses, CoinGecko attribution on every page, no key value in any file).
+`npm test` runs 170 tests with `node:test` and no network: metrics and flags on real recorded CoinGecko answers (TRUMP, BONK, WIF, RAY and others in `test/fixtures/`), the universe rules, board ranking and ties, canonical JSON and hashing, the seal transaction bytes against a golden value, the verify script (PASS on a good chain, FAIL on a changed number, a wrong signer, a devnet seal shown as mainnet, a chain that runs backwards), the server routes and input validation, the Vercel function and its rewrites and upload list, and text rules over everything shipped (no em or en dashes, no shortened addresses, CoinGecko attribution on every page, no key value in any file).
 
 ## Text rules
 

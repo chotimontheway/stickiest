@@ -11,6 +11,8 @@ import { ROOT, config, dirs } from './config.mjs';
 import { listWeeks, readBoard, readBoardBytes, exportWeek, writeWeeks } from './export.mjs';
 import { sealForBoard, listSeals, makeSigner, sha256, CLUSTERS } from './seal.mjs';
 import { highSince } from './text.mjs';
+import { publishedPositions } from './boards.mjs';
+import { weeksAgoText } from './flags.mjs';
 import { esc, int, pct, pct1, score1, signedPct, minus, usd, compactInt, compactUsd, longDate, weekTitle, asOfText, DIVISIONS, REASONS, FLAG_LABEL, JUMP_LABEL, slug, TAGLINE, symbolLabels } from '../public/js/format.js';
 import { PROJECT_SIGNER } from '../public/project.js';
 import { crest, rowHTML, tableHead, tile, addressHTML, sealBadge, attribution, formHTML, moveHTML, flagChips, meter } from '../public/js/views.js';
@@ -65,6 +67,25 @@ export function sealAddress({ log = () => {} } = {}) {
 // the path of a week's pages: '' for the latest week, /weeks/<week> for an archived one
 export const baseOf = (week, latest) => (week === latest ? '' : `/weeks/${week}`);
 
+// Movement shown on the site. A board built before movement used the published previous board stores
+// positions rebuilt from its own series (previous.reconstructed); when the site has the published board
+// of that week, the pages compare with it instead, so a token that was not ranked on it shows NEW and
+// every number agrees with the archived table. Only the copy in memory changes: the sealed file, its
+// hash and the data files exported from it stay as they are. Returns the basis the pages describe.
+export function applyPublishedMoves(board, boards) {
+  const pw = board.previous && board.previous.week;
+  const prev = pw && boards[pw] && boards[pw].board;
+  if (!board.previous || board.previous.reconstructed === false) { board.moveBasis = { week: pw || null, published: !!board.previous }; return board.moveBasis; }
+  if (!prev) { board.moveBasis = { week: pw || null, published: false }; return board.moveBasis; }
+  const pos = publishedPositions(prev);
+  for (const t of Object.values(board.tokens)) {
+    if (!t.rank || t.rank.overall == null) continue;
+    t.rank = { ...t.rank, move: pos[t.mint] == null ? 'new' : pos[t.mint] - t.rank.overall };
+  }
+  board.moveBasis = { week: pw, published: true };
+  return board.moveBasis;
+}
+
 // ---------- compact rows for the browser table ----------
 export function compactRow(t) {
   return {
@@ -115,7 +136,7 @@ ${SITE ? `<meta property="og:url" content="${esc(SITE + url)}">\n` : ''}${image 
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-400.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/fonts/SourceSerif4-Semibold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/StickiestSerif-Semibold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script src="/js/theme.js"></script>
 ${scripts.map(s => `<script type="module" src="${s}"></script>`).join('\n')}
@@ -141,7 +162,7 @@ function footer(weeks, latest) {
   return `<footer class="footer"><div class="wrap">
 <div class="footer-grid">
 <div><p class="footer-name">${NAME}</p><p class="footer-tag">${TAGLINE}</p><p>A weekly league table of Solana tokens ranked by how well they kept their holders after their price fell.</p></div>
-<div><h2 class="footer-h">Read</h2><ul><li><a href="/vs/">Head to head</a></li><li><a href="/fade/">The fade</a></li><li><a href="/method/">Method</a></li><li><a href="/verify/">Verify a board</a></li><li><a href="/embed/top10.html">Top 10 widget</a></li></ul></div>
+<div><h2 class="footer-h">Read</h2><ul><li><a href="/vs/">Head to head</a></li><li><a href="/fade/">The fade</a></li><li><a href="/method/">Method</a></li><li><a href="/verify/">Verify a board</a></li><li><a href="/widget/">Top 10 widget</a></li></ul></div>
 <div><h2 class="footer-h">Archive</h2><ul>${list}<li><a href="/weeks/">All weeks</a></li></ul></div>
 </div>
 <p class="footer-legal">Not financial advice. ${attribution()}. Holder counts are net counts from CoinGecko onchain data; prices are CoinGecko daily prices at 00:00 UTC.</p>
@@ -234,7 +255,7 @@ function demoText(t, board) {
     return nr.reason === 'peak_after_spike' && spike ? `Flagged: ${FLAG_LABEL.peak_after_spike} (a ${Math.round(spike.multiple)}x holder week)` : (REASONS[nr.reason] || {}).short || 'Not ranked';
   }
   const drop = (t.flags || []).find(f => f.code === 'sudden_drop' && f.recent);
-  if (role === 'drop' && drop) return `Sudden drop: holders ${minus(signedPct(drop.change))} ${drop.weeksAgo === 0 ? 'this week' : `${drop.weeksAgo} weeks ago`}`;
+  if (role === 'drop' && drop) return `Sudden drop: holders ${minus(signedPct(drop.change))} ${weeksAgoText(drop.weeksAgo)}`;
   if (role === 'growth' && t.holders.h4w > 0 && t.price.p4w < 0) return `Holders ${signedPct(t.holders.h4w)} in 4 weeks while price ${minus(signedPct(t.price.p4w))}`;
   if (role === 'million' && t.holders.now >= 1e6) return `${compactInt(t.holders.now)} holders, ${pct1(t.holders.retention)}% of its peak`;
   if (role === 'rank' && t.rank.overall) return `#${t.rank.overall} overall: ${pct1(t.holders.retention)}% kept, price ${pct1(t.price.drawdown)}% down`;
@@ -419,11 +440,15 @@ function tokenHTML(board, t, ctx) {
   const { weeks, latest, seal } = ctx;
   const base = baseOf(board.week, latest);
   const archived = !!base;
+  // an archived page links to the latest week only when the token has a page there
+  const latestBoard = ctx.boards && ctx.boards[latest] && ctx.boards[latest].board;
+  const onLatest = !archived || !latestBoard || !!latestBoard.tokens[t.mint];
   const nr = (board.notRanked || []).find(n => n.mint === t.mint);
   const ranked = !!t.rank.overall;
   const m = chartModel(t, { mode: 'peak' });
   const cardRel = `/cards/${board.week}/t/${t.mint}.png`;
-  const hasCard = ranked && !archived && fs.existsSync(path.join(dirs.dist, cardRel));
+  const cardExists = ranked && fs.existsSync(path.join(dirs.dist, cardRel));
+  const hasCard = cardExists && !archived;
   const desc = t.sentence;
   const title = `${t.symbol} (${t.name}): ${ranked ? `#${t.rank.overall} stickiest` : 'not ranked'}${archived ? ` in ${weekTitle(board.week)}` : ''}, ${pct1(t.holders.retention)}% of holders kept`;
   const data = { week: board.week, token: { mint: t.mint, symbol: t.symbol, name: t.name, holders: t.holders, price: t.price, series: t.series } };
@@ -439,13 +464,13 @@ function tokenHTML(board, t, ctx) {
   if (jump) notes.push(`<li><span class="chip chip-flag"><span aria-hidden="true">!</span> ${esc(JUMP_LABEL)}</span> Left out of Growing while falling: ${esc(jump.text)}</li>`);
   if (step) notes.push(`<li><span class="chip chip-flag"><span aria-hidden="true">!</span> ${esc(FLAG_LABEL.step)}</span> Marked on Growing while falling: ${esc(step.text)}</li>`);
   const timing = timingText(t);
-  let html = head({ title, description: desc, url: tokenUrl, image: hasCard ? cardRel : `/cards/${board.week}/og.png`, scripts: ['/js/token.js'], bodyClass: 'page-token', week: board.week, data, base });
+  let html = head({ title, description: desc, url: tokenUrl, image: cardExists ? cardRel : `/cards/${board.week}/og.png`, scripts: ['/js/token.js'], bodyClass: 'page-token', week: board.week, data, base });
   html += topbar('');
   html += `<main id="main">`;
   html += masthead(board, seal, { big: false });
   html += `<article class="wrap token">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="${base || '/'}">${archived ? `${esc(weekTitle(board.week))} table` : 'The table'}</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(t.symbol)}</span></nav>
-${archived ? `<p class="notice">This is ${esc(t.symbol)} on the archived ${esc(weekTitle(board.week))} board. <a href="/t/${esc(t.mint)}/">See it in the latest week</a>.</p>` : ''}
+${archived ? `<p class="notice">This is ${esc(t.symbol)} on the archived ${esc(weekTitle(board.week))} board. ${onLatest ? `<a href="/t/${esc(t.mint)}/">See it in the latest week</a>.` : `It is not tracked on the latest board (${esc(weekTitle(latest))}), so it has no page there. <a href="/">See the latest table</a>.`}</p>` : ''}
 <header class="token-head">${crest(t, 96, 'crest-hero')}
 <div class="token-id"><p class="kicker">${esc(t.division)} division</p><h1 class="token-name">${esc(t.name)} <span class="token-sym">${esc(t.symbol)}</span></h1>
 <div class="badges">${ranked ? `<span class="pos-badge"><b>${t.rank.tied ? '=' : '#'}${t.rank.overall}</b> overall${moveHTML(t.rank.move, { board: 'overall' })}</span><span class="pos-badge"><b>#${t.rank.division}</b> in ${esc(t.division)}</span>` : `<span class="pos-badge pos-none">Not ranked this week</span>`}${archived ? '' : `<button type="button" class="btn btn-quiet btn-follow" data-follow data-mint="${esc(t.mint)}" data-symbol="${esc(t.symbol)}" aria-pressed="false" hidden>Follow</button>`}</div>
@@ -582,7 +607,7 @@ ${T ? `<h2 class="section-h" id="example">Worked example: ${esc(T.symbol)}</h2>
 <li><b>Growing while falling</b>: holders up over 4 weeks while the price fell over the same 4 weeks; rows with a holder jump in those weeks (a ${th.spikeMultiple}x week, or +${Math.round((th.jumpRatio - 1) * 100)}% or more in one week from at least ${int(th.jumpMinPrev)} holders) are left out, and a row whose gain is mostly one week of +${Math.round((th.stepMarkMin ?? 0.1) * 100)}% or more is marked "one week step".</li>
 <li><b>Headline of the week</b>: a new number one if there is one; otherwise the top of Growing while falling if it grew at least 10% with at least ${int(th.headlineMinHolders)} holders and no single week making most of the gain; otherwise the number one that kept its spot.</li>
 <li><b>Biggest 4 week mover</b> (the tile on the home page): the largest 4 week holder change among tokens that no flag keeps off the boards, with ${int(th.headlineMinHolders)} or more holders now, no holder jump in those weeks and no single week making most of the change.</li>
-<li><b>Movement</b>: last week's board is rebuilt from the same series cut at ${esc(longDate(board.previous.asOf || ''))}, with the same universe and rules.</li>
+<li><b>Movement</b>: ${board.moveBasis && board.moveBasis.published ? `the position on the published ${esc(weekTitle(board.moveBasis.week))} board (the archived, sealed table) minus the position now. A token that was not ranked on that board shows NEW.${board.previous.reconstructed ? ' The sealed board file of this week also stores the positions of last week rebuilt from this week\'s series (previous.positions); the pages do not use them.' : ''}` : `there is no published board for the week before, so last week's board is rebuilt from the same series cut at ${esc(longDate(board.previous.asOf || ''))}, with the same universe and rules.`}</li>
 <li><b>Form</b>: the last 5 weekly holder changes: W for +${(th.formStep * 100).toFixed(1)}% or more, L for -${(th.formStep * 100).toFixed(1)}% or less, D in between. Newest on the right.</li></ul>
 <p>We use weekly holder points for the 7 day and 4 week changes. The 30 day holder endpoint has missing days, so it is not used for any number.</p>
 
@@ -615,6 +640,8 @@ ${T ? `<h2 class="section-h" id="example">Worked example: ${esc(T.symbol)}</h2>
 }
 
 // ---------- verify ----------
+// the files a visitor needs to run scripts/verify.mjs outside the project folder (it imports the other two)
+export const VERIFY_KIT = ['scripts/verify.mjs', 'public/canonical.js', 'public/project.js'];
 function verifyHTML(ctx) {
   const { weeks, latest, boards, log } = ctx;
   const addr = sealAddress({ log });
@@ -624,8 +651,12 @@ function verifyHTML(ctx) {
     return { week: w.week, asOf: w.asOf, sha256: b.sha, bytes: b.bytes, seal: rec ? { cluster: rec.cluster, status: rec.status, sha256: rec.sha256 || null, signature: rec.signature || null, memo: rec.memo || null, slot: rec.slot ?? null, prev: rec.prev || null, signer: rec.signer || null } : null };
   });
   const sealsAll = CLUSTERS.flatMap(c => listSeals(c).map(s => ({ ...s, cluster: c }))).filter(s => s.status === 'confirmed').sort((a, b) => String(b.week).localeCompare(String(a.week)));
+  // every seal on mainnet: the devnet explorer link would only distract
+  const allMainnet = sealsAll.length > 0 && sealsAll.every(x => x.cluster === 'mainnet-beta');
   const cur = rows[0];
   const data = { weeks: rows, address: addr };
+  const origin = SITE || `http://localhost:${config.port}`;
+  const kitCmds = [...VERIFY_KIT.map(f => `curl -fsS ${'-'.repeat(2)}create-dirs -o stickiest-verify/${f} ${origin}/verify/kit/${f}`), 'cd stickiest-verify', `node scripts/verify.mjs ${cur.week} ${'-'.repeat(2)}site ${origin}`];
   let html = head({ title: 'Verify', description: 'Recompute the SHA-256 of a weekly board in your browser and compare it with the memo written on Solana.', url: '/verify/', image: `/cards/${latest}/og.png`, scripts: ['/js/verify.js'], bodyClass: 'page-verify', week: latest, data });
   html += topbar('verify');
   html += `<main id="main">${masthead(boards[latest].board, sealForBoard(latest, boards[latest].sha), { big: false })}<article class="wrap prose verify">
@@ -647,10 +678,13 @@ function verifyHTML(ctx) {
 <div data-seal-box><p class="muted">Reading the seal record...</p></div></li>
 
 <li class="vstep"><h2 class="vstep-h"><span class="vnum">3</span> The project signer</h2>
-${addr ? `<p>Every seal is signed by this address. A memo signed by anyone else does not count.</p><p>${addressHTML(addr, { label: 'signer address' })}</p><p class="links"><a href="https://explorer.solana.com/address/${esc(addr)}?cluster=devnet" rel="noopener" target="_blank">Signer on Solana Explorer (devnet)</a><a href="https://explorer.solana.com/address/${esc(addr)}" rel="noopener" target="_blank">Signer on Solana Explorer (mainnet)</a></p>` : '<p class="muted">No project signer is configured on this build yet.</p>'}</li>
+${addr ? `<p>Every seal is signed by this address. A memo signed by anyone else does not count.</p><p>${addressHTML(addr, { label: 'signer address' })}</p><p class="links"><a href="https://explorer.solana.com/address/${esc(addr)}" rel="noopener" target="_blank">Signer on Solana Explorer (mainnet)</a>${allMainnet ? '' : `<a href="https://explorer.solana.com/address/${esc(addr)}?cluster=devnet" rel="noopener" target="_blank">Signer on Solana Explorer (devnet)</a>`}</p>` : '<p class="muted">No project signer is configured on this build yet.</p>'}</li>
 
 <li class="vstep"><h2 class="vstep-h"><span class="vnum">4</span> Check it yourself</h2>
-<p>The command line check uses Node built ins only. It loads the board, recomputes the hash, reads the seal transaction from a public Solana RPC, checks the memo and the signer, and walks the chain of previous seals back to the first one.</p>
+<p>The command line check uses Node built ins only (Node 20.12 or newer). It loads the board, recomputes the hash, reads the seal transaction from a public Solana RPC, checks the memo and the signer, and walks the chain of previous seals back to the first one.</p>
+<p>Get the script: it is three small files, <a href="/verify/kit/scripts/verify.mjs">scripts/verify.mjs</a>, <a href="/verify/kit/public/canonical.js">public/canonical.js</a> and <a href="/verify/kit/public/project.js">public/project.js</a>. Read them before you run them. These lines download them into a new folder and run the check against this site (curl ships with Windows 10 and later, macOS and Linux):</p>
+<pre class="cmd-block"><code data-kit>${esc(kitCmds.join('\n'))}</code></pre>
+<p class="muted">The signer the script accepts is the address in public/project.js. To rely on an address you got elsewhere, add <code>${'-'.repeat(2)}wallet</code> followed by that address. Inside a copy of the project folder the shorter commands below work too.</p>
 <div class="cmd"><code data-cmd>node scripts/verify.mjs ${esc(cur.week)}</code><button type="button" class="copy" data-copy="node scripts/verify.mjs ${esc(cur.week)}" data-cmd-copy aria-label="Copy command">Copy</button></div>
 <div class="cmd"><code data-cmd-site>node scripts/verify.mjs ${esc(cur.week)} --site ${esc(SITE || `http://localhost:${config.port}`)}</code><button type="button" class="copy" data-copy="node scripts/verify.mjs ${esc(cur.week)} --site ${esc(SITE || `http://localhost:${config.port}`)}" data-cmd-site-copy aria-label="Copy command">Copy</button></div></li>
 
@@ -826,6 +860,30 @@ function notFoundHTML(ctx) {
   return html + end;
 }
 
+// ---------- the top 10 widget page ----------
+function widgetHTML(board, ctx) {
+  const { weeks, latest, seal } = ctx;
+  const snippet = theme => `<iframe src="${SITE}/embed/top10.html${theme ? '?theme=' + theme : ''}" width="360" height="420" style="border:0" title="Top 10 on ${NAME}" loading="lazy"></iframe>`;
+  let html = head({ title: 'Top 10 widget', description: `Put this week's ten stickiest Solana communities on your own site with one iframe.`, url: '/widget/', image: `/cards/${board.week}/og.png`, scripts: ['/js/site.js'], bodyClass: 'page-widget', week: board.week });
+  html += topbar('');
+  html += `<main id="main">${masthead(board, seal, { big: false })}<article class="wrap prose widget">
+<h1 class="page-h">Top 10 widget</h1>
+<p class="lead">This week's ten stickiest tokens in a 360 x 420 box for your own site. It updates when a new board is published, links back to each token page and names CoinGecko as the source.</p>
+<div class="share-grid">
+<div class="share-actions">
+<label class="label" for="widget-code">Embed snippet</label>
+<textarea id="widget-code" class="embed-code" readonly rows="4">${esc(snippet(''))}</textarea>
+<button type="button" class="btn" data-copy="${esc(snippet(''))}">Copy embed snippet</button>
+<p class="muted">The widget follows the reader's light or dark setting. To fix it to one, add <code>?theme=light</code> or <code>?theme=dark</code> to the address in the snippet. Each token page has its own 360 x 200 widget under Share.</p>
+</div>
+<div class="share-preview"><iframe class="embed-preview" src="/embed/top10.html" width="360" height="420" title="Preview of the top 10 widget" loading="lazy"></iframe></div>
+</div>
+<p>${attribution()}.</p>
+</article></main>`;
+  html += footer(weeks, latest);
+  return html + end;
+}
+
 // ---------- embeds ----------
 function embedHead(title) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/embed.css"><script src="/js/theme.js"></script></head>`;
@@ -891,6 +949,8 @@ export async function buildSite({ cards = true, log = console.log } = {}) {
     if (!published || sha256(published) !== sha256(bytes)) { exportWeek(w); log(`build: exported ${w} (the published board.json was missing or out of date)`); }
     boards[w] = { board: JSON.parse(bytes.toString('utf8')), sha: sha256(bytes), bytes: bytes.length };
   }
+  // movement on the pages compares with the published board of the week before when the site has it
+  for (const w of weekList) applyPublishedMoves(boards[w].board, boards);
   const weeks = writeWeeks();
   const latest = weekList[0];
 
@@ -934,6 +994,13 @@ export async function buildSite({ cards = true, log = console.log } = {}) {
     const lctx = { weeks, latest, seal: sealForBoard(latest, boards[latest].sha), boards };
     write('vs/index.html', vsHTML(lb, lctx));
     write('fade/index.html', fadeHTML(lb, lctx, fadeFor(lb)));
+    write('widget/index.html', widgetHTML(lb, lctx));
+  }
+  // the verify script and the two files it imports, for visitors who want to run the check themselves
+  for (const f of VERIFY_KIT) {
+    const dst = path.join(dirs.dist, 'verify', 'kit', f);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, f), dst);
   }
   write('verify/index.html', verifyHTML(ctx));
   write('weeks/index.html', weeksHTML(ctx));

@@ -23,6 +23,8 @@ function showWeekNotice() {
 }
 showWeekNotice();
 
+// the files of the downloadable check (src/build.mjs VERIFY_KIT)
+const KIT = ['scripts/verify.mjs', 'public/canonical.js', 'public/project.js'];
 const explorerTx = (sig, cluster) => `https://explorer.solana.com/tx/${sig}${cluster === 'mainnet-beta' ? '' : '?cluster=' + cluster}`;
 async function sha256Bytes(buf) {
   const d = await crypto.subtle.digest('SHA-256', buf);
@@ -43,6 +45,8 @@ async function run() {
   $('[data-cmd]').textContent = cmd; $('[data-cmd-copy]').dataset.copy = cmd;
   const siteCmd = `${cmd} --site ${location.origin}`;
   $('[data-cmd-site]').textContent = siteCmd; $('[data-cmd-site-copy]').dataset.copy = siteCmd;
+  const kit = $('[data-kit]');
+  if (kit) kit.textContent = [...KIT.map(f => `curl -fsS --create-dirs -o stickiest-verify/${f} ${location.origin}/verify/kit/${f}`), 'cd stickiest-verify', `node scripts/verify.mjs ${week} --site ${location.origin}`].join('\n');
   const computedEl = $('[data-computed]'), canonEl = $('[data-canonical]'), result = $('[data-file-result]');
   computedEl.textContent = 'Computing...'; canonEl.textContent = 'Checking...'; result.textContent = ''; result.className = 'result'; result.removeAttribute('title');
   $('[data-seal-box]').innerHTML = '<p class="muted">Reading the seal record...</p>';
@@ -72,14 +76,15 @@ async function run() {
   }
 
   // the seal: our API adds a fresh chain read; a static host falls back to the record in the page
-  let seal = null, apiOk = false;
+  // a 404 means a static host without the API; a network error, 429 or 5xx means the read failed now
+  let seal = null, apiOk = false, apiFailed = false;
   try {
-    const r = await fetch(`/api/seal/${week}`, { headers: { accept: 'application/json' } });
-    if (r.ok) { seal = await r.json(); apiOk = true; }
-  } catch { /* static host */ }
+    const r = await fetch(`/api/seal/${week}`, { headers: { accept: 'application/json' }, cache: 'no-store' });
+    if (r.ok) { seal = await r.json(); apiOk = true; } else if (r.status !== 404) apiFailed = true;
+  } catch { apiFailed = true; seal = null; apiOk = false; }
   if (id !== runId) return;
   if (!apiOk) seal = w.seal ? { ...w.seal, sealedSha256: w.seal.sha256, status: staticStatus(w) } : { status: 'unsealed' };
-  renderSeal(seal, computed, w.sha256, apiOk);
+  renderSeal(seal, computed, w.sha256, apiOk, apiFailed);
 }
 
 // on a static host: a stored seal of another build of this week is superseded, never a seal of this board
@@ -89,7 +94,7 @@ function staticStatus(w) {
   return s.status !== 'confirmed' ? 'pending' : s.cluster === 'mainnet-beta' ? 'sealed' : 'pending_mainnet';
 }
 
-function renderSeal(s, computed, builtHash, apiOk) {
+function renderSeal(s, computed, builtHash, apiOk, apiFailed = false) {
   const box = $('[data-seal-box]');
   const anySeal = data.weeks.some(w => w.seal && w.seal.status === 'confirmed');
   if (!s || s.status === 'unsealed') {
@@ -110,13 +115,15 @@ function renderSeal(s, computed, builtHash, apiOk) {
     box.innerHTML = `<p>${sealBadge(null, week)}</p><p>A seal transaction for this week was sent but is not confirmed yet.</p>${s.signature ? `<p>${addressHTML(s.signature, { label: 'signature', href: explorerTx(s.signature, s.cluster) })}</p>` : ''}`;
     return;
   }
-  const v = sealVerdict({ s, computed, apiOk, week, address: data.address || null });
+  const v = sealVerdict({ s, computed, apiOk, apiFailed, week, address: data.address || null });
   const { fromChain, confirmed, memo } = v;
-  const chainNote = v.note ? `<p class="${v.noteKind === 'ok' ? 'muted' : 'notice'}">${esc(v.note)}</p>` : '';
+  const chainNote = v.note ? `<p class="${v.noteKind === 'ok' ? 'muted' : 'notice'}">${esc(v.note)}${v.retry ? ' <button type="button" class="link-btn" data-rerun>Try again</button>' : ''}</p>` : '';
   const verdict = [v.kind, v.text];
-  // unverified: the RPC this server reads serves another cluster, so the seal is not shown as sealed
+  // unverified: the RPC this server reads serves another cluster, so the seal is not shown as sealed;
+  // without a chain read just now there is no badge at all: the masthead already shows the stored state
   const noBadge = s.status === 'unverified' || (fromChain && !confirmed);
-  box.innerHTML = `<p>${sealBadge(noBadge ? null : { status: 'confirmed', cluster: s.cluster }, week)}</p>
+  const badge = !fromChain ? '' : `<p>${sealBadge(noBadge ? null : { status: 'confirmed', cluster: s.cluster }, week)}</p>`;
+  box.innerHTML = `${badge}
 <dl class="kv"><dt>Cluster</dt><dd>${esc(s.cluster)}</dd>
 <dt>Memo${fromChain ? ', read from Solana' : ', stored record'}</dt><dd><code class="mono-wrap memo">${esc(memo || 'n/a')}</code></dd>
 <dt>Signature</dt><dd>${s.signature ? addressHTML(s.signature, { label: 'signature', href: explorerTx(s.signature, s.cluster) }) : 'n/a'}</dd>

@@ -77,8 +77,14 @@
       });
       E.foot = el('div', 'd-foot');
       E.foot.append(el('span', null, D.foot), (() => { const c = el('span', 'cg-note'); c.append(el('b', null, 'Data from CoinGecko')); return c; })());
+      // the highlight that steps down the rows, drawn in the list so it moves and scales with it
+      E.hl = el('div', 'd-hl');
+      E.list.append(E.hl);
       E.curtain = el('div', 'curtain');
       S.append(E.t, E.s, E.list, E.foot, E.curtain);
+      // the caption, as on the site's pages (video/director.js), outside the stage so it never scales
+      E.cap = el('div', 'cap');
+      document.body.append(E.cap);
     },
     outro() {
       const D = window.__data.outro;
@@ -126,21 +132,40 @@
       S.style.transform = `scale(${1 + 0.012 * (f / n)})`;
       curtain(f, n, 1, 14);
     },
+    // the title is short (the home page that follows repeats its kicker): in fast, held, out
     title(f, n) {
-      show(E.logo, ramp(f, 0, 10), 14);
-      show(E.k, ramp(f, 2, 12), 10);
-      show(E.name, ramp(f, 4, 16), 16);
-      E.rule.style.opacity = ramp(f, 8, 18); E.rule.style.transform = `scaleX(${0.6 + 0.4 * ramp(f, 8, 24)})`;
+      show(E.logo, ramp(f, 0, 8), 12);
+      show(E.k, ramp(f, 1, 9), 8);
+      show(E.name, ramp(f, 2, 10), 12);
+      E.rule.style.opacity = ramp(f, 4, 12); E.rule.style.transform = `scaleX(${0.6 + 0.4 * ramp(f, 4, 16)})`;
       S.style.transform = `scale(${1 + 0.015 * (f / n)})`;
-      curtain(f, n, 12, 12);
+      curtain(f, n, 4, 8);
     },
+    // the rows come in fast; the camera moves in a little and a highlight steps down the rows to the
+    // holder counts and holds there; two captions say what the card shows
     data(f, n) {
-      S.style.transform = 'none';
-      show(E.t, ramp(f, 4, 20)); show(E.s, ramp(f, 10, 28), 10);
-      E.list.style.opacity = ramp(f, 14, 26);
-      E.rows.forEach((r, i) => show(r, ramp(f, 22 + i * 18, 38 + i * 18), 10));
-      show(E.foot, ramp(f, 120, 140), 8);
-      curtain(f, n, 12, 14);
+      const D = window.__data.data;
+      show(E.t, ramp(f, 2, 14)); show(E.s, ramp(f, 6, 18), 10);
+      E.list.style.opacity = ramp(f, 8, 16);
+      E.rows.forEach((r, i) => show(r, ramp(f, 10 + i * 6, 22 + i * 6), 10));
+      show(E.foot, ramp(f, 30, 44), 8);
+      const z = ramp(f, 56, 104) * (1 - ramp(f, 206, 232));
+      S.style.transformOrigin = '640px 420px';
+      S.style.transform = `scale(${(1 + 0.08 * z).toFixed(4)})`;
+      // the highlight: row 1 at 60, one row every 14 frames down to the held row, which it keeps to 204
+      const k = Math.min(D.hold, Math.max(0, (f - 60) / 14));
+      const i0 = Math.floor(k), i1 = Math.min(D.hold, i0 + 1), t = ease(k - i0);
+      const r0 = E.rows[i0], r1 = E.rows[i1];
+      const top = r0.offsetTop + (r1.offsetTop - r0.offsetTop) * t, h = r0.offsetHeight + (r1.offsetHeight - r0.offsetHeight) * t;
+      Object.assign(E.hl.style, { top: `${top - 2}px`, height: `${h + 4}px`, opacity: (ramp(f, 56, 64) * (1 - ramp(f, 204, 214))).toFixed(3) });
+      E.rows.forEach((r, i) => r.classList.toggle('on', f >= 56 && f < 214 && Math.abs(k - i) < 0.5));
+      const c = D.caps.find(([a, b]) => f >= a && f < b);
+      if (c) {
+        const o = ramp(f, c[0], c[0] + 12) * (1 - ramp(f, c[1] - 12, c[1]));
+        if (E.cap.textContent !== c[2]) E.cap.textContent = c[2];
+        E.cap.style.opacity = o.toFixed(3); E.cap.style.transform = `translateX(-50%) translateY(${((1 - o) * 10).toFixed(2)}px)`;
+      } else E.cap.style.opacity = 0;
+      curtain(f, n, 10, 14);
     },
     outro(f, n) {
       show(E.logo, ramp(f, 0, 10), 14); show(E.name, ramp(f, 2, 14), 14); show(E.k, ramp(f, 6, 18), 10);
@@ -153,7 +178,8 @@
 
   window.__scene = (id, f, n) => {
     if (built !== id) {
-      S.replaceChildren(); S.style.transform = 'none'; E = {};
+      if (E.cap) E.cap.remove();
+      S.replaceChildren(); S.style.transform = 'none'; S.style.transformOrigin = ''; E = {};
       // the hook chart's y scale: 0 at the foot of its box, 100 at 24 pixels from its top
       E.Y = v => 290 - (v / 100) * 262;
       build[id](); built = id;

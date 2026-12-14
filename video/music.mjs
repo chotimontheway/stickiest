@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BARS, BPM, FPS, MOMENTS, SCENES, DURATION, cueAt, scene } from './timeline.mjs';
+import { BARS, BPM, FPS, MOMENTS, SCENES, DURATION, cueAt, scene, sceneOfBar } from './timeline.mjs';
 
 const SR = 44100;
 const BEAT = 60 / BPM;
@@ -221,16 +221,20 @@ export function renderMusic() {
   };
   const PROG = {
     hook: ['Am', 'F', 'C'], title: ['G'],
-    home: ['Am', 'F', 'C', 'G', 'Am', 'F', 'G'], table: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G'],
-    search: ['Dm', 'F', 'G'], token: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G', 'Am'], vs: ['F', 'C', 'Dm', 'G', 'Am', 'G'],
-    fade: ['F', 'C', 'Dm', 'G'], verify: ['Am', 'F', 'C', 'G', 'Am', 'F', 'Dm', 'G'], data: ['F', 'G', 'Am', 'G'],
+    home: ['Am', 'F', 'C', 'G', 'F', 'G'], table: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G'],
+    search: ['Dm', 'F', 'C', 'G'], token: ['Am', 'F', 'C', 'G', 'Am', 'F', 'C', 'G', 'Am'], vs: ['F', 'C', 'Dm', 'G', 'Am', 'G'],
+    fade: ['F', 'C', 'Dm', 'G'], verify: ['Am', 'F', 'C', 'G', 'Am', 'Dm', 'G'], data: ['F', 'Am', 'G'],
     outro: ['Am', 'C'],
   };
+  // a scene's chords: one for each bar that starts inside it (scenes are whole beats, so a cut may fall
+  // inside a bar; that bar plays the part of the scene it started in)
   const chordOf = [], partOf = [], barIn = [];
-  for (const s of SCENES) {
-    if (!PROG[s.id] || PROG[s.id].length !== s.bars) throw new Error(`the music has no chords for every bar of the scene ${s.id}`);
-    for (let k = 0; k < s.bars; k++) { chordOf.push(PROG[s.id][k]); partOf.push(s.id); barIn.push(k); }
+  for (let b = 0; b < BARS; b++) {
+    const s = sceneOfBar(b), k = partOf.filter(p => p === s.id).length;
+    if (!PROG[s.id] || k >= PROG[s.id].length) throw new Error(`the music has no chord for bar ${k + 1} of the scene ${s.id}`);
+    chordOf.push(PROG[s.id][k]); partOf.push(s.id); barIn.push(k);
   }
+  for (const s of SCENES) if (PROG[s.id] && PROG[s.id].length !== barIn.filter((k, b) => partOf[b] === s.id).length) throw new Error(`the music has more chords than bars for the scene ${s.id}`);
   const P8 = [0, 2, 4, 5, 6, 5, 4, 2];
   const P8b = [1, 3, 4, 6, 7, 6, 4, 3];
 
@@ -266,7 +270,8 @@ export function renderMusic() {
       case 'title':
         bassNote(T, ch.bass, BAR * 0.9, 0.4);
         plucks(T, ch, 0.3, 0.3, k % 2 === 1);
-        if (k === scene('title').bars - 1) for (let q = 0; q < 8; q++) hat(T + q * 2 * STEP, 0.05 + q * 0.02, 0.02);
+        // a roll of hats across the title, into the site
+        { const s = scene('title'); for (let q = 0; q < 8; q++) hat(s.start + (q * s.frames) / 8 / FPS, 0.05 + q * 0.02, 0.02); }
         break;
       case 'home': case 'table': case 'token': case 'vs': case 'search': {
         const light = (p === 'home' && k === 0) || p === 'search';
@@ -283,10 +288,10 @@ export function renderMusic() {
         if (k === 3) for (let q = 0; q < 8; q++) hat(T + q * 2 * STEP, 0.05 + q * 0.02, 0.02);
         break;
       case 'verify': {
-        const cue = scene('verify').cue;
-        if (k < cue) { kick(T, 0.5); kick(T + 2.5 * BEAT, 0.35); for (let q = 0; q < 4; q++) hat(T + (q + 0.5) * BEAT, 0.16, 0.03); softBass(T, ch.bass, 0.45); plucks(T, ch, 0.28, 0.28); }
+        const cueT = cueAt('verify');
+        if (T + BAR <= cueT) { kick(T, 0.5); kick(T + 2.5 * BEAT, 0.35); for (let q = 0; q < 4; q++) hat(T + (q + 0.5) * BEAT, 0.16, 0.03); softBass(T, ch.bass, 0.45); plucks(T, ch, 0.28, 0.28); }
         else {
-          if (k === cue) [2, 4, 5, 7].forEach((n, q) => bell(T + q * 2 * STEP, ch.arp[n] + 12, 0.36 - q * 0.03, 0.9, 0.14));
+          if (T <= cueT && cueT < T + BAR) [2, 4, 5, 7].forEach((n, q) => bell(cueT + q * 2 * STEP, ch.arp[n] + 12, 0.36 - q * 0.03, 0.9, 0.14));
           halfTime(T, 1.05, 0.5); softBass(T, ch.bass, 0.62); plucks(T, ch, 0.33, 0.34, k % 2 === 1);
         }
         break;

@@ -62,15 +62,16 @@
   window.__unhover = () => { if (hovered) hovered.dispatchEvent(new PointerEvent('pointerleave', { bubbles: false, pointerType: 'mouse' })); hovered = null; };
 
   // the band at the foot of the frame that holds the captions (video/render.mjs frames every shot above
-  // it), and the height of its soft top edge, in CSS pixels of the 1280 by 720 frame
-  const BAND = Number.isFinite(F.band) ? F.band : 120, EDGE = 16;
+  // it), and the height of its soft top edge, in CSS pixels of the 1280 by 720 frame: tall enough that a
+  // card, a row or a picture the band crosses while the camera moves fades out instead of being cut
+  const BAND = Number.isFinite(F.band) ? F.band : 120, EDGE = 30;
   const PAPER = '247,244,236';
   // the top of the band for this frame: where it should be (t0), or higher, over the glyphs of any line
   // of text that its soft edge would cut in half, so a line at the foot of a shot shows whole or not at all
   const bandTop = t0 => {
     let top = t0;
     for (let x = 12; x < 1280; x += 24) {
-      for (const dy of [1, 5, 9, 13, 17]) {
+      for (let dy = -3; dy <= EDGE + 1; dy += 4) {
         const r = document.caretRangeFromPoint(x, t0 + dy);
         const n = r && r.startContainer;
         if (!n || n.nodeType !== 3 || !n.length) continue;
@@ -79,7 +80,7 @@
         const g = r.getBoundingClientRect();
         if (!g.height || g.height > 90) continue;
         const gt = g.top + g.height * 0.1, gb = g.bottom - g.height * 0.1;
-        if (gb > t0 + 2 && gt < t0 + EDGE) top = Math.min(top, gt - EDGE);
+        if (gb > t0 - 2 && gt < t0 + EDGE) top = Math.min(top, gt - EDGE);
       }
     }
     return Math.max(t0 - 90, top);
@@ -95,7 +96,7 @@
     O = {};
     O.wash = css(document.createElement('div'), ov + 'border-radius:6px;opacity:0;');
     O.hl = css(document.createElement('div'), ov + 'border-radius:10px;opacity:0;');
-    O.scrim = css(document.createElement('div'), ov + `left:0;right:0;bottom:0;top:${720 - BAND}px;background:linear-gradient(to bottom,rgba(${PAPER},0) 0,rgba(${PAPER},0.9) ${EDGE - 4}px,rgb(${PAPER}) ${EDGE}px);`);
+    O.scrim = css(document.createElement('div'), ov + `left:0;right:0;bottom:0;top:${720 - BAND}px;background:linear-gradient(to bottom,rgba(${PAPER},0) 0,rgba(${PAPER},0.35) ${Math.round(EDGE * 0.35)}px,rgba(${PAPER},0.8) ${Math.round(EDGE * 0.7)}px,rgb(${PAPER}) ${EDGE}px);`);
     O.cap = css(document.createElement('div'), ov + 'left:50%;bottom:34px;transform:translateX(-50%);width:max-content;max-width:1160px;padding:12px 26px;border-radius:12px;background:#1a1814;box-shadow:0 10px 30px rgba(26,24,20,0.25);font:600 22px/1.35 Inter,system-ui,"Segoe UI",sans-serif;color:#f7f4ec;text-align:center;opacity:0;');
     O.tag = css(document.createElement('div'), ov + 'right:22px;bottom:12px;font:500 12px/1 Inter,system-ui,sans-serif;color:#5c574d;letter-spacing:0.02em;opacity:0;');
     O.tag.textContent = 'Data from CoinGecko';

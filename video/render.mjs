@@ -123,6 +123,9 @@ const cardsData = {
     sub: 'Six CoinGecko API endpoints build every weekly board. The key stays on the build machine; the site needs none.',
     rows: endpoints.map(ep => ({ ep, why: need(ENDPOINT_WHY.find(([re]) => re.test(ep.split('?')[0])), `a purpose for ${ep}`)[1] })),
     foot: `A weekly run reads about ${runLine[1]} CoinGecko answers: ${runLine[2]} holder histories, ${runLine[3]} price histories, ${runLine[4]}.`,
+    // the highlight steps down the rows and holds on the holder counts (the row the board is built on)
+    hold: need(endpoints.findIndex(ep => /holders_chart/.test(ep)) + 1, 'the holders_chart endpoint') - 1,
+    caps: [[6, 98, 'Six CoinGecko endpoints build each weekly board.'], [104, 214, 'Weekly holder counts: the heart of the board.']],
   },
   outro: {
     kicker,
@@ -308,70 +311,69 @@ try {
   // at their frames, each followed by a fresh measure)
   const SC = {};
   SC.home = async () => {
-    const M = await rects({ mastLine: '.mast-line', week: '.mast-week', badge: '.badge-sealed', cg: '.mast-cg', heroText: '.hero-text', headline: '#hero-h', fig: '.hero-fig', map: '.chart-hero', plot: '.chart-hero .chart-plot', sentence: '.hero-sentence' });
+    const M = await rects({ kicker: '.mast-kicker', mastLine: '.mast-line', week: '.mast-week', badge: '.badge-sealed', cg: '.mast-cg', heroText: '.hero-text', headline: '#hero-h', fig: '.hero-fig', map: '.chart-hero', plot: '.chart-hero .chart-plot', sentence: '.hero-sentence' });
     const week = need((await text('.mast-week')).match(/^Week \d+, \d{4}/), 'the week on the home page')[0];
     const figText = await text('.hero-fig .fig');
     const figCap = await text('.hero-fig .fig-cap');
     const sym = need(figCap.match(/of (\S+?)'s holder peak/), 'the symbol in the headline figure')[1];
     const ranked = need((await text('.hero-sentence')).match(/one of the (\d+) ranked tokens/), 'the ranked count')[1];
-    // the dots of TRUMP and of the leader, found by pointing at each dot and reading the tooltip
-    const dots = await run(`(() => {
+    // the TRUMP dot, found by pointing at each dot and reading the tooltip. Only TRUMP is pointed at: the
+    // tooltip opens beside its dot, and the leader's, at the top right, would cover the median label
+    const tr = need(await run(`(() => {
       const plot = document.querySelector('.chart-hero .chart-plot'), tip = document.querySelector('.chart-hero .chart-tip');
       const b = document.body, keep = b.style.transform; b.style.transform = 'none';
-      const box = plot.getBoundingClientRect(), found = {};
+      const box = plot.getBoundingClientRect();
+      const head = () => ((tip.querySelector('.tip-head') || {}).textContent || '').split(' (')[0];
+      let found = null;
       for (const c of plot.querySelectorAll('circle.sc-dot')) {
         const x = +c.getAttribute('cx'), y = +c.getAttribute('cy');
         plot.dispatchEvent(new PointerEvent('pointermove', { clientX: box.left + x, clientY: box.top + y, bubbles: true, pointerType: 'mouse' }));
-        const head = (tip.querySelector('.tip-head') || {}).textContent || '';
-        const sym = head.split(' (')[0];
-        if (sym === 'TRUMP' || sym === ${J(sym)}) found[sym] = { x, y, tip: [...tip.querySelectorAll('.tip-row')].map(r => r.textContent.trim()) };
+        if (head() === 'TRUMP') { found = { x, y, tip: [...tip.querySelectorAll('.tip-row')].map(r => r.textContent.trim()) }; break; }
       }
-      // the point the cursor rests on for each: a little up and right of the dot, over the start of its
-      // label (the tooltip opens to the right of the dot and covers the rest of the label), as long as the
-      // site still reads that point as the same dot
-      for (const [sym, d] of Object.entries(found)) {
-        d.at = { x: d.x, y: d.y };
+      // the point the cursor rests on: a little up and right of the dot, as long as the site still reads
+      // that point as the same dot
+      if (found) {
+        found.at = { x: found.x, y: found.y };
         for (const [dx, dy] of [[9, -6], [7, -5], [5, -3], [0, 0]]) {
-          plot.dispatchEvent(new PointerEvent('pointermove', { clientX: box.left + d.x + dx, clientY: box.top + d.y + dy, bubbles: true, pointerType: 'mouse' }));
-          if (((tip.querySelector('.tip-head') || {}).textContent || '').split(' (')[0] === sym) { d.at = { x: d.x + dx, y: d.y + dy }; break; }
+          plot.dispatchEvent(new PointerEvent('pointermove', { clientX: box.left + found.x + dx, clientY: box.top + found.y + dy, bubbles: true, pointerType: 'mouse' }));
+          if (head() === 'TRUMP') { found.at = { x: found.x + dx, y: found.y + dy }; break; }
         }
       }
       plot.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
       b.style.transform = keep;
       return found;
-    })()`);
-    const tr = need(dots.TRUMP, 'the TRUMP dot on the league map'), lead = need(dots[sym], `the ${sym} dot on the league map`);
+    })()`), 'the TRUMP dot on the league map');
     const tKept = need(tr.tip[0].match(/^([\d.]+%) kept/), 'the kept share in the TRUMP tooltip')[1];
     const tFall = need(tr.tip[1].match(/^([\d.]+%) price fall/), 'the price fall in the TRUMP tooltip')[1];
     const tScore = need(tr.tip[2].match(/^([\d.]+) score/), 'the score in the TRUMP tooltip')[1];
     const camA = { fx: 640, fy: 360, s: 1 };
-    // the masthead strip, close: its left end (the week), then its right end (the seal and CoinGecko),
-    // centred in the space above the band, the rest of the page covered
-    const sM = 2.4, mY = M.mastLine.y + M.mastLine.h / 2 + (360 - USABLE / 2) / sM;
-    const camM1 = { fx: M.mastLine.x - 24 + 640 / sM, fy: mY, s: sM };
-    const camM2 = { fx: M.mastLine.x + M.mastLine.w + 24 - 640 / sM, fy: mY, s: sM };
+    // the masthead and the headline under it, one held shot a little closer, with the whole masthead line
+    // in the frame (the week at its left, the seal and CoinGecko at its right); the seal badge and the
+    // CoinGecko credit are then lit in place, one after the other
+    const sH = Math.max(1, Math.min(1.2, (1280 - 56) / M.mastLine.w));
+    const camH = frameTop(M.mastLine.x + M.mastLine.w / 2, M.kicker.y - 22, sH);
     const camB = frameTop(640, M.heroText.y - 22, 1);
     const pl = M.plot, sP = Math.min(1.42, (USABLE - 16) / pl.h, (1280 - 40) / pl.w);
     const camC = frameTop(pl.x + pl.w / 2, pl.y - 6, sP);
-    // the cursor travels with no hover (so it opens no tooltip on the way) and points only on arrival
-    const LH = lead.at, TH = tr.at;
-    const path = lf => keys(lf, [[360, { x: LH.x - 60, y: LH.y + 70 }], [392, LH], [430, LH], [470, TH], [548, TH]]);
+    // the cursor travels with no hover (so it opens no tooltip on the way), points at TRUMP on arrival and
+    // stays there, its tooltip open, until the scene ends after the TRUMP caption
+    const TH = tr.at;
+    const path = lf => keys(lf, [[356, { x: TH.x - 60, y: TH.y + 70 }], [390, TH], [520, TH]]);
     return {
       frame: lf => ({
-        cam: keys(lf, [[0, camA], [34, camA], [62, camM1], [92, drift(camM1, 1.01)], [116, camM2], [140, drift(camM2, 1.01)], [162, camB], [290, drift(camB, 1.01)], [326, camC], [559, drift(camC, 1.01)]]),
-        hl: hlAt(lf, [[170, 292, M.fig]]),
-        // around the masthead strip and later the league map, the page is covered, not dimmed: a zoomed
-        // shot shows no half words at its edges
-        wash: lf < 160 ? (lf >= 34 ? { ...M.mastLine, a: 1, o: ramp(lf, 34, 58) * (1 - ramp(lf, 136, 152)) } : null) : lf >= 300 ? { ...M.map, a: 1, o: ramp(lf, 300, 326) } : null,
-        hover: (lf >= 392 && lf < 430) || (lf >= 470 && lf < 548) ? { sel: '.chart-hero .chart-plot', ...path(lf) } : null,
-        cur: { x: pl.x + path(lf).x, y: pl.y + path(lf).y, o: lf >= 360 ? ramp(lf, 360, 372) * (1 - ramp(lf, 536, 548)) : 0 },
+        cam: keys(lf, [[0, camA], [26, camH], [110, drift(camH, 1.01)], [130, camB], [252, drift(camB, 1.01)], [272, camC], [519, drift(camC, 1.01)]]),
+        hl: hlAt(lf, [[28, 69, { ...M.badge, pad: 6 }], [69, 110, { ...M.cg, pad: 6 }], [134, 252, M.fig]]),
+        // around the league map the page is covered, not dimmed: a zoomed shot shows no half words at its edges
+        wash: lf >= 254 ? { ...M.map, a: 1, o: ramp(lf, 254, 272) } : null,
+        hover: lf >= 390 ? { sel: '.chart-hero .chart-plot', ...path(lf) } : null,
+        cur: { x: pl.x + path(lf).x, y: pl.y + path(lf).y, o: lf >= 356 ? ramp(lf, 356, 368) : 0 },
         cap: capAt(lf, [
-          [8, 146, `The live board for ${week}.`, `${HOST}:`],
-          [164, 296, `${sym} kept ${figText} of its holder peak.`, 'Headline of the week:'],
-          [330, 446, `all ${ranked} ranked tokens, kept against price fall.`, 'The league map:'],
-          [452, 556, `TRUMP kept ${tKept} through a ${tFall} price fall, score ${tScore}.`],
+          [6, 108, `The live board for ${week}.`, `${HOST}:`],
+          [130, 256, `${sym} kept ${figText} of its holder peak.`, 'Headline of the week:'],
+          [272, 398, `all ${ranked} ranked tokens, kept against price fall.`, 'The league map:'],
+          [404, 520, `TRUMP kept ${tKept} through a ${tFall} price fall, score ${tScore}.`],
         ]),
-        fade: fades(lf, 560, 12, 0),
+        fade: fades(lf, 520, 12, 0),
       }),
       actions: [],
     };
@@ -387,7 +389,8 @@ try {
     if (!/^Ranked by score: the share of peak holders still holding, times the share of price lost\.$/.test(note0)) throw new Error(`the Stickiest note changed: ${note0}`);
     const nGrowth = await text('#tab-growth .tab-n'), nLosing = await text('#tab-scatter .tab-n');
     let noteG = null, noteL = null, M2 = null, M3 = null;
-    const camT = fitTop(union(M.tiles, M.demos), M.tiles.y - 26, M.demos.y + M.demos.h + 6, 1.15);
+    // the tiles, the story cards and the head of the table under them: the frame is full, not half empty
+    const camT = fitTop(union(M.tiles, M.demos, M.tabs), M.tiles.y - 26, M.tabs.y + M.tabs.h + 6, 1.15);
     const camL = frameTop(640, M.head.y - 14, 1.12);
     const { tabGrowth: g, tabLosing: l } = MOMENTS;
     let cut0 = await rowCut(camL, 1.012), cutG = null, cutL = null;
@@ -400,14 +403,14 @@ try {
     return {
       frame: lf => ({
         cam: keys(lf, [[0, drift(camT, 1.01)], [120, camT], [156, camL], [639, drift(camL, 1.012)]]),
-        mask: maskAt(lf, [[0, 122, M.demos.y + M.demos.h + 12], [156, g, cut0], [g, l, cutG], [l, 640, cutL]]),
+        mask: maskAt(lf, [[0, 122, M.tabs.y + M.tabs.h + 12], [156, g, cut0], [g, l, cutG], [l, 640, cutL]]),
         hl: hlAt(lf, [[12, 116, M.tiles], [172, 290, M.row1], [g + 10, l - 6, M2 && M2.rows], [l + 10, 636, M3 && M3.rows]]),
         cur: cur(lf),
         press: lf >= g && lf < g + 14 ? pressAt(lf, M.growth, g) : lf >= l && lf < l + 14 ? pressAt(lf, M.losing, l) : null,
         cap: capAt(lf, [
           [6, 118, `${tracked} tokens tracked; the median ranked token kept ${medKept}.`],
-          [166, 292, 'share of holders kept × share of price lost.', 'Ranked by score:'],
-          [g + 8, l - 6, `${nGrowth} tokens, holders up over 4 weeks while the price fell.`, 'Growing while falling:'],
+          [158, 296, 'share of holders kept × share of price lost.', 'Ranked by score:'],
+          [g + 8, l - 6, `${nGrowth} tokens added holders in 4 weeks as price fell.`, 'Growing while falling:'],
           [l + 8, 636, noteL, 'Losing holders fastest:'],
         ]),
       }),
@@ -433,13 +436,13 @@ try {
         // the row is clicked on the token's logo, so the cursor covers none of its text
         const R = M.logo ? mid(M.logo) : M.row ? { x: M.row.x + 100, y: M.row.y + 16 } : Q;
         return {
-          cam: keys(lf, [[0, drift(camL, 1.012)], [239, drift(camL, 1.025)]]),
+          cam: keys(lf, [[0, drift(camL, 1.012)], [259, drift(camL, 1.025)]]),
           mask: cut,
-          cur: { ...keys(lf, [[0, REST], [st - 6, { x: S0.x, y: S0.y + 4 }], [st + 8, { x: S0.x + 4, y: S0.y + 5 }], [fo - 4, Q], [fo + 30, { x: Q.x + 4, y: Q.y + 4 }], [ty + 50, { x: Q.x + 8, y: Q.y + 30 }], [rw - 8, R], [rw + 20, R]]), o: 1 - ramp(lf, 226, 238), click: clickAt(lf, [st, fo, rw]) },
+          cur: { ...keys(lf, [[0, REST], [st - 6, { x: S0.x, y: S0.y + 4 }], [st + 8, { x: S0.x + 4, y: S0.y + 5 }], [fo - 4, Q], [fo + 30, { x: Q.x + 4, y: Q.y + 4 }], [ty + 50, { x: Q.x + 8, y: Q.y + 30 }], [rw - 8, R], [rw + 20, R]]), o: 1 - ramp(lf, 244, 256), click: clickAt(lf, [st, fo, rw]) },
           press: lf >= st && lf < st + 14 ? pressAt(lf, M.stick, st) : null,
-          hl: hlAt(lf, [[ty + 70, 236, M.row ? M.trow : null]]),
-          cap: capAt(lf, [[8, 110, 'Search by symbol, name or full address.'], [122, 236, 'One row: kept, price fall, score, five weeks of form, holders.']]),
-          fade: fades(lf, 240, 0, 10),
+          hl: hlAt(lf, [[ty + 70, 250, M.row ? M.trow : null]]),
+          cap: capAt(lf, [[8, 110, 'Search by symbol, name or full address.'], [116, 250, 'One row: kept, price fall, score, five weeks of form, holders.']]),
+          fade: fades(lf, 260, 0, 10),
         };
       },
       actions: [
@@ -490,21 +493,21 @@ try {
     const C = mid(M.compare), cc = MOMENTS.compareClick;
     return {
       frame: lf => ({
-        cam: keys(lf, [[0, cA], [310, drift(cA, 1.01)], [328, cC], [550, drift(cC, 1.008)], [568, cD], [719, drift(cD, 1.01)]]),
-        mask: maskAt(lf, [[0, 310, M.timing.y + M.timing.h + 16], [328, 550, M.chart.y + M.chart.h + 12], [568, 720, M.conc.y + M.conc.h + 16]]),
-        hl: hlAt(lf, [[18, 152, M.addr], [166, 306, M.kept3]]),
-        hover: lf >= 344 && lf < 452 ? { sel: '.chart-main .chart-plot', x: hx(keys(lf, [[344, f0], [436, f1]])), y: hy } : null,
+        cam: keys(lf, [[0, cA], [290, drift(cA, 1.01)], [308, cC], [556, drift(cC, 1.008)], [574, cD], [759, drift(cD, 1.01)]]),
+        mask: maskAt(lf, [[0, 290, M.timing.y + M.timing.h + 16], [308, 556, M.chart.y + M.chart.h + 12], [574, 760, M.conc.y + M.conc.h + 16]]),
+        hl: hlAt(lf, [[16, 150, M.addr], [160, 286, M.kept3]]),
+        hover: lf >= 316 && lf < 426 ? { sel: '.chart-main .chart-plot', x: hx(keys(lf, [[316, f0], [410, f1]])), y: hy } : null,
         // after the click the cursor moves off the link's text
-        cur: lf < 560 ? { atHover: true, o: ramp(lf, 344, 354) * (1 - ramp(lf, 440, 452)) } : { ...keys(lf, [[580, { x: C.x + 160, y: C.y + 90 }], [cc - 6, { x: C.x, y: C.y + 3 }], [cc + 26, { x: C.x + M.compare.w / 2 + 40, y: C.y + 34 }]]), o: ramp(lf, 580, 590), click: clickAt(lf, [cc]) },
+        cur: lf < 570 ? { atHover: true, o: ramp(lf, 316, 326) * (1 - ramp(lf, 414, 426)) } : { ...keys(lf, [[590, { x: C.x + 160, y: C.y + 90 }], [cc - 6, { x: C.x, y: C.y + 3 }], [cc + 26, { x: C.x + M.compare.w / 2 + 40, y: C.y + 34 }]]), o: ramp(lf, 590, 600), click: clickAt(lf, [cc]) },
         press: pressAt(lf, lf >= cc ? M.compare : null, cc),
         cap: capAt(lf, [
-          [10, 156, 'every token has a page, with its full Solana mint address.', `${name}:`],
-          [162, 310, `Kept ${tile('Kept')}, price fall ${tile('Price fall')}, score ${tile('Score')} (kept × price fall).`],
-          [330, 442, 'Holders and price, each as a percent of its own peak.'],
-          [444, 554, `Now: holders at ${hEnd} of peak, price at ${pEnd} of its high.`],
-          [572, 716, `${field[1]} tokens that far past their peak kept a median ${field[2]}.`, 'Against the field:'],
+          [6, 156, 'every token has a page, with its full Solana mint address.', `${name}:`],
+          [156, 286, `Kept ${tile('Kept')}, price fall ${tile('Price fall')}, score ${tile('Score')} (kept × price fall).`],
+          [306, 434, 'Holders and price, each as a percent of its own peak.'],
+          [438, 556, `Now: holders ${hEnd} of peak, price ${pEnd} of its high.`],
+          [576, 756, `${field[1]} other tokens this far past their peak kept a median of ${field[2]}.`, 'Against the field:'],
         ]),
-        fade: fades(lf, 720, 10, 6),
+        fade: fades(lf, 760, 10, 6),
       }),
       actions: [],
     };
@@ -522,16 +525,20 @@ try {
         const P = mid(M.match), Fn = mid(M.fadeNav);
         const camTop = { fx: 640, fy: 360, s: 1 };
         return {
-          cam: lf < 130 ? keys(lf, [[0, drift(cA, 1.01)], [129, cA]]) : keys(lf, [[130, cA], [150, cV], [250, drift(cV, 1.01)], [270, cC], [420, drift(cC, 1.008)], [436, camTop]]),
-          mask: maskAt(lf, [[0, 130, M.pop.y + M.pop.h + 18], [150, 250, M.charts.y + M.charts.h + 12], [270, 420, M.charts.y + M.charts.h + 12], [436, 480, M.vhead.y - 6]]),
-          cur: lf < 140 ? { ...keys(lf, [[20, { x: P.x + 150, y: P.y + 120 }], [mc - 6, { x: P.x, y: P.y + 3 }], [mc + 20, { x: P.x + 4, y: P.y + 5 }]]), o: ramp(lf, 20, 30) * (1 - ramp(lf, 126, 138)), click: clickAt(lf, [mc]) }
-            : { ...keys(lf, [[420, { x: Fn.x - 120, y: Fn.y + 160 }], [fc - 6, { x: Fn.x, y: Fn.y + 3 }], [fc + 18, { x: Fn.x, y: Fn.y + 44 }]]), o: ramp(lf, 420, 430), click: clickAt(lf, [fc]) },
-          press: lf < 140 ? pressAt(lf, M.match, mc) : pressAt(lf, M.fadeNav, fc),
-          hl: hlAt(lf, [[16, 110, M.pop]]),
+          // the matchup is clicked early: its result is drawn under the form while the first caption
+          // still reads, then the camera goes down to it
+          cam: lf < 60 ? keys(lf, [[0, drift(cA, 1.01)], [59, cA]]) : keys(lf, [[60, cA], [84, cV], [268, drift(cV, 1.01)], [288, cC], [426, drift(cC, 1.008)], [442, camTop]]),
+          mask: maskAt(lf, [[0, mc, M.pop.y + M.pop.h + 18], [84, 268, M.charts.y + M.charts.h + 12], [288, 426, M.charts.y + M.charts.h + 12], [442, 480, M.vhead.y - 6]]),
+          // the cursor comes back for the menu only once the camera is at the top, so it is never cut by
+          // the frame's top edge
+          cur: lf < 100 ? { ...keys(lf, [[6, { x: P.x + 150, y: P.y + 120 }], [mc - 6, { x: P.x, y: P.y + 3 }], [mc + 20, { x: P.x + 4, y: P.y + 5 }]]), o: ramp(lf, 6, 14) * (1 - ramp(lf, 66, 78)), click: clickAt(lf, [mc]) }
+            : { ...keys(lf, [[442, { x: Fn.x - 120, y: Fn.y + 160 }], [fc - 6, { x: Fn.x, y: Fn.y + 3 }], [fc + 18, { x: Fn.x, y: Fn.y + 44 }]]), o: ramp(lf, 442, 450), click: clickAt(lf, [fc]) },
+          press: lf < 100 ? pressAt(lf, M.match, mc) : pressAt(lf, M.fadeNav, fc),
+          hl: hlAt(lf, [[10, 52, M.pop]]),
           cap: capAt(lf, [
-            [8, 110, "pick any two tokens on this week's board.", 'Head to head:'],
-            [140, 262, 'One line says who kept more; below it, both tokens week by week.'],
-            [268, 420, 'Holders left, price right, each as a percent of its own peak.'],
+            [6, 132, "pick any two tokens on this week's board.", 'Head to head:'],
+            [134, 270, 'One line says who kept more; below, both tokens week by week.'],
+            [290, 426, 'Holders left, price right, each as a percent of its own peak.'],
           ]),
           fade: fades(lf, 480, 10, 10),
         };
@@ -555,26 +562,30 @@ try {
   };
 
   SC.fade = async () => {
-    const M = await rects({ kicker: '.fade p.kicker', tiles: '.fade .tiles', panel: { all: '.fade-panel' }, verifyNav: '.topbar .nav a[href="/verify/"]' });
+    const M = await rects({ kicker: '.fade p.kicker', intro: '.fade-intro', tiles: '.fade .tiles', panel: { all: '.fade-panel' }, verifyNav: '.topbar .nav a[href="/verify/"]' });
     const tv = await run(`[...document.querySelectorAll('.fade .tiles .tile')].map(t => [t.querySelector('.tile-label').textContent.trim(), t.querySelector('.tile-value').textContent.trim()])`);
     const hT = need(tv.find(t => /^Holders, (\d+) weeks on$/.test(t[0])), 'the holders tile of The fade');
     const pT = need(tv.find(t => /^Price, (\d+) weeks on$/.test(t[0])), 'the price tile of The fade');
-    const nT = need(tv.find(t => t[0] === 'Tokens in this curve'), 'the token count of The fade');
+    // the page's own total ("210 tokens are in it"), not the count of the 52 week curve
+    const inFade = need((await text('.fade-intro')).match(/([\d,]+) tokens are in it\.$/), 'the token count of The fade')[1];
     const wk = hT[0].match(/(\d+)/)[1];
-    const cA = fitTop(M.tiles, M.kicker.y - 18, M.tiles.y + M.tiles.h + 8, 1.15);
+    // the head of the page and its tiles, with the top of the chart under them (faded by the band), so
+    // the frame is not half empty
+    const cA = frameTop(M.tiles.x + M.tiles.w / 2, M.kicker.y - 18, Math.max(1, Math.min(1.15, (1280 - 40) / M.tiles.w)));
     const cB = fitTop(M.panel, M.panel.y - 8, M.panel.y + M.panel.h + 4, 1.2, 12);
     const top = { fx: 640, fy: 360, s: 1 };
     const V = mid(M.verifyNav), vc = MOMENTS.verifyClick;
     return {
       frame: lf => ({
-        cam: keys(lf, [[0, drift(cA, 1.01)], [144, cA], [160, cB], [266, drift(cB, 1.006)], [280, top]]),
-        mask: maskAt(lf, [[0, 144, M.tiles.y + M.tiles.h + 14], [160, 266, M.panel.y + M.panel.h + 12]]),
-        hl: hlAt(lf, [[44, 144, M.tiles]]),
-        cur: { ...keys(lf, [[272, { x: V.x - 140, y: V.y + 150 }], [vc - 6, { x: V.x, y: V.y + 3 }], [vc + 18, { x: V.x, y: V.y + 44 }]]), o: ramp(lf, 272, 280), click: clickAt(lf, [vc]) },
+        cam: keys(lf, [[0, drift(cA, 1.01)], [134, cA], [152, cB], [272, drift(cB, 1.006)], [288, top]]),
+        mask: maskAt(lf, [[152, 272, M.panel.y + M.panel.h + 12]]),
+        hl: hlAt(lf, [[16, 134, M.intro]]),
+        // the cursor comes in only once the camera is at the top
+        cur: { ...keys(lf, [[290, { x: V.x - 140, y: V.y + 150 }], [vc - 6, { x: V.x, y: V.y + 3 }], [vc + 18, { x: V.x, y: V.y + 44 }]]), o: ramp(lf, 290, 298), click: clickAt(lf, [vc]) },
         press: pressAt(lf, lf >= vc ? M.verifyNav : null, vc),
         cap: capAt(lf, [
-          [6, 144, `${nT[1]} tokens, each lined up at its own holder peak.`, 'The fade:'],
-          [148, 314, `${wk} weeks on, the median kept ${hT[1]} of holders; price was at ${pT[1]} of its peak week's price.`],
+          [4, 140, `${inFade} tokens, each lined up at its own holder peak.`, 'The fade:'],
+          [148, 286, `${wk} weeks on, the median token: holders ${hT[1]}, price ${pT[1]} of peak.`],
         ]),
         fade: fades(lf, 320, 10, 10),
       }),
@@ -584,7 +595,7 @@ try {
 
   SC.verify = async () => {
     const step = n => `ol.vsteps > li:nth-child(${n})`;
-    const M = await rects({ h1: '.verify h1.page-h', s1: step(1), kv1: `${step(1)} dl.kv`, intact: '[data-file-result]', badge: '[data-seal-box] p', memo: '[data-seal-box] code.memo', kv2: '[data-seal-box] dl.kv', dds: { all: '[data-seal-box] dl.kv dd' }, match: '[data-seal-box] .result' });
+    const M = await rects({ h1: '.verify h1.page-h', s1: step(1), kv1: `${step(1)} dl.kv`, intact: '[data-file-result]', badge: '[data-seal-box] p', memo: '[data-seal-box] code.memo', kv2: '[data-seal-box] dl.kv', match: '[data-seal-box] .result' });
     const fileRes = await text('[data-file-result]'), sealRes = await text('[data-seal-box] .result');
     if (!/^INTACT/.test(fileRes)) throw new Error(`the board file check did not pass: ${fileRes}`);
     if (!/MATCH: the hash in the memo read from Solana equals the hash your browser computed/.test(sealRes)) throw new Error(`the seal check did not match: ${sealRes}`);
@@ -592,35 +603,34 @@ try {
     if (!cluster) throw new Error('the seal is not on mainnet-beta');
     const signerShown = await run(`(document.querySelector('[data-seal-box]').textContent || '').includes(${J(SIGNER)})`);
     if (!signerShown) throw new Error('the Verify page does not name the project signer');
-    // the row of the previous seal: the link to the week before
-    const prev = need(await run(`(() => {
+    // a row of the seal box, its label and its value: the memo, and the link to the week before
+    const row = label => run(`(() => {
       const b = document.body, keep = b.style.transform; b.style.transform = 'none';
-      const dt = [...document.querySelectorAll('[data-seal-box] dl.kv dt')].find(e => /^Previous seal/.test(e.textContent.trim())), dd = dt && dt.nextElementSibling;
+      const dt = [...document.querySelectorAll('[data-seal-box] dl.kv dt')].find(e => new RegExp(${J(label)}).test(e.textContent.trim())), dd = dt && dt.nextElementSibling;
       const R = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
       const out = dt && dd ? { dt: R(dt), dd: R(dd) } : null;
       b.style.transform = keep;
       return out;
-    })()`), 'the previous seal row on the Verify page');
+    })()`);
+    const memoRow = need(await row('^Memo'), 'the memo row on the Verify page');
+    const prev = need(await row('^Previous seal'), 'the previous seal row on the Verify page');
     const cue = cueFrame('verify');
     const cA = fitTop(M.s1, M.h1.y - 16, M.intact.y + M.intact.h + 10, 1.08);
-    // the memo, close: the column of values only (the labels stay out of the frame, whole), from the
-    // cluster down to the previous seal
-    const sM = Math.min(1.5, (1280 - 40) / M.dds.w);
-    const cM = frameTop(M.dds.x + M.dds.w / 2, M.dds.y - 14, sM);
-    // the whole seal box with its labels, down to the MATCH line
+    // the whole seal box with its labels, down to the MATCH line: every value is named by its label the
+    // first time it shows (the memo row is lit first, then MATCH, then the previous seal)
     const cB = fitTop(M.kv2, M.badge.y - 10, M.match.y + M.match.h + 12, 1.2, 60);
     return {
       frame: lf => ({
-        cam: keys(lf, [[0, drift(cA, 1.01)], [140, cA], [160, cM], [306, drift(cM, 1.01)], [322, cB], [639, drift(cB, 1.015)]]),
-        mask: maskAt(lf, [[0, 140, M.intact.y + M.intact.h + 16], [160, 306, prev.dd.y + prev.dd.h + 12], [322, 640, M.match.y + M.match.h + 16]]),
-        hl: hlAt(lf, [[30, 146, union(M.kv1, M.intact)], [166, 304, M.memo], [cue + 2, 470, M.match], [484, 632, union(prev.dt, prev.dd)]]),
+        cam: keys(lf, [[0, drift(cA, 1.01)], [146, cA], [166, cB], [579, drift(cB, 1.015)]]),
+        mask: maskAt(lf, [[0, 146, M.intact.y + M.intact.h + 16], [166, 580, M.match.y + M.match.h + 16]]),
+        hl: hlAt(lf, [[30, 146, union(M.kv1, M.intact)], [170, 312, union(memoRow.dt, memoRow.dd)], [cue - 2, 428, M.match], [434, 574, union(prev.dt, prev.dd)]]),
         cap: capAt(lf, [
-          [8, 140, 'Every weekly board is one JSON file; your browser computes its SHA-256.'],
-          [160, 308, 'That hash sits in a memo on Solana mainnet, read from the chain just now.'],
-          [cue + 4, 472, 'Match: the hash on Solana equals the one your browser computed.'],
-          [478, 630, 'Each seal names the one before it; you do not need to trust the site.'],
+          [6, 146, 'Every weekly board is one JSON file; your browser computes its SHA-256.'],
+          [168, 306, 'The same hash, in a memo read from Solana mainnet just now.'],
+          [cue + 2, 430, "Match: the hash on Solana equals your browser's hash."],
+          [432, 578, 'Each seal names the one before it. No need to trust this server.'],
         ]),
-        fade: fades(lf, 640, 10, 14),
+        fade: fades(lf, 580, 10, 14),
       }),
       actions: [],
     };
@@ -653,7 +663,11 @@ try {
   async function frame(f) {
     const sc = sceneAt(f), lf = f - sc.firstFrame;
     await enterScene(sc);
-    if (cur.card) return run(`window.__scene(${J(sc.id)}, ${lf}, ${sc.frames}); true`);
+    if (cur.card) {
+      const cap = capAt(lf, cardsData[sc.id]?.caps || []);
+      if (cap && cap.o > 0) { const c = shown.get(cap.text) || { first: f, last: f }; c.last = f; shown.set(cap.text, c); }
+      return run(`window.__scene(${J(sc.id)}, ${lf}, ${sc.frames}); true`);
+    }
     while (cur.done < cur.actions.length && cur.actions[cur.done].at <= lf) { await cur.actions[cur.done].run(); cur.done++; }
     const st = cur.frame(lf);
     if (st.cap && st.cap.o > 0) {
@@ -756,11 +770,15 @@ try {
   // every caption shown: no dash marks, and the reading speed
   const bad = [...shown.keys()].filter(k => DASH.test(k));
   if (bad.length) throw new Error(`captions with a dash mark: ${bad.join(' | ')}`);
-  const rates = [...shown].map(([k, c]) => ({ k, rate: k.length / ((c.last - c.first + 1) / FPS) }));
+  // two tests of reading speed: 17 characters a second or less, and at least a third of a second a word
+  // plus half a second for the fades (both counted over the frames the caption shows, fades included)
+  const rates = [...shown].map(([k, c]) => { const sec = (c.last - c.first + 1) / FPS, words = k.trim().split(/\s+/).length; return { k, sec, words, rate: k.length / sec, short: sec + 0.02 < words / 3 + 0.5 }; });
   if (!stills) {
     const fast = rates.filter(c => c.rate > 17);
     console.log(fast.length ? `captions over 17 characters a second: ${fast.map(c => `${c.rate.toFixed(1)} "${c.k}"`).join('; ')}` : `all ${shown.size} captions read at 17 characters a second or less`);
-    console.log('captions:\n' + [...shown].map(([k, c]) => `  ${(c.first / FPS).toFixed(1)}s ${k}`).join('\n'));
+    const short = rates.filter(c => c.short);
+    console.log(short.length ? `captions shorter than words/3 + 0.5 s: ${short.map(c => `${c.sec.toFixed(2)} s for ${c.words} words "${c.k}"`).join('; ')}` : `all ${shown.size} captions show for at least words/3 + 0.5 s`);
+    console.log('captions:\n' + [...shown].map(([k, c]) => `  ${(c.first / FPS).toFixed(2)} to ${((c.last + 1) / FPS).toFixed(2)} s ${k}`).join('\n'));
   }
   if (thrown.length) console.log(`the pages reported: ${[...new Set(thrown)].slice(0, 4).join(' | ')}`);
 } finally {

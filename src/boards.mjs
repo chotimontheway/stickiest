@@ -4,7 +4,7 @@ import { THRESHOLDS, computeMetrics } from './metrics.mjs';
 import { computeFlags, isEligible, firstBlocking } from './flags.mjs';
 import { tokenSentence, headlineText, int, pct } from './text.mjs';
 import { DIVISION_NAMES, chainName, chainList } from './universe.mjs';
-import { median } from './util.mjs';
+import { median, cleanImage } from './util.mjs';
 
 const r4 = x => (x == null || !isFinite(x) ? null : Math.round(x * 10000) / 10000);
 const sig = x => (x == null || !isFinite(x) ? null : Number(Number(x).toPrecision(6)));
@@ -26,7 +26,7 @@ export function buildToken(meta, holdersList, pricesList, asOfMs, th = THRESHOLD
   if (others.length) flags.push({ code: 'other_chains', text: `Holder counts are for the Solana token only; this coin also exists on ${chainList(others.map(chainName))}, and holders there are not counted.`, at: null, chains: others });
   const token = {
     mint: meta.mint, coinId: meta.id, symbol: meta.symbol, name: meta.name, division: meta.division,
-    image: meta.image || null, marketCap: meta.marketCap != null ? Math.round(meta.marketCap) : null,
+    image: cleanImage(meta.image), marketCap: meta.marketCap != null ? Math.round(meta.marketCap) : null,
     rank: { overall: null, tied: false, division: null, move: null },
     holders: {
       now: m.holders.now, peak: m.holders.peak, peakAt: m.holders.peakAt, retention: r4(m.holders.retention),

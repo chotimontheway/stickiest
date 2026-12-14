@@ -11,7 +11,7 @@ import { ROOT, config, dirs } from './config.mjs';
 import { listWeeks, readBoard, readBoardBytes, exportWeek, writeWeeks } from './export.mjs';
 import { sealForBoard, listSeals, makeSigner, sha256, CLUSTERS } from './seal.mjs';
 import { highSince } from './text.mjs';
-import { publishedPositions } from './boards.mjs';
+import { siteView } from './view.mjs';
 import { weeksAgoText } from './flags.mjs';
 import { esc, int, pct, pct1, score1, signedPct, minus, usd, compactInt, compactUsd, longDate, weekTitle, asOfText, DIVISIONS, REASONS, FLAG_LABEL, JUMP_LABEL, slug, TAGLINE, symbolLabels } from '../public/js/format.js';
 import { PROJECT_SIGNER } from '../public/project.js';
@@ -35,6 +35,17 @@ const WINDOW_NOTE = 'The window starts in the week the token first had 100 holde
 // the line a token page adds when its window was cut at the start of the holder data
 const CUT_NOTE = 'window starts 7 Oct 2024, when CoinGecko\'s holder data begins; earlier highs are not counted';
 const isCut = t => (t.flags || []).some(f => f.code === 'history_cut');
+
+// When the top 10 snapshot was taken, said against the board's own date: a board built days after its
+// data date (an archived week built later) has a snapshot newer than the rest of its numbers, and the
+// page says so instead of calling it this week's (review of 2026-12-14: week 50, dated 7 Dec, snapshot
+// of 14 Dec)
+export function concWhen(board, fetchedAt) {
+  const late = Date.parse(fetchedAt) - Date.parse(board.asOf) > 2 * 86400000;
+  return late
+    ? `fetched on ${esc(asOfText(fetchedAt))}, when this board was built; that is after the board's data date of ${esc(longDate(board.asOf))}, so the snapshot can be newer than the other numbers here. It is stored in the board file, so it does not change`
+    : `fetched on ${esc(asOfText(fetchedAt))} for this week's board and stored in the board file, so it does not change during the week`;
+}
 
 // the stories the home page offers as one click examples (spec 2.2); each is used only if it is on the board
 export const DEMOS = [
@@ -67,23 +78,19 @@ export function sealAddress({ log = () => {} } = {}) {
 // the path of a week's pages: '' for the latest week, /weeks/<week> for an archived one
 export const baseOf = (week, latest) => (week === latest ? '' : `/weeks/${week}`);
 
-// Movement shown on the site. A board built before movement used the published previous board stores
-// positions rebuilt from its own series (previous.reconstructed); when the site has the published board
-// of that week, the pages compare with it instead, so a token that was not ranked on it shows NEW and
-// every number agrees with the archived table. Only the copy in memory changes: the sealed file, its
-// hash and the data files exported from it stay as they are. Returns the basis the pages describe.
+// Movement and images shown on the site (src/view.mjs): movement counts from the published board of
+// the week before when the site has it, so a token that was not ranked on it shows NEW and every number
+// agrees with the archived table, and a token image that is not an absolute https URL is dropped. The
+// board object is replaced by that view in place; the sealed file and its hash stay as they are, and
+// the data files and the API serve the same view. Returns the basis the pages describe.
 export function applyPublishedMoves(board, boards) {
   const pw = board.previous && board.previous.week;
-  const prev = pw && boards[pw] && boards[pw].board;
-  if (!board.previous || board.previous.reconstructed === false) { board.moveBasis = { week: pw || null, published: !!board.previous }; return board.moveBasis; }
-  if (!prev) { board.moveBasis = { week: pw || null, published: false }; return board.moveBasis; }
-  const pos = publishedPositions(prev);
-  for (const t of Object.values(board.tokens)) {
-    if (!t.rank || t.rank.overall == null) continue;
-    t.rank = { ...t.rank, move: pos[t.mint] == null ? 'new' : pos[t.mint] - t.rank.overall };
-  }
-  board.moveBasis = { week: pw, published: true };
-  return board.moveBasis;
+  const prev = (pw && boards[pw] && boards[pw].board) || null;
+  const v = siteView(board, prev);
+  board.tokens = v.tokens;
+  board.notRanked = v.notRanked;
+  board.moveBasis = v.moveBasis;
+  return { week: v.moveBasis.week, published: v.moveBasis.published };
 }
 
 // ---------- compact rows for the browser table ----------
@@ -499,7 +506,7 @@ ${archived ? '' : `<p class="links field-links"><a href="/fade/">See The fade fo
 </section>
 <section class="token-notes" aria-labelledby="flags-h"><h2 class="section-h" id="flags-h">Flags</h2>
 ${notes.length ? `<ul class="flag-list">${notes.join('')}</ul>` : '<p class="muted">No flags. The holder series has no jump, no sudden drop and no gap.</p>'}
-${t.concentration ? `<p class="conc">Top 10 wallets hold <b>${t.concentration.top10.toFixed(1)}%</b> of supply. This is a CoinGecko onchain snapshot ${t.concentration.fetchedAt ? `fetched on ${esc(asOfText(t.concentration.fetchedAt))} for this week's board` : 'read for this week\'s board'} and stored in the board file, so it does not change during the week${t.concentration.at ? `; CoinGecko last updated it ${esc(asOfText(t.concentration.at))}` : ''}.</p>` : ''}
+${t.concentration ? `<p class="conc">Top 10 wallets hold <b>${t.concentration.top10.toFixed(1)}%</b> of supply. This is a CoinGecko onchain snapshot ${t.concentration.fetchedAt ? concWhen(board, t.concentration.fetchedAt) : 'read for this week\'s board and stored in the board file, so it does not change during the week'}${t.concentration.at ? `; CoinGecko last updated it ${esc(asOfText(t.concentration.at))}` : ''}.</p>` : ''}
 </section>
 <section class="share" aria-labelledby="share-h"><h2 class="section-h" id="share-h">Share</h2>
 <div class="share-grid">
@@ -607,7 +614,7 @@ ${T ? `<h2 class="section-h" id="example">Worked example: ${esc(T.symbol)}</h2>
 <li><b>Growing while falling</b>: holders up over 4 weeks while the price fell over the same 4 weeks; rows with a holder jump in those weeks (a ${th.spikeMultiple}x week, or +${Math.round((th.jumpRatio - 1) * 100)}% or more in one week from at least ${int(th.jumpMinPrev)} holders) are left out, and a row whose gain is mostly one week of +${Math.round((th.stepMarkMin ?? 0.1) * 100)}% or more is marked "one week step".</li>
 <li><b>Headline of the week</b>: a new number one if there is one; otherwise the top of Growing while falling if it grew at least 10% with at least ${int(th.headlineMinHolders)} holders and no single week making most of the gain; otherwise the number one that kept its spot.</li>
 <li><b>Biggest 4 week mover</b> (the tile on the home page): the largest 4 week holder change among tokens that no flag keeps off the boards, with ${int(th.headlineMinHolders)} or more holders now, no holder jump in those weeks and no single week making most of the change.</li>
-<li><b>Movement</b>: ${board.moveBasis && board.moveBasis.published ? `the position on the published ${esc(weekTitle(board.moveBasis.week))} board (the archived, sealed table) minus the position now. A token that was not ranked on that board shows NEW.${board.previous.reconstructed ? ' The sealed board file of this week also stores the positions of last week rebuilt from this week\'s series (previous.positions); the pages do not use them.' : ''}` : `there is no published board for the week before, so last week's board is rebuilt from the same series cut at ${esc(longDate(board.previous.asOf || ''))}, with the same universe and rules.`}</li>
+<li><b>Movement</b>: ${board.moveBasis && board.moveBasis.published ? `the position on the published ${esc(weekTitle(board.moveBasis.week))} board (the archived, sealed table) minus the position now. A token that was not ranked on that board shows NEW.${board.previous.reconstructed ? ' The sealed board file of this week also stores the positions of last week rebuilt from this week\'s series (previous.positions) and a movement counted from them. The pages, the data files in /data/ (except board.json, the sealed file itself) and the API use the published board instead, and their moveBasis field says so.' : ''}` : `there is no published board for the week before, so last week's board is rebuilt from the same series cut at ${esc(longDate(board.previous.asOf || ''))}, with the same universe and rules.`}</li>
 <li><b>Form</b>: the last 5 weekly holder changes: W for +${(th.formStep * 100).toFixed(1)}% or more, L for -${(th.formStep * 100).toFixed(1)}% or less, D in between. Newest on the right.</li></ul>
 <p>We use weekly holder points for the 7 day and 4 week changes. The 30 day holder endpoint has missing days, so it is not used for any number.</p>
 
@@ -683,7 +690,8 @@ ${addr ? `<p>Every seal is signed by this address. A memo signed by anyone else 
 <li class="vstep"><h2 class="vstep-h"><span class="vnum">4</span> Check it yourself</h2>
 <p>The command line check uses Node built ins only (Node 20.12 or newer). It loads the board, recomputes the hash, reads the seal transaction from a public Solana RPC, checks the memo and the signer, and walks the chain of previous seals back to the first one.</p>
 <p>Get the script: it is three small files, <a href="/verify/kit/scripts/verify.mjs">scripts/verify.mjs</a>, <a href="/verify/kit/public/canonical.js">public/canonical.js</a> and <a href="/verify/kit/public/project.js">public/project.js</a>. Read them before you run them. These lines download them into a new folder and run the check against this site (curl ships with Windows 10 and later, macOS and Linux):</p>
-<pre class="cmd-block"><code data-kit>${esc(kitCmds.join('\n'))}</code></pre>
+<div class="cmd-kit"><div class="cmd-kit-bar"><span class="muted">${kitCmds.length} lines. Long lines scroll sideways; Copy all takes every line.</span><button type="button" class="copy" data-copy="${esc(kitCmds.join('\n'))}" data-kit-copy aria-label="Copy all ${kitCmds.length} lines">Copy all</button></div>
+<pre class="cmd-block"><code data-kit>${esc(kitCmds.join('\n'))}</code></pre></div>
 <p class="muted">The signer the script accepts is the address in public/project.js. To rely on an address you got elsewhere, add <code>${'-'.repeat(2)}wallet</code> followed by that address. Inside a copy of the project folder the shorter commands below work too.</p>
 <div class="cmd"><code data-cmd>node scripts/verify.mjs ${esc(cur.week)}</code><button type="button" class="copy" data-copy="node scripts/verify.mjs ${esc(cur.week)}" data-cmd-copy aria-label="Copy command">Copy</button></div>
 <div class="cmd"><code data-cmd-site>node scripts/verify.mjs ${esc(cur.week)} --site ${esc(SITE || `http://localhost:${config.port}`)}</code><button type="button" class="copy" data-copy="node scripts/verify.mjs ${esc(cur.week)} --site ${esc(SITE || `http://localhost:${config.port}`)}" data-cmd-site-copy aria-label="Copy command">Copy</button></div></li>
@@ -942,11 +950,10 @@ export async function buildSite({ cards = true, log = console.log } = {}) {
   const boards = {};
   for (const w of weekList) {
     const bytes = readBoardBytes(w);
-    // make sure the data products exist for every week (board.json, index.json, token files, thread)
-    // and match the board file byte for byte; a board rebuilt without export is exported again here
-    let published = null;
-    try { published = fs.readFileSync(path.join(dirs.dist, 'data', w, 'board.json')); } catch { /* not exported yet */ }
-    if (!published || sha256(published) !== sha256(bytes)) { exportWeek(w); log(`build: exported ${w} (the published board.json was missing or out of date)`); }
+    // the data products of every week (board.json byte for byte, and index.json, the token files and
+    // the thread from the public view) are written again on every build, so they always match the
+    // pages built from the same code
+    exportWeek(w);
     boards[w] = { board: JSON.parse(bytes.toString('utf8')), sha: sha256(bytes), bytes: bytes.length };
   }
   // movement on the pages compares with the published board of the week before when the site has it

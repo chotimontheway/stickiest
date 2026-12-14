@@ -66,7 +66,12 @@ export async function verifyBoard(week, {
       try {
         r = await fetch(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
         if (r.status === 429 || r.status >= 500) continue;
+        // Vercel's Security Checkpoint answers a challenged address with an HTML page (403, header
+        // X-Vercel-Mitigated), not JSON; say so plainly instead of failing on the JSON
+        const hdr = k => (r.headers && typeof r.headers.get === 'function' ? r.headers.get(k) : null);
+        if (hdr('x-vercel-mitigated')) return { status: r.status, body: null, blocked: true };
         if (r.status !== 200) return { status: r.status, body: null };
+        if (/text\/html/i.test(hdr('content-type') || '')) return { status: r.status, body: null, html: true };
         // the body is read inside the try too: a connection that drops mid download is retried
         buf = Buffer.from(await r.arrayBuffer());
       } catch { continue; }
@@ -93,6 +98,11 @@ export async function verifyBoard(week, {
     throw new Error(`${method}: no answer from ${host(url)} after retries`);
   }
 
+  // why a site answer has no data, in words
+  const why = r => (r.blocked
+    ? `HTTP ${r.status}: the host's Security Checkpoint is challenging this address, usually for a few minutes after a burst of requests. Wait and run it again, or run the check without --site against a local copy of the repository`
+    : r.html ? `HTTP ${r.status}: an HTML page came back where JSON was expected` : `HTTP ${r.status || 'error'}`);
+
   let failed = false;
   const check = (ok, text) => { if (!ok) failed = true; out(`  ${ok ? 'PASS' : 'FAIL'}  ${text}`); return ok; };
   const info = text => out(`  info  ${text}`);
@@ -105,7 +115,7 @@ export async function verifyBoard(week, {
     from = `${site}/api/boards/${week}/raw`;
     const r = await get(from, { raw: true });
     try { board = r.body ? JSON.parse(r.body.toString('utf8')) : null; } catch { board = null; }
-    if (!board) out(`Board          not available from ${from} (HTTP ${r.status || 'error'})`);
+    if (!board) out(`Board          not available from ${from} (${why(r)})`);
   } else {
     from = path.join(boardsDir, week + '.json');
     try { board = JSON.parse(fs.readFileSync(from, 'utf8')); } catch { out(`Board          no file at ${from}`); }
@@ -123,7 +133,7 @@ export async function verifyBoard(week, {
     recFrom = `${site}/api/seal/${week}`;
     const r = await get(recFrom);
     rec = r.status === 200 && r.body && isSig(r.body.signature) ? r.body : null;
-    if (!rec) out(`Seal record    none from ${recFrom}${r.body && r.body.status ? ` (status ${r.body.status})` : ''}`);
+    if (!rec) out(`Seal record    none from ${recFrom}${r.body && r.body.status ? ` (status ${r.body.status})` : r.blocked || r.html ? ` (${why(r)})` : ''}`);
   } else {
     for (const c of cluster ? [cluster] : ['mainnet-beta', 'devnet']) {
       const f = path.join(sealsDir, c, week + '.json');

@@ -31,6 +31,16 @@ async function sha256Bytes(buf) {
   return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// The memo with each field kept whole: a field moves to the next line as a unit, and only a hash or
+// signature longer than the box breaks inside, never inside its "sha256:" or "prev:" label (review of
+// 2026-12-14: "pre" / "v:Cxp..."). The text copied is the memo exactly, spaces included.
+export function memoHTML(memo) {
+  return String(memo).split(' ').map(f => {
+    const m = /^([a-z0-9]+:)(.+)$/i.exec(f);
+    return `<span class="memo-f">${m ? `<span class="memo-k">${esc(m[1])}</span>${esc(m[2])}` : esc(f)}</span>`;
+  }).join(' ');
+}
+
 let runId = 0;
 async function run() {
   const id = ++runId;
@@ -46,7 +56,10 @@ async function run() {
   const siteCmd = `${cmd} --site ${location.origin}`;
   $('[data-cmd-site]').textContent = siteCmd; $('[data-cmd-site-copy]').dataset.copy = siteCmd;
   const kit = $('[data-kit]');
-  if (kit) kit.textContent = [...KIT.map(f => `curl -fsS --create-dirs -o stickiest-verify/${f} ${location.origin}/verify/kit/${f}`), 'cd stickiest-verify', `node scripts/verify.mjs ${week} --site ${location.origin}`].join('\n');
+  const kitText = [...KIT.map(f => `curl -fsS --create-dirs -o stickiest-verify/${f} ${location.origin}/verify/kit/${f}`), 'cd stickiest-verify', `node scripts/verify.mjs ${week} --site ${location.origin}`].join('\n');
+  if (kit) kit.textContent = kitText;
+  const kitCopy = $('[data-kit-copy]');
+  if (kitCopy) kitCopy.dataset.copy = kitText;
   const computedEl = $('[data-computed]'), canonEl = $('[data-canonical]'), result = $('[data-file-result]');
   computedEl.textContent = 'Computing...'; canonEl.textContent = 'Checking...'; result.textContent = ''; result.className = 'result'; result.removeAttribute('title');
   $('[data-seal-box]').innerHTML = '<p class="muted">Reading the seal record...</p>';
@@ -100,7 +113,7 @@ function renderSeal(s, computed, builtHash, apiOk, apiFailed = false) {
   if (!s || s.status === 'unsealed') {
     box.innerHTML = `<p>${sealBadge(null, week)}</p>
 <p>This board has not been written to Solana yet. The project signer needs SOL for the fee first. Until then the hash above is the reference, and nothing here claims a seal that does not exist.</p>
-<p>When it is sealed, the memo will read:</p><p><code class="mono-wrap memo">${esc(sealMemo({ week, sha256: computed || builtHash, prev: null }).replace('prev:genesis', anySeal ? 'prev:<signature of the previous seal>' : 'prev:genesis'))}</code></p>`;
+<p>When it is sealed, the memo will read:</p><p><code class="memo">${memoHTML(sealMemo({ week, sha256: computed || builtHash, prev: null }).replace('prev:genesis', anySeal ? 'prev:<signature of the previous seal>' : 'prev:genesis'))}</code></p>`;
     return;
   }
   if (s.status === 'superseded') {
@@ -125,7 +138,7 @@ function renderSeal(s, computed, builtHash, apiOk, apiFailed = false) {
   const badge = !fromChain ? '' : `<p>${sealBadge(noBadge ? null : { status: 'confirmed', cluster: s.cluster }, week)}</p>`;
   box.innerHTML = `${badge}
 <dl class="kv"><dt>Cluster</dt><dd>${esc(s.cluster)}</dd>
-<dt>Memo${fromChain ? ', read from Solana' : ', stored record'}</dt><dd><code class="mono-wrap memo">${esc(memo || 'n/a')}</code></dd>
+<dt>Memo${fromChain ? ', read from Solana' : ', stored record'}</dt><dd>${memo ? `<code class="memo">${memoHTML(memo)}</code>` : 'n/a'}</dd>
 <dt>Signature</dt><dd>${s.signature ? addressHTML(s.signature, { label: 'signature', href: explorerTx(s.signature, s.cluster) }) : 'n/a'}</dd>
 <dt>Slot</dt><dd>${s.slot != null ? int(s.slot) : 'n/a'}</dd>
 <dt>Signer</dt><dd>${s.signer ? addressHTML(s.signer, { label: 'signer address' }) : 'n/a'}</dd>

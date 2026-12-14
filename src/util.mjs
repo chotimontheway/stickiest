@@ -8,6 +8,15 @@ export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const isAddress = s => typeof s === 'string' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s);
 export const isWeek = s => typeof s === 'string' && /^\d{4}-W\d{2}$/.test(s);
 
+// A token image is an absolute https URL or nothing. CoinGecko answers "missing_large.png" (a relative
+// placeholder) for a coin without a logo; shipped as an img src it asks the site for a file that does
+// not exist (review of 2026-12-14, AI Frontier).
+export function cleanImage(u) {
+  if (typeof u !== 'string' || u.length > 2048) return null;
+  if (!/^https:\/\/[^\s"'<>\\]+$/i.test(u)) return null;
+  try { const x = new URL(u); return x.protocol === 'https:' && x.hostname ? u : null; } catch { return null; }
+}
+
 // Error text that is safe to show to visitors: no URLs, no keys, short.
 export function safeMessage(e) {
   let m = String((e && e.message) || e || 'Unknown error');

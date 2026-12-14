@@ -8,7 +8,10 @@
 import { esc, pct1, score1 } from './format.js';
 
 export function scatterLayout(points, { width = 720, height = 380 } = {}) {
-  const margin = { l: 46, r: 18, t: 26, b: 40 };
+  // t: room for one row of labels (the axis title, the median price fall) clear of the dots at 100%;
+  // a narrow chart (a phone) gets two rows, as the two labels do not fit side by side
+  const narrow = width < 420;
+  const margin = { l: 46, r: 18, t: narrow ? 50 : 34, b: 40 };
   const plotW = width - margin.l - margin.r, plotH = height - margin.t - margin.b;
   // the y axis starts just below the 4th lowest point, so one or two far outliers do not squash
   // everyone else into a corner; points below it sit on the bottom edge as down arrows
@@ -27,7 +30,7 @@ export function scatterLayout(points, { width = 720, height = 380 } = {}) {
   const Y = r => margin.t + plotH - ((r * 100 - yMin) / (100 - yMin)) * plotH;
   const below = r => r * 100 < yMin;
   const Yc = r => Y(below(r) ? yMin / 100 : r);
-  return { width, height, margin, plotW, plotH, yMin, X, Y, Yc, below, xTicks, lMin };
+  return { width, height, margin, plotW, plotH, yMin, X, Y, Yc, below, xTicks, lMin, narrow };
 }
 
 export function scatterSVG(points, opts = {}) {
@@ -48,19 +51,24 @@ export function scatterSVG(points, opts = {}) {
     out.push(`<text class="tick" x="${x}" y="${margin.t + plotH + 20}" text-anchor="${k === 0 ? 'start' : k === xTicks.length - 1 && margin.l + plotW - X(v) < 24 ? 'end' : 'middle'}">${label}</text>`);
   });
   out.push(`<line class="axis" x1="${margin.l}" x2="${margin.l + plotW}" y1="${margin.t + plotH}" y2="${margin.t + plotH}"/>`);
-  out.push(`<text class="axis-title" x="${margin.l}" y="${margin.t - 12}">Holders kept</text>`);
+  // label rows above the plot: TOP is the one next to the plot; a narrow chart also has TOP2 above it,
+  // for the axis title
+  const TOP = margin.t - 16, TOP2 = margin.t - 32;
+  const TITLE_Y = L.narrow ? TOP2 : TOP;
+  out.push(`<text class="axis-title" x="${margin.l}" y="${TITLE_Y}" dy="0.32em">Holders kept</text>`);
   out.push(`<text class="axis-title" x="${margin.l + plotW}" y="${height - 4}" text-anchor="end">Price fall from the window high (log scale)</text>`);
   const plain = points.filter(p => !p.hl && !below(p.r)), hl = points.filter(p => p.hl && !below(p.r)), low = points.filter(p => below(p.r));
   // every mark's centre, so a label can be placed where it covers the fewest dots (review of
   // 2026-12-14: an opaque label box over the median line hid up to 24 of 205 dots on a phone)
   const marks = points.map(p => ({ x: X(p.d), y: Yc(p.r) }));
-  const boxOf = (x, y, text, anchor) => {
-    const w = String(text).length * 7.4 + 8;
+  // about 6.4 px a character for the 12 px semibold titles and median labels, 7.4 for the bold token labels
+  const boxOf = (x, y, text, anchor, cw = 7.4) => {
+    const w = String(text).length * cw + 8;
     const x0 = anchor === 'end' ? x - w + 3 : anchor === 'middle' ? x - w / 2 : x - 3;
     return { x0, x1: x0 + w, y0: y - 8, y1: y + 8 };
   };
   // the two axis titles count as placed labels, so no label lands on them
-  const placedBoxes = [boxOf(margin.l, margin.t - 12, 'Holders kept', 'start'), boxOf(margin.l + plotW, height - 8, 'Price fall from the window high (log scale)', 'end')];
+  const placedBoxes = [boxOf(margin.l, TITLE_Y, 'Holders kept', 'start', 6.4), boxOf(margin.l + plotW, height - 8, 'Price fall from the window high (log scale)', 'end', 6.4)];
   const covered = b => marks.reduce((n, d) => n + (d.x > b.x0 - 3 && d.x < b.x1 + 3 && d.y > b.y0 - 3 && d.y < b.y1 + 3 ? 1 : 0), 0);
   const clash = b => placedBoxes.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
   const SVG_AREA = { x0: 2, x1: width - 2, y0: 2, y1: height - 2 };
@@ -71,12 +79,12 @@ export function scatterSVG(points, opts = {}) {
   function place(cands, area = SVG_AREA) {
     let best = null;
     cands.forEach((c, k) => {
-      const b = boxOf(c.x, c.y, c.text, c.anchor);
+      const b = boxOf(c.x, c.y, c.text, c.anchor, c.cw);
       if (!inside(b, area)) return;
       const cost = covered(b) * 10 + (clash(b) ? 1000 : 0) + k * 0.05;
       if (!best || cost < best.cost) best = { ...c, b, cost, n: covered(b) };
     });
-    if (!best) { const c = cands[0]; best = { ...c, b: boxOf(c.x, c.y, c.text, c.anchor), n: 0 }; }
+    if (!best) { const c = cands[0]; best = { ...c, b: boxOf(c.x, c.y, c.text, c.anchor, c.cw), n: 0 }; }
     placedBoxes.push(best.b);
     return best;
   }
@@ -87,11 +95,23 @@ export function scatterSVG(points, opts = {}) {
     const mx = X(opts.medians.d), my = Yc(opts.medians.r);
     out.push(`<line class="sc-median" x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${margin.t}" y2="${margin.t + plotH}"/>`);
     out.push(`<line class="sc-median" x1="${margin.l}" x2="${margin.l + plotW}" y1="${my.toFixed(1)}" y2="${my.toFixed(1)}"/>`);
+    // the price fall label sits in the top margin, beside the line, unless it would run into the
+    // "Holders kept" title (a phone, review of 2026-12-14); then it goes inside the plot along the line
     const far = mx > margin.l + 220;
-    labels.push(place([{ x: far ? mx + 4 : mx - 4, y: margin.t - 12, anchor: far ? 'end' : 'start', text: `median price fall ${pct1(opts.medians.d)}%`, cls: 'sc-mlabel' }]));
+    const ftext = `median price fall ${pct1(opts.medians.d)}%`;
+    const fw = ftext.length * 6.4 + 8;
+    // beside the line on the row next to the plot, else slid along that row (still over the line where
+    // it can be) so it stays inside the chart
+    const slid = Math.max(margin.l, Math.min(width - 4 - fw, mx - fw / 2));
+    const fc = [{ x: far ? mx + 4 : mx - 4, y: TOP, anchor: far ? 'end' : 'start' }, { x: far ? mx - 4 : mx + 4, y: TOP, anchor: far ? 'start' : 'end' }, { x: slid + 3, y: TOP, anchor: 'start' }]
+      .map(c => ({ ...c, text: ftext, cls: 'sc-mlabel', cw: 6.4 }));
+    const fits = fc.filter(c => { const b = boxOf(c.x, c.y, c.text, c.anchor, 6.4); return inside(b, SVG_AREA) && !clash(b); });
+    const inner = [];
+    for (let y = margin.t + 10; y < margin.t + plotH - 10; y += 12) for (const anchor of ['end', 'start']) inner.push({ x: anchor === 'end' ? mx - 5 : mx + 5, y, anchor, text: ftext, cls: 'sc-mlabel', cw: 6.4 });
+    labels.push(place(fits.length ? fits : inner, PLOT_AREA));
     const text = `median kept ${pct1(opts.medians.r)}%`;
     const cands = [];
-    for (let x = margin.l + 6; x < margin.l + plotW - 40; x += 12) for (const dy of [-10, 10]) cands.push({ x, y: my + dy, anchor: 'start', text, cls: 'sc-mlabel' });
+    for (let x = margin.l + 6; x < margin.l + plotW - 40; x += 12) for (const dy of [-10, 10]) cands.push({ x, y: my + dy, anchor: 'start', text, cls: 'sc-mlabel', cw: 6.4 });
     labels.push(place(cands, PLOT_AREA));
   }
   for (const p of plain) out.push(`<circle class="sc-dot" cx="${X(p.d).toFixed(1)}" cy="${Y(p.r).toFixed(1)}" r="4"/>`);
@@ -132,7 +152,9 @@ export function scatterSVG(points, opts = {}) {
   // so the median line never runs through its letters; one that does cover dots keeps only the halo,
   // so the dots around and between its letters stay visible
   for (const l of labels) {
-    if (!l.n) out.push(`<rect class="sc-box" x="${l.b.x0.toFixed(1)}" y="${l.b.y0.toFixed(1)}" width="${(l.b.x1 - l.b.x0).toFixed(1)}" height="${(l.b.y1 - l.b.y0).toFixed(1)}" rx="2"/>`);
+    // the box never runs outside the chart (a label placed on its fallback can be wider than the room)
+    const bx0 = Math.max(1, l.b.x0), bx1 = Math.min(width - 1, l.b.x1);
+    if (!l.n && bx1 > bx0) out.push(`<rect class="sc-box" x="${bx0.toFixed(1)}" y="${l.b.y0.toFixed(1)}" width="${(bx1 - bx0).toFixed(1)}" height="${(l.b.y1 - l.b.y0).toFixed(1)}" rx="2"/>`);
     out.push(`<text class="${l.cls || 'sc-label'}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" dy="0.32em" text-anchor="${l.anchor}">${esc(l.text)}</text>`);
   }
   out.push(`<circle class="sc-focus" r="7" visibility="hidden"/>`);
@@ -140,9 +162,11 @@ export function scatterSVG(points, opts = {}) {
   return { svg: out.join(''), layout: L };
 }
 
-// Every point of the map as a table, in position order (the map's table view).
+// Every point of the map as a table, in position order (the map's table view). Tied rows keep the
+// order of the points, which is the board's overall order, the same as the league table and the top 10
+// widget (review of 2026-12-14: ties were alphabetical here)
 export function mapTableHTML(points, { base = '' } = {}) {
-  const rows = points.slice().sort((a, b) => a.pos - b.pos || (a.s < b.s ? -1 : 1))
+  const rows = points.map((p, i) => [p, i]).sort((a, b) => a[0].pos - b[0].pos || a[1] - b[1]).map(x => x[0])
     .map(p => `<tr><td>${p.tied ? '=' : ''}${p.pos}</td><td><a href="${esc(base)}/t/${esc(p.m)}/">${esc(p.u || p.s)}</a></td><td>${pct1(p.r)}%</td><td>${pct1(p.d)}%</td><td>${score1(p.sc)}</td></tr>`);
   return `<table class="data-table num"><thead><tr><th scope="col">Pos</th><th scope="col">Token</th><th scope="col">Kept</th><th scope="col">Price fall</th><th scope="col">Score</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }

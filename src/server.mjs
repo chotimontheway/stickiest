@@ -4,6 +4,8 @@
 //   GET /api/boards/:week              summary of one board
 //   GET /api/boards/:week/raw          the exact sealed board bytes
 //   GET /api/tokens/:week/:mint        one token row with its series
+// The summaries and token rows are the public view of the sealed board (src/view.mjs): rank.move is
+// counted the way the pages count it, and moveBasis says from which board. /raw is the sealed file.
 //   GET /api/seal/:week                seal record plus a fresh chain check (cached 10 minutes)
 //   GET /healthz                       { ok, latestWeek }
 // No route accepts writes. The CoinGecko key is never used here: the server reads files only.
@@ -15,7 +17,8 @@ import { pipeline } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { config, dirs } from './config.mjs';
 import { isAddress, isWeek, safeMessage } from './util.mjs';
-import { listWeeks, summarize, weekEntry } from './export.mjs';
+import { listWeeks, summarize, weekEntry, tokenDoc } from './export.mjs';
+import { siteView } from './view.mjs';
 import { createSealChecker, sealForBoard, isSealedBoard, sha256 } from './seal.mjs';
 import { esc, TAGLINE } from '../public/js/format.js';
 
@@ -107,6 +110,15 @@ export function createApp({
     return { ...e.rest, sealed: isSealedBoard(rec, e.sha) ? { cluster: rec.cluster, signature: rec.signature } : null };
   }
   const latestWeek = () => listWeeks(boardsDir)[0] || null;
+  // the public view of a loaded board, made again when the published board of the week before changes
+  function viewOf(b) {
+    const pw = b.board.previous && b.board.previous.week;
+    let prev = null;
+    if (pw && pw !== b.board.week) { try { prev = loadBoard(pw); } catch { prev = null; } }
+    const key = prev ? prev.sha : '';
+    if (!b.view || b.viewKey !== key) { b.view = siteView(b.board, prev ? prev.board : null); b.viewKey = key; b.summary = null; }
+    return b.view;
+  }
 
   function send(res, status, body, headers = {}) {
     res.writeHead(status, { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', ...headers });
@@ -144,7 +156,8 @@ export function createApp({
         if (req.headers['if-none-match'] === b.etag) return send(res, 304, '', { etag: b.etag });
         return send(res, 200, req.method === 'HEAD' ? '' : b.bytes, { 'content-type': 'application/json', 'cache-control': weekCache(week, b.sha), etag: b.etag, 'access-control-allow-origin': '*' });
       }
-      if (!b.summary) b.summary = JSON.stringify(summarize(b.board));
+      const view = viewOf(b);
+      if (!b.summary) b.summary = JSON.stringify(summarize(view));
       return json(req, res, 200, b.summary, { cache: DERIVED });
     }
     if (parts[0] === 'tokens' && parts.length === 3) {
@@ -158,7 +171,7 @@ export function createApp({
         const nr = (b.board.notRanked || []).find(n => n.mint === mint);
         throw new HttpError(404, nr ? `${nr.symbol} is tracked but has no row this week: ${nr.text}` : `That token is not on the ${week} board`);
       }
-      return json(req, res, 200, { week, asOf: b.board.asOf, source: b.board.source, token: t }, { cache: DERIVED });
+      return json(req, res, 200, tokenDoc(viewOf(b), week, mint), { cache: DERIVED });
     }
     if (parts[0] === 'seal' && parts.length === 2) {
       const week = parts[1];

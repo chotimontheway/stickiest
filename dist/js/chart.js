@@ -266,6 +266,9 @@ export function gapLabelSpot(m, L, lines) {
   return best;
 }
 
+// about 6.4 px a character for the 12 px semibold axis title (a safe upper estimate)
+export const AXIS_CHAR = 6.4;
+
 // The SVG markup. opts.gap: shade the space between the lines and label it with opts.gapLines.
 export function chartSVG(m, opts = {}) {
   const L = chartLayout(m, opts);
@@ -290,7 +293,13 @@ export function chartSVG(m, opts = {}) {
       const anchor = x - margin.l < 30 ? 'start' : margin.l + plotW - x < 30 ? 'end' : 'middle';
       parts.push(`<text class="tick" x="${x.toFixed(1)}" y="${margin.t + plotH + 20}" text-anchor="${anchor}">${esc(xLabel(m, i))}</text>`);
     }
-    parts.push(`<text class="axis-title" x="${margin.l - 32}" y="14">${esc(opts.axisTitle || (m.mode === 'window' ? `Index, ${longDate(m.t[0])} = 100` : 'Percent of peak (each line: its own high = 100)'))}</text>`);
+    // the unit line in its long form where it fits, else its short form, so on a phone it never runs
+    // past the card (review of 2026-12-14: 320 px)
+    const room = width - (margin.l - 32) - 4;
+    const long = opts.axisTitle || (m.mode === 'window' ? `Index, ${longDate(m.t[0])} = 100` : 'Percent of peak (each line: its own high = 100)');
+    const short = opts.axisTitle ? opts.axisTitleShort : m.mode === 'window' ? null : 'Percent of each line\'s own peak';
+    const unit = long.length * AXIS_CHAR > room && short ? short : long;
+    parts.push(`<text class="axis-title" x="${margin.l - 32}" y="14">${esc(unit)}</text>`);
   } else {
     parts.push(`<line class="grid grid-ref" x1="${margin.l}" x2="${margin.l + plotW}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}"/>`);
   }

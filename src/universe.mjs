@@ -4,7 +4,7 @@
 //   3. candidates: Solana mint, native first platform, market cap and 24 h volume floors
 //   4. coins/{id}: keep asset_platform_id solana, drop stablecoins, staked, wrapped, bridged, tokenized
 //   5. cap by market cap
-import { isAddress } from './util.mjs';
+import { isAddress, cleanImage } from './util.mjs';
 
 export const RULES = Object.freeze({
   categories: ['solana-meme-coins', 'solana-ecosystem'],
@@ -219,7 +219,7 @@ export async function buildUniverse(api, { rules = RULES, log = () => {}, mapLim
     if (!k.keep) { excluded.push({ id: c.id, mint: c.mint, symbol: c.symbol, reason: k.reason, detail: k.detail ?? null }); continue; }
     kept.push({
       id: c.id, mint: c.mint, symbol: String(c.symbol || '').toUpperCase(), name: c.name,
-      image: (coin.image && (coin.image.large || coin.image.small)) || c.image || null,
+      image: cleanImage(coin.image && coin.image.large) || cleanImage(coin.image && coin.image.small) || cleanImage(c.image),
       marketCap: c.market_cap, volume24h: c.total_volume, division: k.division, categories: k.categories,
       otherChains: (mints.get(c.id) && mints.get(c.id).otherChains) || [],
     });

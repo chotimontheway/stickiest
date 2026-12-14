@@ -155,6 +155,9 @@ code, .mono { font-family: var(--mono); font-size: 0.86em; }
 .crest img { object-fit: cover; background: transparent; }
 .crest.is-loaded img { background: var(--card); }
 .crest-mono { display: flex; align-items: center; justify-content: center; padding-bottom: 8%; background: var(--rule); color: var(--ink); font: 700 calc(var(--crest, 32px) * 0.34) / 1 var(--sans); letter-spacing: 0.02em; }
+/* a crest image that fails to load: browsers draw ::after only on a broken img, so the monogram
+   covers the broken image glyph even where no script runs (the embeds) */
+.crest img::after { content: attr(data-m); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--rule); color: var(--ink); font: 700 calc(var(--crest, 32px) * 0.34) / 1 var(--sans); letter-spacing: 0.02em; }
 .crest-rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .crest-rim path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 
@@ -527,10 +530,15 @@ tbody.fade tr { animation: fadein-row 120ms ease-out backwards; }
 .result.ok { color: var(--up); border-color: var(--up); }
 .result.ok::before { content: '\2713  '; }
 .result.bad { color: var(--down); border-color: var(--down); }
-.memo { display: inline-block; padding: 8px 10px; background: var(--card); border: 1px solid var(--rule); }
+.memo { display: inline-block; max-width: 100%; padding: 8px 10px; background: var(--card); border: 1px solid var(--rule); font-family: var(--mono); font-size: 12.5px; }
+/* one memo field: moves to the next line whole; a hash longer than the box breaks inside its value only */
+.memo-f { display: inline-block; max-width: 100%; overflow-wrap: anywhere; word-break: break-all; }
+.memo-k { white-space: nowrap; word-break: normal; }
 .cmd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); margin: 8px 0; max-width: 46em; }
 .cmd code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
-.cmd-block { margin: 8px 0; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); max-width: 46em; overflow-x: auto; }
+.cmd-kit { max-width: 100%; margin: 8px 0; }
+.cmd-kit-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cmd-block { margin: 6px 0 8px; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule); max-width: 100%; overflow-x: auto; }
 .cmd-block code { white-space: pre; font-size: 13px; }
 .chain { padding-left: 1.2em; }
 

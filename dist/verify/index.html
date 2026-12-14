@@ -63,11 +63,16 @@
 <li class="vstep"><h2 class="vstep-h"><span class="vnum">4</span> Check it yourself</h2>
 <p>The command line check uses Node built ins only (Node 20.12 or newer). It loads the board, recomputes the hash, reads the seal transaction from a public Solana RPC, checks the memo and the signer, and walks the chain of previous seals back to the first one.</p>
 <p>Get the script: it is three small files, <a href="/verify/kit/scripts/verify.mjs">scripts/verify.mjs</a>, <a href="/verify/kit/public/canonical.js">public/canonical.js</a> and <a href="/verify/kit/public/project.js">public/project.js</a>. Read them before you run them. These lines download them into a new folder and run the check against this site (curl ships with Windows 10 and later, macOS and Linux):</p>
+<div class="cmd-kit"><div class="cmd-kit-bar"><span class="muted">5 lines. Long lines scroll sideways; Copy all takes every line.</span><button type="button" class="copy" data-copy="curl -fsS --create-dirs -o stickiest-verify/scripts/verify.mjs https://stickiest.vercel.app/verify/kit/scripts/verify.mjs
+curl -fsS --create-dirs -o stickiest-verify/public/canonical.js https://stickiest.vercel.app/verify/kit/public/canonical.js
+curl -fsS --create-dirs -o stickiest-verify/public/project.js https://stickiest.vercel.app/verify/kit/public/project.js
+cd stickiest-verify
+node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app" data-kit-copy aria-label="Copy all 5 lines">Copy all</button></div>
 <pre class="cmd-block"><code data-kit>curl -fsS --create-dirs -o stickiest-verify/scripts/verify.mjs https://stickiest.vercel.app/verify/kit/scripts/verify.mjs
 curl -fsS --create-dirs -o stickiest-verify/public/canonical.js https://stickiest.vercel.app/verify/kit/public/canonical.js
 curl -fsS --create-dirs -o stickiest-verify/public/project.js https://stickiest.vercel.app/verify/kit/public/project.js
 cd stickiest-verify
-node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app</code></pre>
+node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app</code></pre></div>
 <p class="muted">The signer the script accepts is the address in public/project.js. To rely on an address you got elsewhere, add <code>--wallet</code> followed by that address. Inside a copy of the project folder the shorter commands below work too.</p>
 <div class="cmd"><code data-cmd>node scripts/verify.mjs 2026-W51</code><button type="button" class="copy" data-copy="node scripts/verify.mjs 2026-W51" data-cmd-copy aria-label="Copy command">Copy</button></div>
 <div class="cmd"><code data-cmd-site>node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app</code><button type="button" class="copy" data-copy="node scripts/verify.mjs 2026-W51 --site https://stickiest.vercel.app" data-cmd-site-copy aria-label="Copy command">Copy</button></div></li>

@@ -10,7 +10,7 @@
 //   dates: [ISO days]       only for kind 'date'
 //   series: [{ key, cls, name, v: [index or null], raw: [text or null], band: { lo: [], hi: [] } }]
 //   n: [numbers]            optional, tokens behind each point (the fade), shown in the tooltip
-//   axisTitle, title
+//   axisTitle, axisTitleShort (used where axisTitle does not fit), title
 // }
 // cls is the colour role: 'holders', 'price' (the site's two series colours) or 'a', 'b' (the two
 // tokens of a head to head, slots 1 and 3 of the documented palette).
@@ -148,7 +148,10 @@ export function linesSVG(m, opts = {}) {
     parts.push(`<text class="tick" x="${x.toFixed(1)}" y="${margin.t + plotH + 20}" text-anchor="${anchor}">${esc(xText(m, i))}</text>`);
   }
   if (m.kind === 'week') parts.push(`<text class="axis-title axis-x" x="${margin.l + plotW}" y="${margin.t + plotH + 40}" text-anchor="end">Weeks after the holder peak</text>`);
-  parts.push(`<text class="axis-title" x="${margin.l - 32}" y="14">${esc(m.axisTitle || 'Index')}</text>`);
+  // the short unit line where the long one would run past the chart (a phone)
+  const unit = m.axisTitle || 'Index';
+  const fitUnit = unit.length * 6.4 > width - (margin.l - 32) - 4 && m.axisTitleShort ? m.axisTitleShort : unit;
+  parts.push(`<text class="axis-title" x="${margin.l - 32}" y="14">${esc(fitUnit)}</text>`);
   parts.push(`<g clip-path="url(#${id}-clip)">`);
   for (const s of m.series) if (s.band) { const d = bandPath(s.band, X, Y); if (d) parts.push(`<path class="band band-${s.cls}" d="${d}"/>`); }
   // the first series is drawn last, on top

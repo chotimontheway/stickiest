@@ -10,7 +10,8 @@ export const monogram = sym => String(sym || '?').replace(/[^A-Za-z0-9]/g, '').s
 
 // Crest: the token image clipped to a shield, with a monogram underneath for missing images.
 export function crest(row, size = 32, extra = '') {
-  const img = row.image ? `<img src="${esc(row.image)}" alt="" width="${size}" height="${Math.round(size * 1.125)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
+  // data-m: the monogram again, drawn by CSS over a broken image where no script runs (the embeds)
+  const img = row.image ? `<img src="${esc(row.image)}" alt="" data-m="${esc(monogram(row.symbol))}" width="${size}" height="${Math.round(size * 1.125)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '';
   return `<span class="crest${extra ? ' ' + extra : ''}" style="--crest:${size}px" aria-hidden="true"><span class="crest-mono">${esc(monogram(row.symbol))}</span>${img}<svg class="crest-rim" viewBox="0 0 32 36" focusable="false"><path d="${SHIELD}"/></svg></span>`;
 }
 

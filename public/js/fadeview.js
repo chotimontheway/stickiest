@@ -6,6 +6,7 @@ export function fadeModel(curve) {
   return {
     kind: 'week', x: curve.weeks.slice(), n: curve.holders.map(s => s.n),
     axisTitle: 'Percent of the holder peak week (= 100)',
+    axisTitleShort: 'Percent of the peak week',
     title: `The fade: median holders and price of ${curve.n} tokens over the ${curve.horizon} weeks after their holder peak`,
     series: [
       { key: 'holders', cls: 'holders', name: 'Holders, median', short: 'Holders', v: col(curve.holders, 'med'), band: { lo: col(curve.holders, 'lo'), hi: col(curve.holders, 'hi') } },

@@ -16,8 +16,20 @@ export function restorePath(url) {
   u.searchParams.delete('health');
   u.searchParams.delete('route');
   const query = u.searchParams.toString();
-  const pathname = health === '1' ? '/healthz' : '/api/' + (route || '').replace(/^\/+/, '');
+  // a route that climbs out of /api ("../index.html", "%2e%2e/x", a backslash) is no API route: null,
+  // and the handler answers 404, so this function never serves the static files (review of 2026-12-14)
+  const r = route || '';
+  if (health !== '1' && (/^[\/\\]/.test(r) || r.includes('\\') || r.split('/').some(seg => /^(\.|%2e){1,2}$/i.test(seg)))) return null;
+  const pathname = health === '1' ? '/healthz' : '/api/' + r;
   return pathname + (query ? '?' + query : '');
+}
+
+// only the API and /healthz are this function's job
+export function isFunctionPath(url) {
+  if (typeof url !== 'string') return false;
+  let p;
+  try { p = new URL(url, 'http://localhost').pathname; } catch { return false; }
+  return p === '/healthz' || p === '/api' || p.startsWith('/api/');
 }
 
 // On Vercel every request reaches the function through Vercel's proxy, which sets X-Forwarded-For to
@@ -25,7 +37,13 @@ export function restorePath(url) {
 export function createVercelHandler(opts = {}) {
   const app = createApp({ trustProxy: true, ...opts });
   return function handler(req, res) {
-    req.url = restorePath(req.url);
+    const url = restorePath(req.url);
+    if (!isFunctionPath(url)) {
+      res.writeHead(404, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'access-control-allow-origin': '*' });
+      res.end(req.method === 'HEAD' ? '' : JSON.stringify({ error: 'Not found' }));
+      return;
+    }
+    req.url = url;
     return app(req, res);
   };
 }

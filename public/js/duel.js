@@ -60,6 +60,7 @@ export function duelModel(a, b, { metric = 'holders', align = 'calendar' } = {})
   return {
     kind: align === 'peak' ? 'week' : 'date', x, dates,
     axisTitle: metric === 'price' ? 'Price, percent of each token\'s window high' : 'Holders, percent of each token\'s holder peak',
+    axisTitleShort: metric === 'price' ? 'Price, % of window high' : 'Holders, % of holder peak',
     title: `${a.symbol} and ${b.symbol}: ${what}${align === 'peak' ? ', weeks after each holder peak' : ''}`,
     series: [
       { key: 'a', cls: 'a', name: a.symbol, short: a.symbol, v: va, raw: ra, missing: 'no point that week' },

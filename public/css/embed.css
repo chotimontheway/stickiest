@@ -45,6 +45,9 @@ a { color: inherit; }
 .crest img, .crest-mono { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: url('/img/shield.svg') center / 100% 100% no-repeat; mask: url('/img/shield.svg') center / 100% 100% no-repeat; }
 .crest img { object-fit: cover; background: var(--paper); }
 .crest-mono { display: flex; align-items: center; justify-content: center; background: var(--rule); font: 700 calc(var(--crest, 32px) * 0.34) / 1 'Inter', sans-serif; }
+/* a crest image that fails to load: browsers draw ::after only on a broken img, so the monogram
+   covers the broken image glyph even where no script runs (the embeds) */
+.crest img::after { content: attr(data-m); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--rule); color: var(--ink); font: 700 calc(var(--crest, 32px) * 0.34) / 1 'Inter', sans-serif; letter-spacing: 0.02em; }
 .crest-rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .crest-rim path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .embed-top .e-card { padding-bottom: 6px; }

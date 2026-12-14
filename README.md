@@ -4,6 +4,8 @@
 
 Live demo: [https://stickiest.vercel.app](https://stickiest.vercel.app), hosted on Vercel (static site plus one read only API function, see Hosting). The current board is week 51 of 2026, as of Monday 14 Dec 2026, 00:00 UTC; week 50 is in the archive. Both boards are sealed on Solana mainnet, and the Verify page checks them in your browser: [https://stickiest.vercel.app/verify/](https://stickiest.vercel.app/verify/). It also runs locally in two minutes (see Quick start).
 
+Demo video (2 min 21 s): [https://youtu.be/7R-gdYfa4Mw](https://youtu.be/7R-gdYfa4Mw)
+
 Data from CoinGecko: [https://www.coingecko.com](https://www.coingecko.com)
 
 ![The home page: headline of the week and the league map](docs/screenshots/home.png)
